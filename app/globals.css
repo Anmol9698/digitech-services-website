@@ -261,7 +261,7 @@ h2 span { color: var(--accent-ink); }
   position: absolute;
   z-index: 4;
   bottom: calc(85% + 8px);
-  right: 9%;
+  right: 6%;
   padding: 5px 9px;
   border: 1px solid #ffb28c80;
   border-radius: 7px;
