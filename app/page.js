@@ -8,6 +8,7 @@ import {
 import { useState } from "react";
 import IndustryArt from "./industry-art";
 import LiveArt from "./live-art";
+import ProcessTimeline from "./process-timeline";
 import { supabase } from "../lib/supabase";
 
 const projects = [
@@ -433,59 +434,12 @@ export default function Home() {
         {/* ================= PROCESS ================= */}
 
         <section id="process" className="section process-section">
-          <div className="container">
-            <div className="section-head">
-              <div>
-                <div className="eyebrow">
-                  HOW WE WORK
-                </div>
-
-                <h2>
-                  A simple process.
-                  <br />
-                  <span>Serious execution.</span>
-                </h2>
-              </div>
+          <div className="container process-layout">
+            <div className="process-heading">
+              <div className="eyebrow">HOW WE WORK</div>
+              <h2>A simple process. <span>Serious execution.</span></h2>
             </div>
-
-            <div className="process-grid">
-              {[
-                [
-                  "01",
-                  "Discover",
-                  "Understand your business, audience, goals and opportunities.",
-                ],
-                [
-                  "02",
-                  "Strategize",
-                  "Choose the right mix of website, ads, SEO and lead generation.",
-                ],
-                [
-                  "03",
-                  "Build",
-                  "Design and develop an experience that is fast, clear and conversion-focused.",
-                ],
-                [
-                  "04",
-                  "Launch",
-                  "Deploy, connect tracking and put your digital system to work.",
-                ],
-                [
-                  "05",
-                  "Optimize",
-                  "Use performance data to improve visibility, leads and results.",
-                ],
-              ].map(([n, t, d]) => (
-                <div
-                  className="process-card"
-                  key={n}
-                >
-                  <span>{n}</span>
-                  <h3>{t}</h3>
-                  <p>{d}</p>
-                </div>
-              ))}
-            </div>
+            <ProcessTimeline />
           </div>
         </section>
 
