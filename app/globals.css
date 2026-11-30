@@ -351,10 +351,49 @@ h2 span { color: var(--accent-ink); }
 
 .process-card span { display: inline-block; padding: 3px 8px; border-radius: 6px; background: var(--tint); font-weight: 700; color: var(--accent-ink); }
 .industries { padding-block: 52px; border-block: 1px solid var(--tint-border); background: radial-gradient(ellipse at 80% 55%, #dfebd5, transparent 66%), #f3f7ef; }
-.industries-inner { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 28px; }
+.industries-inner { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: clamp(24px, 5vw, 68px); }
 .industries h2 { font-size: clamp(2rem, 4.1vw, 3.65rem); }
-.industry-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
-.industry-cloud span { border: 1px solid var(--tint-border); padding: 7px 13px; border-radius: 50px; background: var(--white); }
+.industry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.industry-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 74px;
+  padding: 10px 12px 13px;
+  border: 1px solid var(--tint-border);
+  border-radius: 14px;
+  background: var(--white);
+  color: #2c3d2a;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.industry-icon {
+  --icon-light: #e2f4d3;
+  --icon-face: #badc9e;
+  --icon-edge: #7fa96d;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #ffffff9c;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--icon-light), var(--icon-face));
+  color: #24362d;
+  box-shadow: 0 4px 0 var(--icon-edge), 0 7px 9px #24362d26, inset 0 1px 2px #fff9;
+  transform: perspective(140px) rotateX(12deg) rotateY(-12deg) rotateZ(-4deg);
+}
+.industry-icon svg { filter: drop-shadow(0 1px 0 #fffc); }
+.industry-card:nth-child(4n + 2) .industry-icon { --icon-light: #e4efff; --icon-face: #bbd5fa; --icon-edge: #809bc3; }
+.industry-card:nth-child(4n + 3) .industry-icon { --icon-light: #fff3c9; --icon-face: #f8d88b; --icon-edge: #bc954c; }
+.industry-card:nth-child(4n + 4) .industry-icon { --icon-light: #fdeaf0; --icon-face: #f6bed2; --icon-edge: #bd849c; }
 
 .contact-box {
   display: grid;
@@ -476,6 +515,7 @@ footer { padding-block: 18px 14px; border-top: 1px solid var(--line); background
 }
 
 @media (max-width: 500px) {
+  .industry-card { flex-direction: column; align-items: flex-start; gap: 10px; }
   .hero-actions > * { flex: 1 0 auto; }
   .portfolio-grid { grid-template-columns: 1fr; }
   .project-preview { min-height: 170px; }

@@ -1,9 +1,9 @@
 "use client";
 
 import {
-  Braces, Building2, Code2, Crosshair, LayoutGrid, Mail, MapPin, Megaphone,
-  Menu, MessageSquare, MousePointer2, Phone, ScanEye, Search, Send,
-  ShoppingBag, TrendingUp, X,
+  Braces, BriefcaseBusiness, Building2, Code2, Crosshair, GraduationCap, HardHat,
+  HeartPulse, Hotel, LayoutGrid, Mail, MapPin, Megaphone, Menu, MessageSquare,
+  MousePointer2, Phone, ScanEye, Search, Send, ShoppingBag, Store, TrendingUp, X,
 } from "lucide-react";
 import { useState } from "react";
 import LiveArt from "./live-art";
@@ -75,6 +75,17 @@ const services = [
     technologies: "WhatsApp · Supabase",
     technologyLogos: ["/whatsapp.svg", "/technology/supabase.svg"],
   },
+];
+
+const industries = [
+  { name: "Real Estate", icon: Building2 },
+  { name: "Education", icon: GraduationCap },
+  { name: "Construction", icon: HardHat },
+  { name: "Healthcare", icon: HeartPulse },
+  { name: "Local Business", icon: Store },
+  { name: "Professional Services", icon: BriefcaseBusiness },
+  { name: "Retail", icon: ShoppingBag },
+  { name: "Hospitality", icon: Hotel },
 ];
 
 export default function Home() {
@@ -478,20 +489,14 @@ export default function Home() {
               </h2>
             </div>
 
-            <div className="industry-cloud">
-              {[
-                "Real Estate",
-                "Education",
-                "Construction",
-                "Healthcare",
-                "Local Business",
-                "Professional Services",
-                "Retail",
-                "Hospitality",
-              ].map((x) => (
-                <span key={x}>{x}</span>
+            <ul className="industry-grid" role="list">
+              {industries.map(({ name, icon: Icon }) => (
+                <li className="industry-card" key={name}>
+                  <span className="industry-icon" aria-hidden="true"><Icon size={23} /></span>
+                  <span>{name}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
 
