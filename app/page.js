@@ -276,7 +276,7 @@ export default function Home() {
                   <LayoutGrid size={18} aria-hidden="true" />
                   Explore Our Work
                 </button>
-                <a className="hero-whatsapp" href="https://wa.me/918860272855" target="_blank" rel="noreferrer">
+                <a className="whatsapp-btn" href="https://wa.me/918860272855" target="_blank" rel="noreferrer">
                   <span className="whatsapp-icon" aria-hidden="true" /> Chat on WhatsApp
                 </a>
               </div>
@@ -501,6 +501,7 @@ export default function Home() {
 
               <div className="contact-details">
                 <a
+                  className="whatsapp-btn"
                   href="https://wa.me/918860272855"
                   target="_blank"
                   rel="noreferrer"
