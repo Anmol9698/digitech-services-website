@@ -110,6 +110,7 @@ export default function SiteChat() {
       >
         {open ? <X size={21} aria-hidden="true" /> : <MessageCircle size={21} aria-hidden="true" />}
         {open ? "Close chat" : "Chat with us"}
+        {!open && <span className="chat-live-dot" aria-hidden="true" />}
       </button>
 
       <section id="site-chat-panel" className="chat-panel" hidden={!open} aria-labelledby="site-chat-title">

@@ -721,6 +721,14 @@ body:has(.project-modal[open]) { overflow: hidden; }
   box-shadow: 0 6px 24px #24163644;
 }
 .chat-launcher:hover { background: #372648; }
+.chat-live-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6be9a3;
+  box-shadow: 0 0 0 3px #6be9a333, 0 0 10px #6be9a380;
+}
 .chat-panel {
   grid-row: 1;
   width: min(365px, calc(100vw - 28px));
