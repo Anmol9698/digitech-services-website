@@ -44,26 +44,31 @@ const services = [
     icon: Code2,
     title: "Web Development",
     text: "Fast, responsive and conversion-focused websites built around your business goals.",
+    technologies: "Next.js · React",
   },
   {
     icon: Search,
     title: "Google Ads",
     text: "Reach high-intent customers when they are actively searching for your products or services.",
+    technologies: "Google Search Ads",
   },
   {
     icon: Megaphone,
     title: "Meta Ads",
     text: "Build awareness and generate enquiries through targeted Facebook and Instagram campaigns.",
+    technologies: "Facebook · Instagram",
   },
   {
     icon: TrendingUp,
     title: "SEO",
     text: "Improve search visibility with practical on-page, technical and local SEO foundations.",
+    technologies: "Schema.org · JSON-LD",
   },
   {
     icon: Crosshair,
     title: "Lead Generation",
     text: "Connect landing pages, forms, WhatsApp and advertising into a simple lead-generation system.",
+    technologies: "WhatsApp · Supabase",
   },
 ];
 
@@ -316,11 +321,12 @@ export default function Home() {
             </div>
 
             <div className="service-list">
-              {services.map(({ title, text, icon: Icon }) => (
+              {services.map(({ title, text, technologies, icon: Icon }) => (
                 <article className="service-row" key={title}>
                   <div className="service-icon"><Icon aria-hidden="true" /></div>
                   <h3>{title}</h3>
                   <p>{text}</p>
+                  <div className="service-watermark">{technologies}</div>
                 </article>
               ))}
             </div>
