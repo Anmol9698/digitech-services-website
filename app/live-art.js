@@ -3,9 +3,9 @@
 import { useEffect, useRef } from "react";
 
 const palettes = {
-  hero: [0xffffff, 0x9dcbff],
+  hero: [0xffffff, 0xffa0bc],
   blue: [0x6341bd, 0xe8ddff],
-  teal: [0x436829, 0xe9ffa5],
+  peach: [0xb45c4b, 0xffbf97],
   violet: [0xa63b77, 0xffdfef],
 };
 
@@ -21,7 +21,7 @@ function createScene(three, variant, earthMap) {
   const geometries = {
     hero: () => new three.SphereGeometry(1.48, 64, 40),
     blue: () => new three.IcosahedronGeometry(0.96, 0),
-    teal: () => new three.TorusGeometry(0.72, 0.25, 20, 60),
+    peach: () => new three.TorusGeometry(0.72, 0.25, 20, 60),
     violet: () => new three.TorusKnotGeometry(0.62, 0.19, 84, 14, 2, 3),
   };
   const shape = new three.Mesh(

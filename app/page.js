@@ -25,7 +25,7 @@ const projects = [
     description:
       "A premium product-focused web experience with a clean visual system and responsive layouts.",
     tags: ["Design", "Development", "Responsive", "Performance"],
-    accent: "teal",
+    accent: "peach",
     icon: ShoppingBag,
   },
   {
@@ -276,11 +276,10 @@ export default function Home() {
                   <LayoutGrid size={18} aria-hidden="true" />
                   Explore Our Work
                 </button>
+                <a className="hero-whatsapp" href="https://wa.me/918860272855" target="_blank" rel="noreferrer">
+                  <span className="whatsapp-icon" aria-hidden="true" /> Chat on WhatsApp
+                </a>
               </div>
-
-              <a className="hero-whatsapp" href="https://wa.me/918860272855" target="_blank" rel="noreferrer">
-                <span className="whatsapp-icon" aria-hidden="true" /> Chat on WhatsApp
-              </a>
             </div>
 
             <div className="hero-visual" aria-hidden="true">
