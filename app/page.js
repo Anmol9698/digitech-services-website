@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  Building2, Code2, Crosshair, LayoutGrid, Mail, MapPin, Megaphone,
+  Braces, Building2, Code2, Crosshair, LayoutGrid, Mail, MapPin, Megaphone,
   Menu, MessageSquare, MousePointer2, Phone, ScanEye, Search, Send,
   ShoppingBag, TrendingUp, X,
 } from "lucide-react";
@@ -45,30 +45,35 @@ const services = [
     title: "Web Development",
     text: "Fast, responsive and conversion-focused websites built around your business goals.",
     technologies: "Next.js · React",
+    technologyLogos: ["/technology/nextdotjs.svg", "/technology/react.svg"],
   },
   {
     icon: Search,
     title: "Google Ads",
     text: "Reach high-intent customers when they are actively searching for your products or services.",
     technologies: "Google Search Ads",
+    technologyLogos: ["/technology/googleads.svg"],
   },
   {
     icon: Megaphone,
     title: "Meta Ads",
     text: "Build awareness and generate enquiries through targeted Facebook and Instagram campaigns.",
     technologies: "Facebook · Instagram",
+    technologyLogos: ["/technology/facebook.svg", "/technology/instagram.svg"],
   },
   {
     icon: TrendingUp,
     title: "SEO",
     text: "Improve search visibility with practical on-page, technical and local SEO foundations.",
     technologies: "Schema.org · JSON-LD",
+    technologyIcon: Braces,
   },
   {
     icon: Crosshair,
     title: "Lead Generation",
     text: "Connect landing pages, forms, WhatsApp and advertising into a simple lead-generation system.",
     technologies: "WhatsApp · Supabase",
+    technologyLogos: ["/whatsapp.svg", "/technology/supabase.svg"],
   },
 ];
 
@@ -321,12 +326,17 @@ export default function Home() {
             </div>
 
             <div className="service-list">
-              {services.map(({ title, text, technologies, icon: Icon }) => (
+              {services.map(({ title, text, technologies, technologyLogos, technologyIcon: TechnologyIcon, icon: Icon }) => (
                 <article className="service-row" key={title}>
                   <div className="service-icon"><Icon aria-hidden="true" /></div>
                   <h3>{title}</h3>
                   <p>{text}</p>
-                  <div className="service-watermark">{technologies}</div>
+                  <div className="service-watermark" role="img" aria-label={technologies}>
+                    {technologyLogos?.map((src) => (
+                      <img key={src} src={src} alt="" width="36" height="36" loading="lazy" />
+                    ))}
+                    {TechnologyIcon && <TechnologyIcon size={36} aria-hidden="true" />}
+                  </div>
                 </article>
               ))}
             </div>

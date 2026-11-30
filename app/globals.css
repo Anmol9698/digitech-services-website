@@ -296,16 +296,14 @@ h2 span { color: var(--accent-ink); }
 .service-row { display: flex; flex-direction: column; min-width: 0; }
 .service-row p { margin-bottom: 16px; }
 .service-watermark {
-  margin: auto -18px -22px;
-  padding: 9px 18px;
-  border-radius: 0 0 15px 15px;
-  background: linear-gradient(110deg, transparent, #e6f0ff);
-  color: #49648b;
-  font-size: .8125rem;
-  font-weight: 700;
-  letter-spacing: .02em;
-  text-align: right;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: auto;
+  color: #000;
+  opacity: .18;
 }
+.service-watermark :is(img, svg) { display: block; width: 36px; height: 36px; }
 .work-section { background: radial-gradient(ellipse at 78% 5%, #e5d5ff, transparent 64%), #f5effb; }
 .portfolio-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .project-card {
