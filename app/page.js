@@ -11,7 +11,7 @@ import { supabase } from "../lib/supabase";
 
 const projects = [
   {
-    title: "Real Estate Ecosystem",
+    title: "Custom Business Ecosystem",
     category: "Complete Web Development, SEO & Lead Generation",
     description:
       "A modern business website designed to present products professionally and turn visitors into enquiries.",
