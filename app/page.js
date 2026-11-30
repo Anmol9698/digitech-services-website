@@ -662,10 +662,10 @@ export default function Home() {
                 type="submit"
                 disabled={isSubmitting}
               >
-                <Send size={17} aria-hidden="true" />
                 {isSubmitting
                   ? "Sending..."
                   : "Send Enquiry"}
+                <Send size={17} aria-hidden="true" />
               </button>
 
               <small className="form-note">
