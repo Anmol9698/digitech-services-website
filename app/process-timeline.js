@@ -92,7 +92,19 @@ export default function ProcessTimeline() {
 
   return (
     <div className="process-timeline" ref={trackRef}>
-      <div className="process-stage" ref={stageRef}>
+      <div className="process-stage" ref={stageRef} style={{ "--process-last": last }}>
+        <ol className="process-rail" aria-hidden="true">
+          {steps.map(({ title }, index) => (
+            <li
+              key={title}
+              className="process-rail-marker"
+              data-reached={index <= active ? "" : undefined}
+              data-current={index === active ? "" : undefined}
+            >
+              {String(index + 1).padStart(2, "0")}
+            </li>
+          ))}
+        </ol>
         <div className="process-panels">
           {steps.map(({ title, text, outcome, icon: Icon }, index) => (
             <article
@@ -112,9 +124,6 @@ export default function ProcessTimeline() {
               </div>
             </article>
           ))}
-        </div>
-        <div className="process-progress" aria-hidden="true">
-          {steps.map(({ title }, index) => <span key={title} data-reached={index <= active ? "" : undefined} />)}
         </div>
       </div>
     </div>
