@@ -39,20 +39,15 @@ function createScene(three, variant, earthMap) {
   axis.add(shape);
   sculpture.add(axis);
 
-  const orbit = new three.Mesh(
-    new three.TorusGeometry(hero ? 1.86 : 1.2, hero ? 0.014 : 0.012, 8, 100),
-    new three.MeshBasicMaterial({ color: accent }),
-  );
-  orbit.rotation.set(1.05, 0.28, -0.5);
-  sculpture.add(orbit);
-
-  const secondOrbit = hero
-    ? new three.Mesh(
-        new three.TorusGeometry(2.02, 0.01, 8, 100),
-        new three.MeshBasicMaterial({ color: 0xffc5a6, transparent: true, opacity: 0.74 }),
-      )
-    : null;
-  if (secondOrbit) sculpture.add(secondOrbit);
+  let orbit = null;
+  if (!hero) {
+    orbit = new three.Mesh(
+      new three.TorusGeometry(1.2, 0.012, 8, 100),
+      new three.MeshBasicMaterial({ color: accent }),
+    );
+    orbit.rotation.set(1.05, 0.28, -0.5);
+    sculpture.add(orbit);
+  }
 
   const light = new three.DirectionalLight(0xfff2fc, hero ? 2.1 : 3.5);
   light.position.set(hero ? -3 : 3, 4, 5);
@@ -60,7 +55,7 @@ function createScene(three, variant, earthMap) {
   rim.position.set(-4, -1, -2);
   scene.add(light, rim, new three.HemisphereLight(0xe8d6ff, 0x332042, 1.8));
 
-  return { scene, camera, sculpture, shape, orbit, secondOrbit };
+  return { scene, camera, sculpture, shape, orbit };
 }
 
 export default function LiveArt({ variant }) {
@@ -106,7 +101,7 @@ export default function LiveArt({ variant }) {
         earthMap.colorSpace = three.SRGBColorSpace;
         earthMap.needsUpdate = true;
       }
-      const { scene, camera, sculpture, shape, orbit, secondOrbit } = createScene(three, variant, earthMap);
+      const { scene, camera, sculpture, shape, orbit } = createScene(three, variant, earthMap);
       let frame = 0;
       let elapsed = 0;
       let previous = 0;
@@ -127,10 +122,8 @@ export default function LiveArt({ variant }) {
         previous = time;
         sculpture.rotation.x += (pointerY * 0.32 - sculpture.rotation.x) * 0.06;
         sculpture.rotation.y += (pointerX * 0.4 - sculpture.rotation.y) * 0.06;
-        if (secondOrbit) {
+        if (earthMap) {
           shape.rotation.y = elapsed * 0.24;
-          orbit.rotation.set(1.04, elapsed * 0.19 + 0.46, 0);
-          secondOrbit.rotation.set(elapsed * -0.21 + 0.7, -0.84, 0);
         } else {
           shape.rotation.set(0.3 + elapsed * 0.22, elapsed * 0.43, -0.18);
           orbit.rotation.z = -0.5 + elapsed * 0.18;
@@ -179,10 +172,8 @@ export default function LiveArt({ variant }) {
         shape.geometry.dispose();
         shape.material.dispose();
         earthMap?.dispose();
-        orbit.geometry.dispose();
-        orbit.material.dispose();
-        secondOrbit?.geometry.dispose();
-        secondOrbit?.material.dispose();
+        orbit?.geometry.dispose();
+        orbit?.material.dispose();
         renderer.dispose();
         renderer.forceContextLoss();
         animation = undefined;
