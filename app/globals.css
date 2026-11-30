@@ -83,8 +83,7 @@ h2 span { color: var(--purple); }
 .nav-links .nav-cta:hover { background: var(--dark-raised); color: var(--accent); }
 .primary-btn:hover { color: var(--dark); background: #ecffb8; transform: translateY(-2px); }
 .primary-btn:disabled { cursor: wait; opacity: .7; transform: none; }
-.menu-btn { display: none; width: 44px; height: 44px; }
-.menu-btn span { display: block; width: 21px; height: 2px; margin: 5px auto; background: currentColor; }
+.menu-btn { display: none; place-items: center; width: 44px; height: 44px; }
 
 .hero { overflow: hidden; background: var(--dark); color: var(--white); }
 .hero-inner {
@@ -114,6 +113,9 @@ h2 span { color: var(--purple); }
 .hero-copy > p { max-width: 44ch; margin: 0; color: #d4cbe0; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
 .text-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   padding: 13px 19px;
   border: 1px solid #665577;
   border-radius: 9px;
@@ -314,6 +316,13 @@ h2 span { color: var(--purple); }
 .contact-details { margin-top: 22px; }
 .contact-details a, .hero-whatsapp { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-weight: 700; }
 .hero-whatsapp { margin-top: 19px; }
+.whatsapp-icon {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  background: #54e891;
+  mask: url("/whatsapp.svg") center / contain no-repeat;
+}
 .contact-details a:hover, .hero-whatsapp:hover { text-decoration: underline; }
 .contact-form {
   min-width: 0;
@@ -367,7 +376,7 @@ a.contact-item:hover { color: var(--purple); }
 
 .modal-backdrop { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 16px; background: #110c1ad9; backdrop-filter: blur(5px); }
 .project-modal { position: relative; width: min(540px, 100%); max-height: 100%; overflow: auto; padding: 22px; border-radius: 19px; background: var(--white); }
-.modal-close { position: absolute; top: 29px; right: 29px; border: 0; border-radius: 8px; width: 40px; height: 40px; background: var(--white); color: var(--ink); font-size: 1.5rem; }
+.modal-close { position: absolute; top: 29px; right: 29px; display: grid; place-items: center; border: 0; border-radius: 8px; width: 40px; height: 40px; background: var(--white); color: var(--ink); }
 .modal-preview { min-height: 145px; margin-bottom: 17px; border-radius: 11px; }
 .project-modal h2 { margin: 8px 0; font-size: clamp(1.8rem, 5vw, 2.6rem); }
 .project-modal .primary-btn { margin-top: 20px; background: var(--dark); color: var(--white); }
@@ -380,7 +389,7 @@ a.contact-item:hover { color: var(--purple); }
 @media (max-width: 760px) {
   .container { width: calc(100% - 36px); }
   .nav { min-height: 72px; }
-  .menu-btn { display: block; }
+  .menu-btn { display: grid; }
   .nav-links { display: none; }
   .nav-links.open {
     display: grid;

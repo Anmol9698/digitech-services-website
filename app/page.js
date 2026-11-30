@@ -1,6 +1,10 @@
 "use client";
 
-import { Building2, Code2, Crosshair, Mail, MapPin, Megaphone, MessageCircle, MousePointer2, Phone, Search, ShoppingBag, TrendingUp } from "lucide-react";
+import {
+  Building2, Code2, Crosshair, LayoutGrid, Mail, MapPin, Megaphone,
+  Menu, MessageSquare, MousePointer2, Phone, ScanEye, Search, Send,
+  ShoppingBag, TrendingUp, X,
+} from "lucide-react";
 import { useState } from "react";
 import LiveArt from "./live-art";
 import { supabase } from "../lib/supabase";
@@ -243,9 +247,7 @@ export default function Home() {
             aria-expanded={menuOpen}
             aria-controls="main-navigation"
           >
-            <span></span>
-            <span></span>
-            <span></span>
+            {menuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
           </button>
         </nav>
       </header>
@@ -267,15 +269,17 @@ export default function Home() {
 
               <div className="hero-actions">
                 <button className="primary-btn" onClick={() => scrollTo("contact")}>
+                  <MessageSquare size={18} aria-hidden="true" />
                   Start a Project
                 </button>
                 <button className="text-btn" onClick={() => scrollTo("work")}>
+                  <LayoutGrid size={18} aria-hidden="true" />
                   Explore Our Work
                 </button>
               </div>
 
               <a className="hero-whatsapp" href="https://wa.me/918860272855" target="_blank" rel="noreferrer">
-                <MessageCircle size={18} aria-hidden="true" /> Chat on WhatsApp
+                <span className="whatsapp-icon" aria-hidden="true" /> Chat on WhatsApp
               </a>
             </div>
 
@@ -373,6 +377,7 @@ export default function Home() {
                       onClick={() => setActiveProject(project)}
                       aria-label={`View ${project.title}`}
                     >
+                      <ScanEye size={17} aria-hidden="true" />
                       <span>View Project</span>
                     </button>
                   </div>
@@ -501,7 +506,7 @@ export default function Home() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <MessageCircle size={18} aria-hidden="true" /> WhatsApp us
+                  <span className="whatsapp-icon" aria-hidden="true" /> WhatsApp us
                 </a>
               </div>
             </div>
@@ -658,6 +663,7 @@ export default function Home() {
                 type="submit"
                 disabled={isSubmitting}
               >
+                <Send size={17} aria-hidden="true" />
                 {isSubmitting
                   ? "Sending..."
                   : "Send Enquiry"}
@@ -762,7 +768,7 @@ export default function Home() {
               autoFocus
               onClick={() => setActiveProject(null)}
             >
-              ×
+              <X size={21} aria-hidden="true" />
             </button>
 
             <div
