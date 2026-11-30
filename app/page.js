@@ -735,7 +735,6 @@ export default function Home() {
           </div>
 
           <div className="footer-social-block">
-            <h3>Instagram</h3>
             <a
               href="https://www.instagram.com/digitech_services_ltd"
               className="contact-item"
@@ -747,7 +746,7 @@ export default function Home() {
                 <circle cx="12" cy="12" r="4" />
                 <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
               </svg>
-              <span>View Profile</span>
+              <span>Instagram</span>
             </a>
           </div>
         </div>
