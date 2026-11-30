@@ -733,6 +733,23 @@ export default function Home() {
               </div>
             </div>
           </div>
+
+          <div className="footer-social-block">
+            <h3>Instagram</h3>
+            <a
+              href="https://www.instagram.com/digitech_services_ltd"
+              className="contact-item"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+              <span>View Profile</span>
+            </a>
+          </div>
         </div>
 
         <div className="container footer-bottom">
@@ -742,19 +759,6 @@ export default function Home() {
 
           <span>Digital growth, built properly.</span>
 
-          <a
-            href="https://www.instagram.com/digitech_services_ltd"
-            className="contact-item footer-social"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-              <rect x="2" y="2" width="20" height="20" rx="5" />
-              <circle cx="12" cy="12" r="4" />
-              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-            </svg>
-            <span>Instagram</span>
-          </a>
         </div>
       </footer>
 

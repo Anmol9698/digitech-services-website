@@ -414,7 +414,7 @@ h2 span { color: var(--accent-ink); }
 .form-note { color: #525e7a; font-size: .875rem; }
 
 footer { padding-block: 18px 14px; border-top: 1px solid var(--line); background: var(--white); color: var(--ink); }
-.footer-main { display: grid; grid-template-columns: .5fr 1fr 1.2fr; align-items: start; gap: 14px 24px; padding-bottom: 14px; }
+.footer-main { display: grid; grid-template-columns: minmax(0, .5fr) minmax(0, 1fr) minmax(0, 1.2fr) max-content; align-items: start; gap: 14px 24px; padding-bottom: 14px; }
 .footer-brand { width: min(100%, 120px); }
 .footer-brand img { display: block; width: 100%; height: auto; }
 .footer-main h3 { margin: 0 0 7px; font-size: 1.125rem; }
@@ -424,7 +424,6 @@ footer { padding-block: 18px 14px; border-top: 1px solid var(--line); background
 .contact-item { display: inline-flex; align-items: center; gap: 9px; overflow-wrap: anywhere; }
 .contact-item svg { flex: none; color: var(--accent-ink); }
 .footer-bottom { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--line); }
-.footer-social { margin-inline-start: auto; }
 
 .modal-backdrop { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 16px; background: #110c1ad9; backdrop-filter: blur(5px); }
 .project-modal { position: relative; width: min(540px, 100%); max-height: 100%; overflow: auto; padding: 22px; border-radius: 19px; background: var(--white); }
@@ -460,8 +459,7 @@ footer { padding-block: 18px 14px; border-top: 1px solid var(--line); background
   .section-head, .industries-inner, .contact-box { grid-template-columns: 1fr; }
   .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .service-list, .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .footer-main { grid-template-columns: 1fr 1fr; }
-  .footer-brand { grid-column: 1 / -1; }
+  .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 500px) {
@@ -469,9 +467,8 @@ footer { padding-block: 18px 14px; border-top: 1px solid var(--line); background
   .portfolio-grid { grid-template-columns: 1fr; }
   .project-preview { min-height: 170px; }
   .contact-form { grid-template-columns: minmax(0, 1fr); }
-  .footer-main { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 10px; }
+  .footer-main { gap: 14px; }
   .footer-brand { width: 100px; }
-  .footer-social { margin-inline-start: 0; }
 }
 
 @media (max-width: 350px) {
