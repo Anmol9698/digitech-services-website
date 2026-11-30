@@ -42,3 +42,7 @@ The contact form currently prevents the default submit because a backend endpoin
 
 The current project previews are CSS mockups so the website works immediately.
 Replace the preview area with real screenshots of your completed projects when you have them.
+
+## Globe imagery
+
+The Earth day map is by [Solar System Scope](https://www.solarsystemscope.com/textures/) and is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The homepage applies lighting to the texture and uses it as the static globe fallback.

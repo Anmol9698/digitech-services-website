@@ -3,13 +3,13 @@
 import { useEffect, useRef } from "react";
 
 const palettes = {
-  hero: [0xa77aff, 0xdaf881],
+  hero: [0xffffff, 0x9dcbff],
   blue: [0x6341bd, 0xe8ddff],
   teal: [0x436829, 0xe9ffa5],
   violet: [0xa63b77, 0xffdfef],
 };
 
-function createScene(three, variant) {
+function createScene(three, variant, earthMap) {
   const hero = variant === "hero";
   const [color, accent] = palettes[variant];
   const scene = new three.Scene();
@@ -19,7 +19,7 @@ function createScene(three, variant) {
   scene.add(sculpture);
 
   const geometries = {
-    hero: () => new three.TorusKnotGeometry(0.98, 0.3, 144, 20),
+    hero: () => new three.SphereGeometry(1.48, 64, 40),
     blue: () => new three.IcosahedronGeometry(0.96, 0),
     teal: () => new three.TorusGeometry(0.72, 0.25, 20, 60),
     violet: () => new three.TorusKnotGeometry(0.62, 0.19, 84, 14, 2, 3),
@@ -28,12 +28,16 @@ function createScene(three, variant) {
     geometries[variant](),
     new three.MeshStandardMaterial({
       color,
-      roughness: 0.26,
-      metalness: 0.22,
+      map: earthMap,
+      roughness: hero ? 0.88 : 0.26,
+      metalness: hero ? 0 : 0.22,
       flatShading: variant === "blue",
     }),
   );
-  sculpture.add(shape);
+  const axis = new three.Group();
+  if (hero) axis.rotation.z = -0.41;
+  axis.add(shape);
+  sculpture.add(axis);
 
   const orbit = new three.Mesh(
     new three.TorusGeometry(hero ? 1.86 : 1.2, hero ? 0.014 : 0.012, 8, 100),
@@ -42,8 +46,8 @@ function createScene(three, variant) {
   orbit.rotation.set(1.05, 0.28, -0.5);
   sculpture.add(orbit);
 
-  const light = new three.DirectionalLight(0xfff2fc, 3.5);
-  light.position.set(3, 4, 5);
+  const light = new three.DirectionalLight(0xfff2fc, hero ? 2.1 : 3.5);
+  light.position.set(hero ? -3 : 3, 4, 5);
   const rim = new three.DirectionalLight(accent, 2.4);
   rim.position.set(-4, -1, -2);
   scene.add(light, rim, new three.HemisphereLight(0xe8d6ff, 0x332042, 1.8));
@@ -67,9 +71,11 @@ export default function LiveArt({ variant }) {
       if (!mounted || !visible || motion.matches || loading || animation) return;
       loading = true;
       try {
-        const three = await import("three");
+        const earthImage = variant === "hero" ? new Image() : null;
+        if (earthImage) earthImage.src = "/earth-daymap.jpg";
+        const [three] = await Promise.all([import("three"), earthImage?.decode()]);
         if (!mounted || !visible || motion.matches) return;
-        animation = mountScene(three);
+        animation = mountScene(three, earthImage);
       } catch {
         // Leave the static illustration visible if WebGL or the bundle is unavailable.
         if (mounted) intersection.disconnect();
@@ -78,7 +84,7 @@ export default function LiveArt({ variant }) {
       }
     }
 
-    function mountScene(three) {
+    function mountScene(three, earthImage) {
       const canvas = document.createElement("canvas");
       const context = canvas.getContext("webgl2", { alpha: true, antialias: true });
       if (!context) {
@@ -87,7 +93,12 @@ export default function LiveArt({ variant }) {
       }
       const renderer = new three.WebGLRenderer({ canvas, context, alpha: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-      const { scene, camera, sculpture, shape, orbit } = createScene(three, variant);
+      const earthMap = earthImage ? new three.Texture(earthImage) : null;
+      if (earthMap) {
+        earthMap.colorSpace = three.SRGBColorSpace;
+        earthMap.needsUpdate = true;
+      }
+      const { scene, camera, sculpture, shape, orbit } = createScene(three, variant, earthMap);
       let frame = 0;
       let elapsed = 0;
       let previous = 0;
@@ -108,9 +119,13 @@ export default function LiveArt({ variant }) {
         previous = time;
         sculpture.rotation.x += (pointerY * 0.32 - sculpture.rotation.x) * 0.06;
         sculpture.rotation.y += (pointerX * 0.4 - sculpture.rotation.y) * 0.06;
-        shape.rotation.set(0.3 + elapsed * 0.22, elapsed * 0.43, -0.18);
-        orbit.rotation.z = -0.5 + elapsed * 0.18;
-        sculpture.position.y = Math.sin(elapsed * 1.35) * 0.11;
+        if (earthMap) {
+          shape.rotation.y = elapsed * 0.24;
+        } else {
+          shape.rotation.set(0.3 + elapsed * 0.22, elapsed * 0.43, -0.18);
+          orbit.rotation.z = -0.5 + elapsed * 0.18;
+          sculpture.position.y = Math.sin(elapsed * 1.35) * 0.11;
+        }
         renderer.render(scene, camera);
         if (!ready) {
           host.dataset.ready = "true";
@@ -153,6 +168,7 @@ export default function LiveArt({ variant }) {
         delete host.dataset.ready;
         shape.geometry.dispose();
         shape.material.dispose();
+        earthMap?.dispose();
         orbit.geometry.dispose();
         orbit.material.dispose();
         renderer.dispose();

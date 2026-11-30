@@ -149,9 +149,10 @@ h2 span { color: var(--purple); }
   aspect-ratio: 1;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 40% 25%, #f3e8ff, transparent 37%),
-    radial-gradient(circle at 37% 33%, #bb9cfe 5%, #784ac4 43%, #3b216e 70%, #201132 92%);
-  box-shadow: inset -10px -13px 27px #d4abff36, 0 0 70px #a36bff4d;
+    radial-gradient(circle at 30% 23%, #a6caff38, transparent 45%),
+    radial-gradient(circle at 34% 29%, transparent 26%, #0b143d9c 84%),
+    #17396d url("/earth-daymap.jpg") center / 200% 100% no-repeat;
+  box-shadow: inset 0 0 18px #80baff85, 0 0 48px #5989ef55;
 }
 .orbit {
   position: absolute;
@@ -351,17 +352,18 @@ h2 span { color: var(--purple); }
 .contact-form .primary-btn { grid-column: 1 / -1; justify-self: start; }
 .form-note { color: #d4cbe0; font-size: .875rem; }
 
-footer { padding-block: 48px 24px; border-top: 1px solid var(--line); background: var(--white); color: var(--ink); }
-.footer-main { display: grid; grid-template-columns: 1fr .65fr 1fr; align-items: center; gap: 30px; padding-bottom: 34px; }
-.footer-brand { width: min(100%, 190px); }
+footer { padding-block: 18px 14px; border-top: 1px solid var(--line); background: var(--white); color: var(--ink); }
+.footer-main { display: grid; grid-template-columns: 1fr .65fr 1fr; align-items: center; gap: 14px 26px; padding-bottom: 14px; }
+.footer-brand { width: min(100%, 120px); }
 .footer-brand img { display: block; width: 100%; height: auto; }
-.footer-main h3 { margin: 0 0 12px; font-size: 1.25rem; }
+.footer-main h3 { margin: 0 0 7px; font-size: 1.125rem; }
 .footer-bottom { color: var(--muted); font-size: .875rem; }
-.contact-list, .explore-list { display: grid; gap: 7px; justify-items: start; }
+.contact-list, .explore-list { display: grid; gap: 4px; justify-items: start; }
+.explore-list button { padding-block: 1px; }
 .contact-item { display: inline-flex; align-items: center; gap: 9px; overflow-wrap: anywhere; }
 a.contact-item:hover { color: var(--purple); }
 .contact-item svg { flex: none; color: var(--purple); }
-.footer-bottom { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; padding-top: 18px; border-top: 1px solid var(--line); }
+.footer-bottom { display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--line); }
 
 .modal-backdrop { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 16px; background: #110c1ad9; backdrop-filter: blur(5px); }
 .project-modal { position: relative; width: min(540px, 100%); max-height: 100%; overflow: auto; padding: 22px; border-radius: 19px; background: var(--white); }
@@ -404,7 +406,8 @@ a.contact-item:hover { color: var(--purple); }
   .portfolio-grid { grid-template-columns: 1fr; }
   .project-preview { min-height: 170px; }
   .contact-form { grid-template-columns: minmax(0, 1fr); }
-  .footer-main { grid-template-columns: 1fr; }
+  .footer-main { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 10px; }
+  .footer-brand { width: 100px; }
 }
 
 @media (max-width: 350px) {
