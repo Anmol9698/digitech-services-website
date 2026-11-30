@@ -1,87 +1,129 @@
 "use client";
 
-import { Code2, Crosshair, Rocket, Search, TrendingUp } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { ArrowLeft, ArrowRight, Code2, Crosshair, Rocket, Search, TrendingUp } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 const steps = [
-  { title: "Discover", text: "Understand your business, audience, goals and opportunities.", icon: Search },
-  { title: "Strategize", text: "Choose the right mix of website, ads, SEO and lead generation.", icon: Crosshair },
-  { title: "Build", text: "Design and develop an experience that is fast, clear and conversion-focused.", icon: Code2 },
-  { title: "Launch", text: "Deploy, connect tracking and put your digital system to work.", icon: Rocket },
-  { title: "Optimize", text: "Use performance data to improve visibility, leads and results.", icon: TrendingUp },
+  {
+    title: "Discover",
+    text: "We start with your goals, customers, and the questions they ask before buying. We review your website, campaigns, and enquiry flow to see where you are losing attention or leads.",
+    outcome: "A brief that records your priorities, audience, and what success should look like.",
+    icon: Search,
+  },
+  {
+    title: "Strategize",
+    text: "We decide what to build first and which channels support it. Together we plan the pages, campaigns, and conversion actions that fit your budget and business goals.",
+    outcome: "A prioritized roadmap with a scope, channel plan, and measures of success.",
+    icon: Crosshair,
+  },
+  {
+    title: "Build",
+    text: "We turn the plan into working pages and campaigns. You review the design and copy while we test mobile layouts, page speed, enquiry forms, and WhatsApp links.",
+    outcome: "A working preview you can review before it goes live.",
+    icon: Code2,
+  },
+  {
+    title: "Launch",
+    text: "We publish the approved work and check key paths on the live site. We confirm that enquiries reach the right destination and that agreed conversion events are recorded.",
+    outcome: "A live site or campaign with verified enquiry and tracking paths.",
+    icon: Rocket,
+  },
+  {
+    title: "Optimize",
+    text: "We use search, campaign, and enquiry data to see what is working. We prioritize changes to pages, targeting, or messaging based on where they can make the biggest difference.",
+    outcome: "A performance review with findings and clear next actions.",
+    icon: TrendingUp,
+  },
 ];
 
+function getScrollRange(track, stage) {
+  const stickyTop = Number.parseFloat(getComputedStyle(stage).top);
+  const distance = track.clientHeight - stage.offsetHeight;
+  if (!Number.isFinite(stickyTop) || distance <= 0) return null;
+  return { start: window.scrollY + track.getBoundingClientRect().top - stickyTop, distance };
+}
+
 export default function ProcessTimeline() {
-  const timelineRef = useRef(null);
+  const trackRef = useRef(null);
+  const stageRef = useRef(null);
+  const [active, setActive] = useState(0);
+  const last = steps.length - 1;
 
   useEffect(() => {
-    const timeline = timelineRef.current;
-    const entries = Array.from(timeline.querySelectorAll(".process-step"));
-    const markers = entries.map((entry) => entry.querySelector(".process-marker"));
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const track = trackRef.current;
+    const stage = stageRef.current;
     let frame = 0;
 
-    function update() {
-      frame = 0;
-      const centers = markers.map((marker) => {
-        const { top, height } = marker.getBoundingClientRect();
-        return top + height / 2;
-      });
-      const length = centers[centers.length - 1] - centers[0];
-      const scrollLine = window.innerHeight * 0.65;
-      const progress = Math.min(1, Math.max(0, (scrollLine - centers[0]) / Math.max(length, 1)));
-      timeline.style.setProperty("--timeline-length", length + "px");
-      timeline.style.setProperty("--timeline-progress", progress);
-      entries.forEach((entry, index) => {
-        entry.toggleAttribute("data-reached", centers[index] <= scrollLine);
-      });
-    }
-
     function scheduleUpdate() {
-      if (!motion.matches && !frame) frame = requestAnimationFrame(update);
-    }
-
-    function updateMotion() {
-      if (motion.matches) {
-        cancelAnimationFrame(frame);
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
         frame = 0;
-        timeline.style.removeProperty("--timeline-progress");
-        entries.forEach((entry) => entry.removeAttribute("data-reached"));
-      } else {
-        scheduleUpdate();
-      }
+        const range = getScrollRange(track, stage);
+        if (!range) return;
+        const progress = (window.scrollY - range.start) / range.distance;
+        setActive(Math.max(0, Math.min(last, Math.round(progress * last))));
+      });
     }
 
-    const resizeObserver = new ResizeObserver(scheduleUpdate);
-    resizeObserver.observe(timeline);
+    const observer = new ResizeObserver(scheduleUpdate);
+    observer.observe(stage);
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", scheduleUpdate);
-    motion.addEventListener("change", updateMotion);
-    updateMotion();
+    scheduleUpdate();
 
     return () => {
       cancelAnimationFrame(frame);
-      resizeObserver.disconnect();
+      observer.disconnect();
       window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", scheduleUpdate);
-      motion.removeEventListener("change", updateMotion);
     };
-  }, []);
+  }, [last]);
+
+  function travelTo(index) {
+    if (index < 0 || index > last) return;
+    const range = getScrollRange(trackRef.current, stageRef.current);
+    if (!range) {
+      setActive(index);
+      return;
+    }
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({
+      top: range.start + range.distance * (index / last),
+      behavior: reducedMotion ? "instant" : "smooth",
+    });
+  }
 
   return (
-    <ol className="process-timeline" ref={timelineRef} role="list">
-      {steps.map(({ title, text, icon: Icon }, index) => (
-        <li className="process-step" key={title}>
-          <span className="process-marker" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-          <div className="process-card">
-            <Icon className="process-icon" size={22} aria-hidden="true" />
-            <div>
+    <div className="process-timeline" ref={trackRef}>
+      <div className="process-stage" ref={stageRef}>
+        <div className="process-panels">
+          {steps.map(({ title, text, outcome, icon: Icon }, index) => (
+            <article className="process-card" key={title} data-current={index === active ? "" : undefined}>
+              <div className="process-card-top">
+                <div className="process-icon"><Icon size={25} aria-hidden="true" /></div>
+                <span>Step {String(index + 1).padStart(2, "0")} of {String(steps.length).padStart(2, "0")}</span>
+              </div>
               <h3>{title}</h3>
               <p>{text}</p>
-            </div>
+              <div className="process-outcome">
+                <strong>What you get</strong>
+                <p>{outcome}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div className="process-controls" aria-label="Process timeline controls">
+          <button type="button" aria-disabled={active === 0} onClick={() => travelTo(active - 1)}>
+            <ArrowLeft size={17} aria-hidden="true" /> Back
+          </button>
+          <div className="process-progress" aria-hidden="true">
+            {steps.map(({ title }, index) => <span key={title} data-reached={index <= active ? "" : undefined} />)}
           </div>
-        </li>
-      ))}
-    </ol>
+          <button type="button" aria-disabled={active === last} onClick={() => travelTo(active + 1)}>
+            Next <ArrowRight size={17} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }
