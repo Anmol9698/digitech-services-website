@@ -49,11 +49,14 @@ function createScene(three, variant, earthMap) {
     sculpture.add(orbit);
   }
 
-  const light = new three.DirectionalLight(0xfff2fc, hero ? 2.1 : 3.5);
+  const light = new three.DirectionalLight(hero ? 0xfff9ef : 0xfff2fc, hero ? 2.6 : 3.5);
   light.position.set(hero ? -3 : 3, 4, 5);
   const rim = new three.DirectionalLight(accent, 2.4);
   rim.position.set(-4, -1, -2);
-  scene.add(light, rim, new three.HemisphereLight(0xe8d6ff, 0x332042, 1.8));
+  const fill = hero
+    ? new three.HemisphereLight(0xe5f2ff, 0x9badc9, 2.3)
+    : new three.HemisphereLight(0xe8d6ff, 0x332042, 1.8);
+  scene.add(light, rim, fill);
 
   return { scene, camera, sculpture, shape, orbit };
 }
