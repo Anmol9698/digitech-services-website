@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { createIndustryModel } from "./industry-models";
 
 const palettes = {
   hero: [0xffffff, 0xffa0bc],
@@ -9,12 +10,12 @@ const palettes = {
   violet: [0x7847bb, 0xe9d2ff],
 };
 
-function createScene(three, variant, earthMap) {
+function createScene(three, variant, earthMap, industry) {
   const hero = variant === "hero";
-  const [color, accent] = palettes[variant];
+  const [color, accent] = industry ? [0xffffff, 0xe5edff] : palettes[variant];
   const scene = new three.Scene();
   const camera = new three.PerspectiveCamera(35, 1, 0.1, 30);
-  camera.position.z = hero ? 7.6 : 6.2;
+  camera.position.z = industry ? 5.7 : hero ? 7.6 : 6.2;
   const sculpture = new three.Group();
   scene.add(sculpture);
 
@@ -24,7 +25,7 @@ function createScene(three, variant, earthMap) {
     cyan: () => new three.TorusGeometry(0.72, 0.25, 20, 60),
     violet: () => new three.TorusKnotGeometry(0.62, 0.19, 84, 14, 2, 3),
   };
-  const shape = new three.Mesh(
+  const shape = industry ? createIndustryModel(three, industry) : new three.Mesh(
     geometries[variant](),
     new three.MeshStandardMaterial({
       color,
@@ -40,7 +41,7 @@ function createScene(three, variant, earthMap) {
   sculpture.add(axis);
 
   let orbit = null;
-  if (!hero) {
+  if (!hero && !industry) {
     orbit = new three.Mesh(
       new three.TorusGeometry(1.2, 0.012, 8, 100),
       new three.MeshBasicMaterial({ color: accent }),
@@ -61,7 +62,7 @@ function createScene(three, variant, earthMap) {
   return { scene, camera, sculpture, shape, orbit };
 }
 
-export default function LiveArt({ variant }) {
+export default function LiveArt({ variant, industry }) {
   const hostRef = useRef(null);
 
   useEffect(() => {
@@ -98,13 +99,13 @@ export default function LiveArt({ variant }) {
         return;
       }
       const renderer = new three.WebGLRenderer({ canvas, context, alpha: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, industry ? 1.25 : 1.5));
       const earthMap = earthImage ? new three.Texture(earthImage) : null;
       if (earthMap) {
         earthMap.colorSpace = three.SRGBColorSpace;
         earthMap.needsUpdate = true;
       }
-      const { scene, camera, sculpture, shape, orbit } = createScene(three, variant, earthMap);
+      const { scene, camera, sculpture, shape, orbit } = createScene(three, variant, earthMap, industry);
       let frame = 0;
       let elapsed = 0;
       let previous = 0;
@@ -125,7 +126,10 @@ export default function LiveArt({ variant }) {
         previous = time;
         sculpture.rotation.x += (pointerY * 0.32 - sculpture.rotation.x) * 0.06;
         sculpture.rotation.y += (pointerX * 0.4 - sculpture.rotation.y) * 0.06;
-        if (earthMap) {
+        if (industry) {
+          shape.rotation.set(0.22, 0.36 + Math.sin(elapsed * 0.72) * 0.45, 0);
+          sculpture.position.y = Math.sin(elapsed * 1.25) * 0.06;
+        } else if (earthMap) {
           shape.rotation.y = elapsed * 0.24;
         } else {
           shape.rotation.set(0.3 + elapsed * 0.22, elapsed * 0.43, -0.18);
@@ -172,11 +176,14 @@ export default function LiveArt({ variant }) {
         canvas.removeEventListener("webglcontextlost", loseContext);
         canvas.remove();
         delete host.dataset.ready;
-        shape.geometry.dispose();
-        shape.material.dispose();
+        const materials = new Set();
+        scene.traverse((object) => {
+          if (!object.isMesh) return;
+          object.geometry.dispose();
+          materials.add(object.material);
+        });
+        materials.forEach((material) => material.dispose());
         earthMap?.dispose();
-        orbit?.geometry.dispose();
-        orbit?.material.dispose();
         renderer.dispose();
         renderer.forceContextLoss();
         animation = undefined;
@@ -196,7 +203,8 @@ export default function LiveArt({ variant }) {
 
     const intersection = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
-      if (animation) animation.updateLoop();
+      if (industry && !visible) animation?.stop();
+      else if (animation) animation.updateLoop();
       else start();
     });
     intersection.observe(host);
@@ -213,7 +221,7 @@ export default function LiveArt({ variant }) {
       motion.removeEventListener("change", updateMotion);
       animation?.stop();
     };
-  }, [variant]);
+  }, [variant, industry]);
 
   return <div className="live-art" ref={hostRef} aria-hidden="true" />;
 }

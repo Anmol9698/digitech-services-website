@@ -530,7 +530,9 @@ h2 span { color: var(--accent-ink); }
   width: min(86%, 205px);
   height: auto;
   max-height: 166px;
+  transition: opacity .25s ease;
 }
+.industry-scene .live-art[data-ready] + .industry-illustration { opacity: 0; }
 .industry-illustration .art-object {
   stroke: var(--scene-ink);
   stroke-width: 1.6;

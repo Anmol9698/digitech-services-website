@@ -469,6 +469,7 @@ export default function Home() {
               {industries.map(({ name, scene }) => (
                 <li className="industry-card" key={name}>
                   <div className="industry-scene" aria-hidden="true">
+                    <LiveArt industry={scene} />
                     <IndustryArt scene={scene} />
                   </div>
                   <span className="industry-name">{name}</span>
