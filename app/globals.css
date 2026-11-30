@@ -197,6 +197,18 @@ h2 span { color: var(--purple); }
 .glyph-code { left: 6%; bottom: 27%; transform: rotate(-10deg); }
 .glyph-growth { right: 9%; top: 15%; background: var(--accent); color: var(--dark); border-color: var(--accent); transform: rotate(10deg); }
 .glyph-click { right: 8%; bottom: 16%; transform: rotate(8deg); }
+.live-art {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+.live-art canvas { display: block; width: 100%; height: 100%; }
+.live-art[data-ready] { opacity: 1; }
+.live-art[data-ready] ~ :is(.orbit, .hero-sphere, .project-art) { opacity: 0; }
+.hero-visual :is(.orbit, .hero-sphere), .project-preview .project-art { transition: opacity .35s ease; }
 
 .section { padding-block: clamp(58px, 8vw, 112px); }
 .section-head {
@@ -244,6 +256,7 @@ h2 span { color: var(--purple); }
     var(--project-background, #cfc4f5);
   color: var(--project-ink, #3e2576);
 }
+.project-preview { position: relative; isolation: isolate; overflow: hidden; }
 .teal { --project-background: #daebba; --project-ink: #304927; }
 .violet { --project-background: #edcbe0; --project-ink: #6c2b56; }
 .project-art {

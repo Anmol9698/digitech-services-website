@@ -2,6 +2,7 @@
 
 import { Building2, Code2, Crosshair, Mail, MapPin, Megaphone, MessageCircle, MousePointer2, Phone, Search, ShoppingBag, TrendingUp } from "lucide-react";
 import { useState } from "react";
+import LiveArt from "./live-art";
 import { supabase } from "../lib/supabase";
 
 const projects = [
@@ -279,6 +280,7 @@ export default function Home() {
             </div>
 
             <div className="hero-visual" aria-hidden="true">
+              <LiveArt variant="hero" />
               <div className="orbit orbit-outer"></div>
               <div className="orbit orbit-inner"></div>
               <div className="hero-sphere"></div>
@@ -347,6 +349,7 @@ export default function Home() {
                 <article
                   className="project-card" key={project.title}>
                   <div className={`project-preview ${project.accent}`} aria-hidden="true">
+                    <LiveArt variant={project.accent} />
                     <div className="project-art"><project.icon /></div>
                   </div>
 
