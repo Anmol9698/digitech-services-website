@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import IndustryArt from "./industry-art";
 import LiveArt from "./live-art";
 import ProcessTimeline from "./process-timeline";
+import SiteChat from "./site-chat";
 import { supabase } from "../lib/supabase";
 
 const projects = [
@@ -759,6 +760,8 @@ export default function Home() {
 
         </div>
       </footer>
+
+      <SiteChat />
 
       {/* ================= PROJECT MODAL ================= */}
 
