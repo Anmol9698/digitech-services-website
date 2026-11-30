@@ -110,12 +110,14 @@ export default function SiteChat() {
       >
         {open ? <X size={21} aria-hidden="true" /> : <MessageCircle size={21} aria-hidden="true" />}
         {open ? "Close chat" : "Chat with us"}
-        {!open && <span className="chat-live-dot" aria-hidden="true" />}
       </button>
 
       <section id="site-chat-panel" className="chat-panel" hidden={!open} aria-labelledby="site-chat-title">
         <header className="chat-header">
-          <h2 id="site-chat-title" tabIndex={-1} ref={headingRef}>DigiTech Assistant</h2>
+          <h2 id="site-chat-title" tabIndex={-1} ref={headingRef}>
+            <span className="chat-live-dot" aria-hidden="true" />
+            DigiTech Assistant
+          </h2>
           <a href={whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a>
         </header>
         <div className="chat-log" role="log" aria-label="Conversation" ref={logRef}>

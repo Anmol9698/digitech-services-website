@@ -751,7 +751,7 @@ body:has(.project-modal[open]) { overflow: hidden; }
   background: var(--dark);
   color: var(--white);
 }
-.chat-header h2 { margin: 0; font-size: 1.15rem; letter-spacing: -.025em; }
+.chat-header h2 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 1.15rem; letter-spacing: -.025em; }
 .chat-header a {
   display: inline-flex;
   align-items: center;
