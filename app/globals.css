@@ -263,7 +263,7 @@ h2 span { color: var(--accent-ink); }
   position: absolute;
   z-index: 4;
   bottom: calc(85% + 8px);
-  right: 6%;
+  right: -32px;
   padding: 5px 9px;
   border: 1px solid #ffb28c80;
   border-radius: 7px;
@@ -626,6 +626,7 @@ footer { padding-block: 18px 14px; border-top: 1px solid var(--line); background
   .hero-inner { grid-template-columns: 1fr; gap: 8px; min-height: auto; padding-block: 42px 16px; }
   .hero h1 { font-size: clamp(3.25rem, 11vw, 5.4rem); text-wrap: initial; }
   .hero-visual { width: min(100%, 340px); }
+  .hero-roas { right: clamp(-32px, (346px - 100vw) / 2, -16px); }
   .section-head, .contact-box, .process-layout { grid-template-columns: 1fr; }
   .process-heading { position: static; }
   .industry-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
