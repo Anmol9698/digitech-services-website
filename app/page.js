@@ -25,7 +25,7 @@ const projects = [
     description:
       "A premium product-focused web experience with a clean visual system and responsive layouts.",
     tags: ["Design", "Development", "Responsive", "Performance"],
-    accent: "peach",
+    accent: "cyan",
     icon: ShoppingBag,
   },
   {
