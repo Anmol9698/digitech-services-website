@@ -3,7 +3,7 @@
 import {
   Braces, Building2, Code2, Crosshair, LayoutGrid, Mail, MapPin, Megaphone,
   Menu, MessageSquare, MousePointer2, Phone, ScanEye, Search, Send, ShoppingBag,
-  TrendingUp, X,
+  Star, TrendingUp, X,
 } from "lucide-react";
 import { useState } from "react";
 import IndustryArt from "./industry-art";
@@ -316,7 +316,16 @@ export default function Home() {
                 <div className="hero-glyph glyph-click"><MousePointer2 aria-hidden="true" /></div>
               </div>
               <figcaption className="hero-rating">
-                <strong>4.9/5 Rating</strong> <span aria-hidden="true">•</span> Trusted by 100+ top growth brands
+                <span className="hero-rating-score">
+                  <strong>4.9/5 Rating</strong>
+                  <span className="hero-rating-stars" aria-hidden="true">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <Star key={star} size={11} fill="currentColor" />
+                    ))}
+                  </span>
+                </span>{" "}
+                <span className="hero-rating-divider" aria-hidden="true">•</span>{" "}
+                Trusted by 100+ top growth brands
               </figcaption>
             </figure>
           </div>
