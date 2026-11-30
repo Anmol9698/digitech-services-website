@@ -313,7 +313,7 @@ export default function Home() {
                 <div className="hero-sphere"></div>
                 <div className="hero-glyph glyph-code"><Code2 aria-hidden="true" /></div>
                 <div className="hero-glyph glyph-growth"><TrendingUp aria-hidden="true" /></div>
-                <strong className="hero-roas">+420% ROAS LIFT</strong>
+                <strong className="hero-roas">Visibility ↑ 84%</strong>
                 <div className="hero-glyph glyph-click"><MousePointer2 aria-hidden="true" /></div>
               </div>
               <figcaption className="hero-rating">
