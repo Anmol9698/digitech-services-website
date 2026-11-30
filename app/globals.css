@@ -187,6 +187,10 @@ h2 span { color: var(--accent-ink); }
 }
 .text-btn:hover { border-color: var(--accent); background-color: color-mix(in srgb, var(--accent) 15%, transparent); box-shadow: var(--halo); }
 
+.hero-globe { display: grid; justify-items: center; min-width: 0; margin: 0; }
+.hero-rating { color: #e2d6e7; font-size: .9375rem; text-align: center; text-wrap: pretty; }
+.hero-rating strong { color: var(--accent); white-space: nowrap; }
+.hero-rating span { margin-inline: .2em; color: var(--accent-end); }
 .hero-visual {
   position: relative;
   isolation: isolate;
