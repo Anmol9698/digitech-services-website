@@ -43,6 +43,13 @@ function getScrollRange(track, stage) {
   return { start: window.scrollY + track.getBoundingClientRect().top - stickyTop, distance };
 }
 
+function getCardPosition(progress) {
+  const step = Math.floor(progress);
+  const fraction = progress - step;
+  const slide = Math.max(0, Math.min(1, (fraction - 0.3) / 0.4));
+  return step + slide * slide * (3 - 2 * slide);
+}
+
 export default function ProcessTimeline() {
   const trackRef = useRef(null);
   const stageRef = useRef(null);
@@ -59,9 +66,13 @@ export default function ProcessTimeline() {
       frame = requestAnimationFrame(() => {
         frame = 0;
         const range = getScrollRange(track, stage);
-        if (!range) return;
-        const progress = (window.scrollY - range.start) / range.distance;
-        setActive(Math.max(0, Math.min(last, Math.round(progress * last))));
+        if (!range) {
+          stage.style.removeProperty("--process-scroll-position");
+          return;
+        }
+        const progress = Math.max(0, Math.min(last, ((window.scrollY - range.start) / range.distance) * last));
+        stage.style.setProperty("--process-scroll-position", getCardPosition(progress));
+        setActive(Math.round(progress));
       });
     }
 
@@ -95,10 +106,16 @@ export default function ProcessTimeline() {
 
   return (
     <div className="process-timeline" ref={trackRef}>
-      <div className="process-stage" ref={stageRef}>
-        <div className="process-panels">
+      <div className="process-stage" ref={stageRef} style={{ "--process-active": active }}>
+        <div className="process-panels" id="process-panels">
           {steps.map(({ title, text, outcome, icon: Icon }, index) => (
-            <article className="process-card" key={title} data-current={index === active ? "" : undefined}>
+            <article
+              className="process-card"
+              key={title}
+              data-current={index === active ? "" : undefined}
+              aria-hidden={index !== active}
+              style={{ "--process-step": index }}
+            >
               <div className="process-card-top">
                 <div className="process-icon"><Icon size={25} aria-hidden="true" /></div>
                 <span>Step {String(index + 1).padStart(2, "0")} of {String(steps.length).padStart(2, "0")}</span>
@@ -113,13 +130,13 @@ export default function ProcessTimeline() {
           ))}
         </div>
         <div className="process-controls" aria-label="Process timeline controls">
-          <button type="button" aria-disabled={active === 0} onClick={() => travelTo(active - 1)}>
+          <button type="button" aria-controls="process-panels" aria-disabled={active === 0} onClick={() => travelTo(active - 1)}>
             <ArrowLeft size={17} aria-hidden="true" /> Back
           </button>
           <div className="process-progress" aria-hidden="true">
             {steps.map(({ title }, index) => <span key={title} data-reached={index <= active ? "" : undefined} />)}
           </div>
-          <button type="button" aria-disabled={active === last} onClick={() => travelTo(active + 1)}>
+          <button type="button" aria-controls="process-panels" aria-disabled={active === last} onClick={() => travelTo(active + 1)}>
             Next <ArrowRight size={17} aria-hidden="true" />
           </button>
         </div>
