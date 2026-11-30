@@ -1,11 +1,12 @@
 "use client";
 
 import {
-  Braces, BriefcaseBusiness, Building2, Code2, Crosshair, GraduationCap, HardHat,
-  HeartPulse, Hotel, LayoutGrid, Mail, MapPin, Megaphone, Menu, MessageSquare,
-  MousePointer2, Phone, ScanEye, Search, Send, ShoppingBag, Store, TrendingUp, X,
+  Braces, Building2, Code2, Crosshair, LayoutGrid, Mail, MapPin, Megaphone,
+  Menu, MessageSquare, MousePointer2, Phone, ScanEye, Search, Send, ShoppingBag,
+  TrendingUp, X,
 } from "lucide-react";
 import { useState } from "react";
+import IndustryArt from "./industry-art";
 import LiveArt from "./live-art";
 import { supabase } from "../lib/supabase";
 
@@ -78,14 +79,14 @@ const services = [
 ];
 
 const industries = [
-  { name: "Real Estate", icon: Building2 },
-  { name: "Education", icon: GraduationCap },
-  { name: "Construction", icon: HardHat },
-  { name: "Healthcare", icon: HeartPulse },
-  { name: "Local Businesses", icon: Store },
-  { name: "Professional Services", icon: BriefcaseBusiness },
-  { name: "Retail", icon: ShoppingBag },
-  { name: "Hospitality", icon: Hotel },
+  { name: "Real Estate", scene: "property" },
+  { name: "Education", scene: "education" },
+  { name: "Construction", scene: "construction" },
+  { name: "Healthcare", scene: "healthcare" },
+  { name: "Local Businesses", scene: "storefront" },
+  { name: "Professional Services", scene: "office" },
+  { name: "Retail", scene: "retail" },
+  { name: "Hospitality", scene: "hospitality" },
 ];
 
 export default function Home() {
@@ -486,10 +487,10 @@ export default function Home() {
             </div>
 
             <ul className="industry-grid" role="list">
-              {industries.map(({ name, icon: Icon }) => (
+              {industries.map(({ name, scene }) => (
                 <li className="industry-card" key={name}>
                   <div className="industry-scene" aria-hidden="true">
-                    <span className="industry-icon"><Icon strokeWidth={1.6} /></span>
+                    <IndustryArt scene={scene} />
                   </div>
                   <span className="industry-name">{name}</span>
                 </li>
