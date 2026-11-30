@@ -305,14 +305,15 @@ export default function Home() {
             </div>
 
             <figure className="hero-globe">
-              <div className="hero-visual" aria-hidden="true">
+              <div className="hero-visual">
                 <LiveArt variant="hero" />
                 <div className="orbit orbit-outer"></div>
                 <div className="orbit orbit-inner"></div>
                 <div className="hero-sphere"></div>
-                <div className="hero-glyph glyph-code"><Code2 /></div>
-                <div className="hero-glyph glyph-growth"><TrendingUp /></div>
-                <div className="hero-glyph glyph-click"><MousePointer2 /></div>
+                <div className="hero-glyph glyph-code"><Code2 aria-hidden="true" /></div>
+                <div className="hero-glyph glyph-growth"><TrendingUp aria-hidden="true" /></div>
+                <strong className="hero-roas">+420% ROAS LIFT</strong>
+                <div className="hero-glyph glyph-click"><MousePointer2 aria-hidden="true" /></div>
               </div>
               <figcaption className="hero-rating">
                 <strong>4.9/5 Rating</strong> <span aria-hidden="true">•</span> Trusted by 100+ top growth brands
