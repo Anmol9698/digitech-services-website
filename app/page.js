@@ -1,7 +1,7 @@
 "use client";
 
-import { Mail, MapPin, Phone } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Building2, Code2, Crosshair, Mail, MapPin, Megaphone, MessageCircle, MousePointer2, Phone, Search, ShoppingBag, TrendingUp } from "lucide-react";
+import { useState } from "react";
 import { supabase } from "../lib/supabase";
 
 const projects = [
@@ -12,6 +12,7 @@ const projects = [
       "A modern business website designed to present products professionally and turn visitors into enquiries.",
     tags: ["UI/UX", "Responsive", "WhatsApp", "Lead Form"],
     accent: "blue",
+    icon: Building2,
   },
   {
     title: "E-Commerce Storefront",
@@ -20,6 +21,7 @@ const projects = [
       "A premium product-focused web experience with a clean visual system and responsive layouts.",
     tags: ["Design", "Development", "Responsive", "Performance"],
     accent: "teal",
+    icon: ShoppingBag,
   },
   {
     title: "Digital Growth Campaign",
@@ -28,32 +30,33 @@ const projects = [
       "A conversion-focused campaign framework connecting ads, landing pages and lead capture.",
     tags: ["Google Ads", "Meta Ads", "Landing Page", "Leads"],
     accent: "violet",
+    icon: TrendingUp,
   },
 ];
 
 const services = [
   {
-    number: "01",
+    icon: Code2,
     title: "Web Development",
     text: "Fast, responsive and conversion-focused websites built around your business goals.",
   },
   {
-    number: "02",
+    icon: Search,
     title: "Google Ads",
     text: "Reach high-intent customers when they are actively searching for your products or services.",
   },
   {
-    number: "03",
+    icon: Megaphone,
     title: "Meta Ads",
     text: "Build awareness and generate enquiries through targeted Facebook and Instagram campaigns.",
   },
   {
-    number: "04",
+    icon: TrendingUp,
     title: "SEO",
     text: "Improve search visibility with practical on-page, technical and local SEO foundations.",
   },
   {
-    number: "05",
+    icon: Crosshair,
     title: "Lead Generation",
     text: "Connect landing pages, forms, WhatsApp and advertising into a simple lead-generation system.",
   },
@@ -75,29 +78,10 @@ export default function Home() {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  useEffect(() => {
-    const els = document.querySelectorAll(".reveal");
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-
-    els.forEach((el) => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, []);
-
   const scrollTo = (id) => {
     setMenuOpen(false);
     document.getElementById(id)?.scrollIntoView({
-      behavior: "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
     });
   };
 
@@ -161,6 +145,8 @@ export default function Home() {
       setFormData({
         name: "",
         company: "",
+        email: "",
+        phone: "",
         service: "",
         message: "",
       });
@@ -224,7 +210,7 @@ export default function Home() {
             />
           </button>
 
-          <div className={`nav-links ${menuOpen ? "open" : ""}`}>
+          <div id="main-navigation" className={`nav-links ${menuOpen ? "open" : ""}`}>
             <button onClick={() => scrollTo("home")}>Home</button>
 
             <button onClick={() => scrollTo("services")}>
@@ -251,6 +237,8 @@ export default function Home() {
             className="menu-btn"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
+            aria-expanded={menuOpen}
+            aria-controls="main-navigation"
           >
             <span></span>
             <span></span>
@@ -263,166 +251,38 @@ export default function Home() {
         {/* ================= HERO ================= */}
 
         <section id="home" className="hero">
-          <div className="hero-grid"></div>
-
-          <div className="orb orb-one"></div>
-          <div className="orb orb-two"></div>
-
           <div className="container hero-inner">
-            <div className="hero-copy reveal">
-              <div className="eyebrow">
-                <i></i> DIGITAL GROWTH PARTNER <i></i>
-              </div>
+            <div className="hero-copy">
+              <div className="eyebrow">Web development & digital marketing</div>
 
-              <h1>
-                Build a stronger
-                <span> digital presence.</span>
-              </h1>
+              <h1>Build a stronger <span>digital presence.</span></h1>
 
               <p>
-                We design high-performing websites and digital marketing
-                systems that help businesses attract attention, generate
-                enquiries and grow.
+                We build websites and digital campaigns that help businesses
+                reach more people and generate enquiries.
               </p>
 
               <div className="hero-actions">
-                <div className="hero-primary-row">
-                  <button
-                    className="primary-btn"
-                    onClick={() => scrollTo("contact")}
-                  >
-                    Start a Project <b>↗</b>
-                  </button>
-
-                  <button
-                    className="text-btn"
-                    onClick={() => scrollTo("work")}
-                  >
-                    Explore our work <span>↓</span>
-                  </button>
-                </div>
-
-                <a
-                  className="whatsapp-btn"
-                  href="https://wa.me/918860272855"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Connect Via Whatsapp <b>↗</b>
-                </a>
+                <button className="primary-btn" onClick={() => scrollTo("contact")}>
+                  Start a Project
+                </button>
+                <button className="text-btn" onClick={() => scrollTo("work")}>
+                  Explore Our Work
+                </button>
               </div>
 
-              <div className="hero-proof">
-                <div>
-                  <strong>Web</strong>
-                  <small>Development</small>
-                </div>
-
-                <div>
-                  <strong>Google</strong>
-                  <small>Ads</small>
-                </div>
-
-                <div>
-                  <strong>Meta</strong>
-                  <small>Ads</small>
-                </div>
-
-                <div>
-                  <strong>SEO</strong>
-                  <small>& Growth</small>
-                </div>
-              </div>
+              <a className="hero-whatsapp" href="https://wa.me/918860272855" target="_blank" rel="noreferrer">
+                <MessageCircle size={18} aria-hidden="true" /> Chat on WhatsApp
+              </a>
             </div>
 
-            <div className="hero-visual reveal">
-              <div className="visual-card">
-                <div className="visual-top">
-                  <div className="window-dots">
-                    <i></i>
-                    <i></i>
-                    <i></i>
-                  </div>
-
-                  <span>DIGITECH / GROWTH SYSTEM</span>
-                </div>
-
-                <div className="visual-body">
-                  <div className="visual-label">
-                    YOUR BUSINESS, ONLINE
-                  </div>
-
-                  <div className="visual-title">
-                    Turn clicks into
-                    <br />
-                    <em>customers.</em>
-                  </div>
-
-                  <div className="mini-bars">
-                    <span style={{ height: "38%" }}></span>
-                    <span style={{ height: "55%" }}></span>
-                    <span style={{ height: "48%" }}></span>
-                    <span style={{ height: "72%" }}></span>
-                    <span style={{ height: "88%" }}></span>
-                    <span style={{ height: "100%" }}></span>
-                  </div>
-
-                  <div className="visual-metrics">
-                    <div>
-                      <small>VISIBILITY</small>
-                      <strong>↑ 84%</strong>
-                    </div>
-
-                    <div>
-                      <small>ENQUIRIES</small>
-                      <strong>↑ 62%</strong>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="floating-note">
-                <span className="pulse"></span>
-                Strategy → Design → Launch → Growth
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ================= MARQUEE ================= */}
-
-        <section className="marquee">
-          <div className="marquee-track">
-            <div className="marquee-group">
-              <span>BUILD</span>
-              <b>✦</b>
-              <span>GROW</span>
-              <b>✦</b>
-              <span>TRANSFORM</span>
-              <b>✦</b>
-
-              <span>BUILD</span>
-              <b>✦</b>
-              <span>GROW</span>
-              <b>✦</b>
-              <span>TRANSFORM</span>
-              <b>✦</b>
-            </div>
-
-            <div className="marquee-group" aria-hidden="true">
-              <span>BUILD</span>
-              <b>✦</b>
-              <span>GROW</span>
-              <b>✦</b>
-              <span>TRANSFORM</span>
-              <b>✦</b>
-
-              <span>BUILD</span>
-              <b>✦</b>
-              <span>GROW</span>
-              <b>✦</b>
-              <span>TRANSFORM</span>
-              <b>✦</b>
+            <div className="hero-visual" aria-hidden="true">
+              <div className="orbit orbit-outer"></div>
+              <div className="orbit orbit-inner"></div>
+              <div className="hero-sphere"></div>
+              <div className="hero-glyph glyph-code"><Code2 /></div>
+              <div className="hero-glyph glyph-growth"><TrendingUp /></div>
+              <div className="hero-glyph glyph-click"><MousePointer2 /></div>
             </div>
           </div>
         </section>
@@ -431,16 +291,14 @@ export default function Home() {
 
         <section id="services" className="section services-section">
           <div className="container">
-            <div className="section-head reveal">
+            <div className="section-head">
               <div>
                 <div className="eyebrow">
-                  <i></i> WHAT WE DO <i></i>
+                  WHAT WE DO
                 </div>
 
                 <h2>
-                  Digital solutions built
-                  <br />
-                  <span>for real business.</span>
+                  How we help <span>you grow.</span>
                 </h2>
               </div>
 
@@ -451,21 +309,12 @@ export default function Home() {
             </div>
 
             <div className="service-list">
-              {services.map((service) => (
-                <div
-                  className="service-row reveal"
-                  key={service.number}
-                >
-                  <span className="service-number">
-                    {service.number}
-                  </span>
-
-                  <h3>{service.title}</h3>
-
-                  <p>{service.text}</p>
-
-                  <span className="service-arrow">↗</span>
-                </div>
+              {services.map(({ title, text, icon: Icon }) => (
+                <article className="service-row" key={title}>
+                  <div className="service-icon"><Icon aria-hidden="true" /></div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </article>
               ))}
             </div>
           </div>
@@ -475,80 +324,28 @@ export default function Home() {
 
         <section id="work" className="section work-section">
           <div className="container">
-            <div className="section-head work-head reveal">
+            <div className="section-head work-head">
               <div>
                 <div className="eyebrow">
-                  <i></i> SELECTED WORK <i></i>
+                  SELECTED WORK
                 </div>
 
                 <h2>
-                  Projects that make
-                  <br />
-                  <span>the work visible.</span>
+                  Websites and <span>campaigns.</span>
                 </h2>
               </div>
 
               <p>
-                Real builds and digital experiences. Your next project could
-                be here.
+                A look at our work across websites, e-commerce and digital campaigns.
               </p>
             </div>
 
             <div className="portfolio-grid">
-              {projects.map((project, index) => (
+              {projects.map((project) => (
                 <article
-                  className={`project-card reveal ${
-                    index === 0 ? "featured" : ""
-                  }`}
-                  key={project.title}
-                >
-                  <div
-                    className={`project-preview ${project.accent}`}
-                  >
-                    <div className="browser">
-                      <div className="browser-bar">
-                        <div className="window-dots">
-                          <i></i>
-                          <i></i>
-                          <i></i>
-                        </div>
-
-                        <span>
-                          {project.title
-                            .toLowerCase()
-                            .replaceAll(" ", "")}
-                          .in
-                        </span>
-                      </div>
-
-                      <div className="mock-site">
-                        <div className="mock-nav">
-                          <strong>
-                            {project.title.split(" ")[0]}
-                          </strong>
-
-                          <span>
-                            ABOUT&nbsp;&nbsp; SERVICES&nbsp;&nbsp; CONTACT
-                          </span>
-                        </div>
-
-                        <div className="mock-content">
-                          <small>
-                            EST. / DIGITAL PRESENCE
-                          </small>
-
-                          <h4>{project.title}</h4>
-
-                          <p>
-                            Modern. Responsive. Built to convert.
-                          </p>
-
-                          <div className="mock-btn">
-                            EXPLORE →
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+                  className="project-card" key={project.title}>
+                  <div className={`project-preview ${project.accent}`} aria-hidden="true">
+                    <div className="project-art"><project.icon /></div>
                   </div>
 
                   <div className="project-info">
@@ -572,35 +369,12 @@ export default function Home() {
                       aria-label={`View ${project.title}`}
                     >
                       <span>View Project</span>
-                      <b>↗</b>
                     </button>
                   </div>
                 </article>
               ))}
             </div>
 
-            <div className="portfolio-note reveal">
-              <span>+</span>
-
-              <p>
-                More projects coming soon. We’re building a portfolio
-                around businesses that want measurable digital growth.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* ================= STATEMENT ================= */}
-
-        <section className="statement">
-          <div className="container statement-inner reveal">
-            <div className="statement-mark">D</div>
-
-            <p>
-              We don't just make things look good.
-              <br />
-              <strong>We build digital assets that work.</strong>
-            </p>
           </div>
         </section>
 
@@ -608,10 +382,10 @@ export default function Home() {
 
         <section id="process" className="section process-section">
           <div className="container">
-            <div className="section-head reveal">
+            <div className="section-head">
               <div>
                 <div className="eyebrow">
-                  <i></i> HOW WE WORK <i></i>
+                  HOW WE WORK
                 </div>
 
                 <h2>
@@ -651,7 +425,7 @@ export default function Home() {
                 ],
               ].map(([n, t, d]) => (
                 <div
-                  className="process-card reveal"
+                  className="process-card"
                   key={n}
                 >
                   <span>{n}</span>
@@ -666,10 +440,10 @@ export default function Home() {
         {/* ================= INDUSTRIES ================= */}
 
         <section className="industries">
-          <div className="container industries-inner reveal">
+          <div className="container industries-inner">
             <div>
               <div className="eyebrow">
-                <i></i> WHO WE HELP <i></i>
+                WHO WE HELP
               </div>
 
               <h2>
@@ -699,10 +473,10 @@ export default function Home() {
         {/* ================= CONTACT ================= */}
 
         <section id="contact" className="section contact-section">
-          <div className="container contact-box reveal">
+          <div className="container contact-box">
             <div className="contact-copy">
               <div className="eyebrow">
-                <i></i> LET'S TALK <i></i>
+                LET'S TALK
               </div>
 
               <h2>
@@ -722,7 +496,7 @@ export default function Home() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  WhatsApp us ↗
+                  <MessageCircle size={18} aria-hidden="true" /> WhatsApp us
                 </a>
               </div>
             </div>
@@ -881,8 +655,7 @@ export default function Home() {
               >
                 {isSubmitting
                   ? "Sending..."
-                  : "Send Enquiry"}{" "}
-                <b>↗</b>
+                  : "Send Enquiry"}
               </button>
 
               <small className="form-note">
@@ -966,14 +739,22 @@ export default function Home() {
       {activeProject && (
         <div
           className="modal-backdrop"
+          onKeyDown={(event) => {
+            if (event.key === "Escape") setActiveProject(null);
+          }}
           onClick={() => setActiveProject(null)}
         >
           <div
             className="project-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-title"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               className="modal-close"
+              aria-label="Close project"
+              autoFocus
               onClick={() => setActiveProject(null)}
             >
               ×
@@ -982,18 +763,12 @@ export default function Home() {
             <div
               className={`modal-preview ${activeProject.accent}`}
             >
-              <div className="modal-dots">
-                <i></i>
-                <i></i>
-                <i></i>
-              </div>
-
-              <span>PROJECT PREVIEW</span>
+              <div className="project-art"><activeProject.icon aria-hidden="true" /></div>
             </div>
 
             <small>{activeProject.category}</small>
 
-            <h2>{activeProject.title}</h2>
+            <h2 id="project-title">{activeProject.title}</h2>
 
             <p>{activeProject.description}</p>
 
@@ -1010,7 +785,7 @@ export default function Home() {
                 scrollTo("contact");
               }}
             >
-              Discuss a Similar Project <b>↗</b>
+              Discuss a Similar Project
             </button>
           </div>
         </div>
