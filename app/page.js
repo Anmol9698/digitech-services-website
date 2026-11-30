@@ -704,6 +704,20 @@ export default function Home() {
               <button onClick={() => scrollTo("contact")}>
                 Start a Project
               </button>
+
+              <a
+                href="https://www.instagram.com/digitech_services_ltd"
+                className="contact-item"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
+                <span>Instagram</span>
+              </a>
             </div>
           </div>
 
@@ -725,20 +739,6 @@ export default function Home() {
               >
                 <Mail size={16} />
                 <span>anmoldeep0190@gmail.com</span>
-              </a>
-
-              <a
-                href="https://www.instagram.com/digitech_services_ltd"
-                className="contact-item"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                  <rect x="2" y="2" width="20" height="20" rx="5" />
-                  <circle cx="12" cy="12" r="4" />
-                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-                </svg>
-                <span>Instagram</span>
               </a>
 
               <div className="contact-item">
