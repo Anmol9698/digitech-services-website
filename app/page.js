@@ -204,10 +204,12 @@ export default function Home() {
             onClick={() => scrollTo("home")}
             aria-label="DigiTech home"
           >
-            <img
-              src="/digitech-logo.jpeg"
-              alt="DigiTech Services Limited"
-            />
+            <span className="brand-mark" aria-hidden="true">
+              <img src="/digitech-logo.jpeg" alt="" width="969" height="969" />
+            </span>
+            <span className="brand-name">
+              DigiTech <small>Services Limited</small>
+            </span>
           </button>
 
           <div id="main-navigation" className={`nav-links ${menuOpen ? "open" : ""}`}>
@@ -674,9 +676,9 @@ export default function Home() {
             <img
               src="/digitech-logo.jpeg"
               alt="DigiTech Services Limited"
+              width="969"
+              height="969"
             />
-
-            <p>Build • Grow • Transform</p>
           </div>
 
           <div className="footer-explore-block">
