@@ -59,13 +59,16 @@ export default function ProcessTimeline() {
   useEffect(() => {
     const track = trackRef.current;
     const stage = stageRef.current;
+    const motion = window.matchMedia("(min-height: 650px) and (prefers-reduced-motion: no-preference)");
+    const supportsSlide = CSS.supports("transform", "translateY(calc((1 - 0) * (100% + 12px)))");
     let frame = 0;
+    let canSlide = false;
 
     function scheduleUpdate() {
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
-        const range = getScrollRange(track, stage);
+        const range = canSlide ? getScrollRange(track, stage) : null;
         if (!range) {
           stage.style.removeProperty("--process-scroll-position");
           return;
@@ -76,17 +79,29 @@ export default function ProcessTimeline() {
       });
     }
 
-    const observer = new ResizeObserver(scheduleUpdate);
+    function updateLayout() {
+      canSlide = motion.matches && supportsSlide;
+      track.toggleAttribute("data-scroll-ready", canSlide);
+      if (canSlide && stage.offsetHeight + 126 > window.innerHeight) {
+        canSlide = false;
+        track.removeAttribute("data-scroll-ready");
+      }
+      scheduleUpdate();
+    }
+
+    const observer = new ResizeObserver(updateLayout);
     observer.observe(stage);
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate);
-    scheduleUpdate();
+    window.addEventListener("resize", updateLayout);
+    motion.addEventListener("change", updateLayout);
+    updateLayout();
 
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
       window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener("resize", updateLayout);
+      motion.removeEventListener("change", updateLayout);
     };
   }, [last]);
 

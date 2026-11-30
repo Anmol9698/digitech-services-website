@@ -5,7 +5,7 @@ import {
   Menu, MessageSquare, MousePointer2, Phone, ScanEye, Search, Send, ShoppingBag,
   Star, TrendingUp, X,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import IndustryArt from "./industry-art";
 import LiveArt from "./live-art";
 import ProcessTimeline from "./process-timeline";
@@ -93,6 +93,14 @@ const industries = [
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeProject, setActiveProject] = useState(null);
+  const dialogRef = useRef(null);
+  const submissionPending = useRef(false);
+  const [formFeedback, setFormFeedback] = useState("");
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (activeProject && !dialog.open) dialog.showModal();
+  }, [activeProject]);
 
   // Contact form state
   const [formData, setFormData] = useState({
@@ -118,36 +126,39 @@ export default function Home() {
   // -----------------------------------------
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submissionPending.current) return;
 
     // Basic validation
     if (!formData.name.trim()) {
-      alert("Please enter your name.");
+      setFormFeedback("Please enter your name.");
       return;
     }
 
     if (!formData.email.trim()) {
-    alert("Please enter your email address.");
-    return;
+      setFormFeedback("Please enter your email address.");
+      return;
     }
 
     if (!formData.phone.trim()) {
-    alert("Please enter your phone number.");
-    return;
+      setFormFeedback("Please enter your phone number.");
+      return;
     }
 
     if (!formData.service) {
-      alert("Please select a service.");
+      setFormFeedback("Please select a service.");
       return;
     }
 
     if (!formData.message.trim()) {
-      alert("Please tell us about your project.");
+      setFormFeedback("Please tell us about your project.");
       return;
     }
 
-    try {
-      setIsSubmitting(true);
+    submissionPending.current = true;
+    setIsSubmitting(true);
+    setFormFeedback("Sending your enquiry…");
 
+    try {
       const { error } = await supabase
         .from("contact_submissions")
         .insert({
@@ -159,13 +170,10 @@ export default function Home() {
           message: formData.message.trim(),
         });
 
-      if (error) {
-        console.error("Supabase error:", error);
-        throw error;
-      }
+      if (error) throw error;
 
       // Successful submission
-      alert(
+      setFormFeedback(
         "Thank you! Your enquiry has been submitted successfully. We’ll get back to you shortly."
       );
 
@@ -181,10 +189,11 @@ export default function Home() {
     } catch (error) {
       console.error("Contact form submission error:", error);
 
-      alert(
+      setFormFeedback(
         "Something went wrong while submitting your enquiry. Please try again or contact us on WhatsApp."
       );
     } finally {
+      submissionPending.current = false;
       setIsSubmitting(false);
     }
   };
@@ -658,8 +667,8 @@ export default function Home() {
                 <Send size={17} aria-hidden="true" />
               </button>
 
-              <small className="form-note">
-                We’ll get back to you to discuss your requirements.
+              <small className="form-note" role="status">
+                {formFeedback || "We’ll get back to you to discuss your requirements."}
               </small>
             </form>
           </div>
@@ -753,26 +762,26 @@ export default function Home() {
 
       {/* ================= PROJECT MODAL ================= */}
 
-      {activeProject && (
-        <div
-          className="modal-backdrop"
-          onKeyDown={(event) => {
-            if (event.key === "Escape") setActiveProject(null);
-          }}
-          onClick={() => setActiveProject(null)}
-        >
-          <div
-            className="project-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="project-title"
-            onClick={(e) => e.stopPropagation()}
-          >
+      <dialog
+        className="project-modal"
+        ref={dialogRef}
+        aria-labelledby="project-title"
+        onClose={() => setActiveProject(null)}
+        onClick={(event) => {
+          if (event.target !== event.currentTarget) return;
+          const { top, right, bottom, left } = event.currentTarget.getBoundingClientRect();
+          if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
+            event.currentTarget.close();
+          }
+        }}
+      >
+        {activeProject && (
+          <>
             <button
               className="modal-close"
               aria-label="Close project"
               autoFocus
-              onClick={() => setActiveProject(null)}
+              onClick={() => dialogRef.current.close()}
             >
               <X size={21} aria-hidden="true" />
             </button>
@@ -798,15 +807,15 @@ export default function Home() {
             <button
               className="primary-btn"
               onClick={() => {
-                setActiveProject(null);
+                dialogRef.current.close();
                 scrollTo("contact");
               }}
             >
               Discuss a Similar Project
             </button>
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </dialog>
     </>
   );
 }
