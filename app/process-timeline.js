@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Code2, Crosshair, Rocket, Search, TrendingUp } from "lucide-react";
+import { Code2, Crosshair, Rocket, Search, TrendingUp } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 const steps = [
@@ -90,30 +90,14 @@ export default function ProcessTimeline() {
     };
   }, [last]);
 
-  function travelTo(index) {
-    if (index < 0 || index > last) return;
-    const range = getScrollRange(trackRef.current, stageRef.current);
-    if (!range) {
-      setActive(index);
-      return;
-    }
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({
-      top: range.start + range.distance * (index / last),
-      behavior: reducedMotion ? "instant" : "smooth",
-    });
-  }
-
   return (
     <div className="process-timeline" ref={trackRef}>
-      <div className="process-stage" ref={stageRef} style={{ "--process-active": active }}>
-        <div className="process-panels" id="process-panels">
+      <div className="process-stage" ref={stageRef}>
+        <div className="process-panels">
           {steps.map(({ title, text, outcome, icon: Icon }, index) => (
             <article
               className="process-card"
               key={title}
-              data-current={index === active ? "" : undefined}
-              aria-hidden={index !== active}
               style={{ "--process-step": index }}
             >
               <div className="process-card-top">
@@ -129,16 +113,8 @@ export default function ProcessTimeline() {
             </article>
           ))}
         </div>
-        <div className="process-controls" aria-label="Process timeline controls">
-          <button type="button" aria-controls="process-panels" aria-disabled={active === 0} onClick={() => travelTo(active - 1)}>
-            <ArrowLeft size={17} aria-hidden="true" /> Back
-          </button>
-          <div className="process-progress" aria-hidden="true">
-            {steps.map(({ title }, index) => <span key={title} data-reached={index <= active ? "" : undefined} />)}
-          </div>
-          <button type="button" aria-controls="process-panels" aria-disabled={active === last} onClick={() => travelTo(active + 1)}>
-            Next <ArrowRight size={17} aria-hidden="true" />
-          </button>
+        <div className="process-progress" aria-hidden="true">
+          {steps.map(({ title }, index) => <span key={title} data-reached={index <= active ? "" : undefined} />)}
         </div>
       </div>
     </div>
