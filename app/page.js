@@ -82,7 +82,7 @@ const industries = [
   { name: "Education", icon: GraduationCap },
   { name: "Construction", icon: HardHat },
   { name: "Healthcare", icon: HeartPulse },
-  { name: "Local Business", icon: Store },
+  { name: "Local Businesses", icon: Store },
   { name: "Professional Services", icon: BriefcaseBusiness },
   { name: "Retail", icon: ShoppingBag },
   { name: "Hospitality", icon: Hotel },
@@ -482,18 +482,16 @@ export default function Home() {
                 WHO WE HELP
               </div>
 
-              <h2>
-                Built for businesses
-                <br />
-                ready to <span>grow.</span>
-              </h2>
+              <h2>Built for businesses ready to <span>grow.</span></h2>
             </div>
 
             <ul className="industry-grid" role="list">
               {industries.map(({ name, icon: Icon }) => (
                 <li className="industry-card" key={name}>
-                  <span className="industry-icon" aria-hidden="true"><Icon size={23} /></span>
-                  <span>{name}</span>
+                  <div className="industry-scene" aria-hidden="true">
+                    <span className="industry-icon"><Icon strokeWidth={1.6} /></span>
+                  </div>
+                  <span className="industry-name">{name}</span>
                 </li>
               ))}
             </ul>
