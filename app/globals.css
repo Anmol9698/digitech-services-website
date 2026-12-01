@@ -223,6 +223,7 @@ h2 span { color: var(--accent-ink); }
 }
 .orbit {
   position: absolute;
+  z-index: 2;
   top: 44%;
   left: 48.5%;
   width: 84%;
