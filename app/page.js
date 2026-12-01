@@ -18,7 +18,7 @@ const projects = [
     description:
       "A modern business website designed to present products professionally and turn visitors into enquiries.",
     tags: ["UI/UX", "Responsive", "WhatsApp", "Lead Form"],
-    image: { src: "/work/website.jpg", alt: "Computer screens displaying code at a web development workstation" },
+    image: { src: "/work/website-preview.webp", alt: "Illustrative business website with service navigation and a request-a-quote button" },
   },
   {
     title: "E-Commerce Storefront",
@@ -26,7 +26,7 @@ const projects = [
     description:
       "A premium product-focused web experience with a clean visual system and responsive layouts.",
     tags: ["Design", "Development", "Responsive", "Performance"],
-    image: { src: "/work/storefront.jpg", alt: "A shopper holding a card next to an online checkout on a laptop" },
+    image: { src: "/work/storefront-preview.webp", alt: "Illustrative online storefront with product cards for shoes, a backpack, and headphones" },
   },
   {
     title: "Digital Growth Campaign",
@@ -34,7 +34,7 @@ const projects = [
     description:
       "A conversion-focused campaign framework connecting ads, landing pages and lead capture.",
     tags: ["Google Ads", "Meta Ads", "Landing Page", "Leads"],
-    image: { src: "/work/campaign.jpg", alt: "A laptop displaying an analytics dashboard with charts" },
+    image: { src: "/work/campaign-preview.webp", alt: "Illustrative campaign dashboard with sample Google Ads, Meta Ads, and enquiry trends" },
   },
 ];
 
