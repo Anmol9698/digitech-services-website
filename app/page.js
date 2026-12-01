@@ -293,7 +293,7 @@ export default function Home() {
             <div className="hero-copy">
               <div className="eyebrow">Web development & digital marketing</div>
 
-              <h1>Build a stronger <span>digital <span className="hero-presence">presence.</span></span></h1>
+              <h1>Build a stronger <span>digital presence.</span></h1>
 
               <p>
                 We build websites and digital campaigns that help businesses
