@@ -168,14 +168,15 @@ h2 span { color: var(--accent-ink); }
   line-height: .94;
   text-wrap: balance;
 }
-.hero h1 span {
+.hero h1 > span {
   display: block;
   line-height: 1.14;
   padding-bottom: .12em;
 }
-:is(.hero h1, .contact-copy h2) span { color: var(--accent); }
+.hero-presence { position: relative; top: -.05em; }
+:is(.hero h1, .contact-copy h2) > span { color: var(--accent); }
 @supports (background-clip: text) {
-  :is(.hero h1, .contact-copy h2) span {
+  :is(.hero h1, .contact-copy h2) > span {
     background: var(--accent-gradient);
     background-clip: text;
     color: transparent;
