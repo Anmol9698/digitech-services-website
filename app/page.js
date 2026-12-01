@@ -329,16 +329,14 @@ export default function Home() {
                 <div className="hero-glyph glyph-click"><MousePointer2 aria-hidden="true" /></div>
               </div>
               <figcaption className="hero-rating">
-                <span className="hero-rating-score">
-                  <strong>4.9/5 Rating</strong>
-                  <span className="hero-rating-stars" aria-hidden="true">
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <Star key={star} size={11} fill="currentColor" />
-                    ))}
-                  </span>
-                </span>{" "}
+                <strong>4.9/5 Rating</strong>{" "}
                 <span className="hero-rating-divider" aria-hidden="true">•</span>{" "}
                 Trusted by 100+ top growth brands
+                <span className="hero-rating-stars" aria-hidden="true">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <Star key={star} size={15} fill="currentColor" />
+                  ))}
+                </span>
               </figcaption>
             </figure>
           </div>

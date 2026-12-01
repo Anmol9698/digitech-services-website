@@ -195,8 +195,7 @@ h2 span { color: var(--accent-ink); }
 .hero-globe { display: grid; justify-items: center; min-width: 0; margin: 0; }
 .hero-rating { color: #e2d6e7; font-size: .9375rem; text-align: center; text-wrap: pretty; }
 .hero-rating strong { color: var(--accent); white-space: nowrap; }
-.hero-rating-score { display: inline-grid; justify-items: center; gap: 3px; vertical-align: top; }
-.hero-rating-stars { display: flex; gap: 3px; color: #ffd183; }
+.hero-rating-stars { display: flex; justify-content: center; gap: 4px; margin-top: 5px; color: #ffd183; }
 .hero-rating-divider { margin-inline: .2em; color: var(--accent-end); }
 .hero-visual {
   position: relative;
