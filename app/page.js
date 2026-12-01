@@ -1,8 +1,8 @@
 "use client";
 
 import {
-  Braces, Building2, Code2, Crosshair, LayoutGrid, Mail, MapPin, Megaphone,
-  Menu, MessageSquare, MousePointer2, Phone, ScanEye, Search, Send, ShoppingBag,
+  Braces, Code2, Crosshair, LayoutGrid, Mail, MapPin, Megaphone,
+  Menu, MessageSquare, MousePointer2, Phone, ScanEye, Search, Send,
   Star, TrendingUp, X,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -18,8 +18,7 @@ const projects = [
     description:
       "A modern business website designed to present products professionally and turn visitors into enquiries.",
     tags: ["UI/UX", "Responsive", "WhatsApp", "Lead Form"],
-    accent: "blue",
-    icon: Building2,
+    image: { src: "/work/website.jpg", alt: "Computer screens displaying code at a web development workstation" },
   },
   {
     title: "E-Commerce Storefront",
@@ -27,8 +26,7 @@ const projects = [
     description:
       "A premium product-focused web experience with a clean visual system and responsive layouts.",
     tags: ["Design", "Development", "Responsive", "Performance"],
-    accent: "cyan",
-    icon: ShoppingBag,
+    image: { src: "/work/storefront.jpg", alt: "A shopper holding a card next to an online checkout on a laptop" },
   },
   {
     title: "Digital Growth Campaign",
@@ -36,8 +34,7 @@ const projects = [
     description:
       "A conversion-focused campaign framework connecting ads, landing pages and lead capture.",
     tags: ["Google Ads", "Meta Ads", "Landing Page", "Leads"],
-    accent: "violet",
-    icon: TrendingUp,
+    image: { src: "/work/campaign.jpg", alt: "A laptop displaying an analytics dashboard with charts" },
   },
 ];
 
@@ -318,7 +315,7 @@ export default function Home() {
               <div className="hero-visual">
                 <div className="orbit orbit-back"></div>
                 <div className="orbit orbit-inner orbit-back"></div>
-                <LiveArt variant="hero" />
+                <LiveArt />
                 <div className="orbit orbit-front"></div>
                 <div className="orbit orbit-inner orbit-front"></div>
                 <div className="hero-sphere"></div>
@@ -404,9 +401,8 @@ export default function Home() {
               {projects.map((project) => (
                 <article
                   className="project-card" key={project.title}>
-                  <div className={`project-preview ${project.accent}`} aria-hidden="true">
-                    <LiveArt variant={project.accent} />
-                    <div className="project-art"><project.icon /></div>
+                  <div className="project-preview">
+                    <img {...project.image} width="900" height="525" loading="lazy" decoding="async" />
                   </div>
 
                   <div className="project-info">
@@ -795,10 +791,8 @@ export default function Home() {
               <X size={21} aria-hidden="true" />
             </button>
 
-            <div
-              className={`modal-preview ${activeProject.accent}`}
-            >
-              <div className="project-art"><activeProject.icon aria-hidden="true" /></div>
+            <div className="modal-preview">
+              <img {...activeProject.image} width="900" height="525" decoding="async" />
             </div>
 
             <small>{activeProject.category}</small>
