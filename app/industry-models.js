@@ -137,7 +137,7 @@ const models = {
   },
 };
 
-export function createIndustryModel(three, sector) {
+export function createIndustryModel(three, sector, RoundedBoxGeometry) {
   const { color, build } = models[sector];
   const model = new three.Group();
   const base = new three.Color(color);
@@ -150,7 +150,11 @@ export function createIndustryModel(three, sector) {
   const materials = {};
 
   function mesh(geometry, x, y, z, tone) {
-    const material = materials[tone] ??= new three.MeshStandardMaterial({ color: colors[tone], roughness: 0.6 });
+    const material = materials[tone] ??= new three.MeshStandardMaterial({
+      color: colors[tone],
+      roughness: tone === "gold" ? 0.31 : tone === "light" ? 0.48 : 0.62,
+      metalness: tone === "gold" ? 0.34 : 0.04,
+    });
     const part = new three.Mesh(geometry, material);
     part.position.set(x, y, z);
     model.add(part);
@@ -158,7 +162,11 @@ export function createIndustryModel(three, sector) {
   }
 
   function box(x, y, z, width, height, depth, tone) {
-    return mesh(new three.BoxGeometry(width, height, depth), x, y, z, tone);
+    const shortestSide = Math.min(width, height, depth);
+    const geometry = shortestSide >= 0.08
+      ? new RoundedBoxGeometry(width, height, depth, 2, Math.min(0.055, shortestSide * 0.22))
+      : new three.BoxGeometry(width, height, depth);
+    return mesh(geometry, x, y, z, tone);
   }
 
   function beam(x1, y1, x2, y2, z, tone) {

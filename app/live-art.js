@@ -4,18 +4,81 @@ import { useEffect, useRef } from "react";
 import { createIndustryModel } from "./industry-models";
 
 const palettes = {
-  hero: [0xffffff, 0xffa0bc],
+  hero: [0xffffff, 0x97c8ff],
   blue: [0x6341bd, 0xe8ddff],
   cyan: [0x357f9c, 0xbcefff],
   violet: [0x7847bb, 0xe9d2ff],
 };
 
-function createScene(three, variant, earthMap, industry) {
+function createAtmosphere(three) {
+  return new three.Mesh(
+    new three.SphereGeometry(1.505, 64, 40),
+    new three.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: three.AdditiveBlending,
+      vertexShader: `
+        varying vec3 viewNormal;
+        varying vec3 viewDirection;
+        void main() {
+          vec4 viewPosition = modelViewMatrix * vec4(position, 1.0);
+          viewNormal = normalize(normalMatrix * normal);
+          viewDirection = -viewPosition.xyz;
+          gl_Position = projectionMatrix * viewPosition;
+        }
+      `,
+      fragmentShader: `
+        varying vec3 viewNormal;
+        varying vec3 viewDirection;
+        void main() {
+          float facing = max(dot(normalize(viewNormal), normalize(viewDirection)), 0.0);
+          float limb = pow(1.0 - facing, 3.2) * smoothstep(0.0, 0.19, facing);
+          gl_FragColor = vec4(0.30, 0.62, 1.0, limb * 0.68);
+        }
+      `,
+    }),
+  );
+}
+
+function createGroundShadow(three) {
+  const shadow = new three.Mesh(
+    new three.PlaneGeometry(3.7, 2.8),
+    new three.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      vertexShader: `
+        varying vec2 shadowUv;
+        void main() {
+          shadowUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        varying vec2 shadowUv;
+        void main() {
+          float distanceFromCenter = length((shadowUv - 0.5) * 2.0);
+          float opacity = (1.0 - smoothstep(0.14, 0.96, distanceFromCenter)) * 0.28;
+          gl_FragColor = vec4(0.07, 0.09, 0.14, opacity);
+        }
+      `,
+    }),
+  );
+  shadow.rotation.x = -Math.PI / 2;
+  shadow.position.set(0.13, -1.12, -0.08);
+  return shadow;
+}
+
+function createScene(three, variant, earthMap, industry, RoundedBoxGeometry) {
   const hero = variant === "hero";
   const [color, accent] = industry ? [0xffffff, 0xe5edff] : palettes[variant];
   const scene = new three.Scene();
   const camera = new three.PerspectiveCamera(35, 1, 0.1, 30);
   camera.position.z = industry ? 5.7 : hero ? 7.6 : 6.2;
+  if (industry) {
+    camera.position.y = 0.85;
+    camera.lookAt(0, -0.06, 0);
+    scene.add(createGroundShadow(three));
+  }
   const sculpture = new three.Group();
   scene.add(sculpture);
 
@@ -25,7 +88,7 @@ function createScene(three, variant, earthMap, industry) {
     cyan: () => new three.TorusGeometry(0.72, 0.25, 20, 60),
     violet: () => new three.TorusKnotGeometry(0.62, 0.19, 84, 14, 2, 3),
   };
-  const shape = industry ? createIndustryModel(three, industry) : new three.Mesh(
+  const shape = industry ? createIndustryModel(three, industry, RoundedBoxGeometry) : new three.Mesh(
     geometries[variant](),
     new three.MeshStandardMaterial({
       color,
@@ -38,6 +101,7 @@ function createScene(three, variant, earthMap, industry) {
   const axis = new three.Group();
   if (hero) axis.rotation.z = -0.41;
   axis.add(shape);
+  if (hero) axis.add(createAtmosphere(three));
   sculpture.add(axis);
 
   let orbit = null;
@@ -50,13 +114,15 @@ function createScene(three, variant, earthMap, industry) {
     sculpture.add(orbit);
   }
 
-  const light = new three.DirectionalLight(hero ? 0xfff9ef : 0xfff2fc, hero ? 2.6 : 3.5);
+  const light = new three.DirectionalLight(hero || industry ? 0xfff8ec : 0xfff2fc, industry ? 2.2 : hero ? 2.65 : 3.5);
   light.position.set(hero ? -3 : 3, 4, 5);
-  const rim = new three.DirectionalLight(accent, 2.4);
+  const rim = new three.DirectionalLight(accent, hero || industry ? 1.25 : 2.4);
   rim.position.set(-4, -1, -2);
   const fill = hero
     ? new three.HemisphereLight(0xe5f2ff, 0x9badc9, 2.3)
-    : new three.HemisphereLight(0xe8d6ff, 0x332042, 1.8);
+    : industry
+      ? new three.HemisphereLight(0xe1edff, 0xb3a69c, 1.45)
+      : new three.HemisphereLight(0xe8d6ff, 0x332042, 1.8);
   scene.add(light, rim, fill);
 
   return { scene, camera, sculpture, shape, orbit };
@@ -80,9 +146,13 @@ export default function LiveArt({ variant, industry }) {
       try {
         const earthImage = variant === "hero" ? new Image() : null;
         if (earthImage) earthImage.src = "/earth-daymap.jpg";
-        const [three] = await Promise.all([import("three"), earthImage?.decode()]);
+        const [three, roundedBox] = await Promise.all([
+          import("three"),
+          industry ? import("three/addons/geometries/RoundedBoxGeometry.js") : undefined,
+          earthImage?.decode(),
+        ]);
         if (!mounted || !visible || motion.matches) return;
-        animation = mountScene(three, earthImage);
+        animation = mountScene(three, earthImage, roundedBox?.RoundedBoxGeometry);
       } catch {
         // Leave the static illustration visible if WebGL or the bundle is unavailable.
         if (mounted) intersection.disconnect();
@@ -91,7 +161,7 @@ export default function LiveArt({ variant, industry }) {
       }
     }
 
-    function mountScene(three, earthImage) {
+    function mountScene(three, earthImage, RoundedBoxGeometry) {
       const canvas = document.createElement("canvas");
       const context = canvas.getContext("webgl2", { alpha: true, antialias: true });
       if (!context) {
@@ -105,7 +175,7 @@ export default function LiveArt({ variant, industry }) {
         earthMap.colorSpace = three.SRGBColorSpace;
         earthMap.needsUpdate = true;
       }
-      const { scene, camera, sculpture, shape, orbit } = createScene(three, variant, earthMap, industry);
+      const { scene, camera, sculpture, shape, orbit } = createScene(three, variant, earthMap, industry, RoundedBoxGeometry);
       let frame = 0;
       let elapsed = 0;
       let previous = 0;
@@ -127,7 +197,7 @@ export default function LiveArt({ variant, industry }) {
         sculpture.rotation.x += (pointerY * 0.32 - sculpture.rotation.x) * 0.06;
         sculpture.rotation.y += (pointerX * 0.4 - sculpture.rotation.y) * 0.06;
         if (industry) {
-          shape.rotation.set(0.22, 0.36 + Math.sin(elapsed * 0.72) * 0.45, 0);
+          shape.rotation.set(0.1, 0.36 + Math.sin(elapsed * 0.72) * 0.45, 0);
           sculpture.position.y = Math.sin(elapsed * 1.25) * 0.06;
         } else if (earthMap) {
           shape.rotation.y = elapsed * 0.24;
