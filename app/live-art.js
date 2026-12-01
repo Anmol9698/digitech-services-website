@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { createIndustryModel } from "./industry-models";
 
 const palettes = {
   hero: [0xffffff, 0x97c8ff],
@@ -40,45 +39,12 @@ function createAtmosphere(three) {
   );
 }
 
-function createGroundShadow(three) {
-  const shadow = new three.Mesh(
-    new three.PlaneGeometry(3.7, 2.8),
-    new three.ShaderMaterial({
-      transparent: true,
-      depthWrite: false,
-      vertexShader: `
-        varying vec2 shadowUv;
-        void main() {
-          shadowUv = uv;
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        }
-      `,
-      fragmentShader: `
-        varying vec2 shadowUv;
-        void main() {
-          float distanceFromCenter = length((shadowUv - 0.5) * 2.0);
-          float opacity = (1.0 - smoothstep(0.14, 0.96, distanceFromCenter)) * 0.28;
-          gl_FragColor = vec4(0.07, 0.09, 0.14, opacity);
-        }
-      `,
-    }),
-  );
-  shadow.rotation.x = -Math.PI / 2;
-  shadow.position.set(0.13, -1.12, -0.08);
-  return shadow;
-}
-
-function createScene(three, variant, earthMap, industry, RoundedBoxGeometry) {
+function createScene(three, variant, earthMap) {
   const hero = variant === "hero";
-  const [color, accent] = industry ? [0xffffff, 0xe5edff] : palettes[variant];
+  const [color, accent] = palettes[variant];
   const scene = new three.Scene();
   const camera = new three.PerspectiveCamera(35, 1, 0.1, 30);
-  camera.position.z = industry ? 5.7 : hero ? 7.6 : 6.2;
-  if (industry) {
-    camera.position.y = 0.85;
-    camera.lookAt(0, -0.06, 0);
-    scene.add(createGroundShadow(three));
-  }
+  camera.position.z = hero ? 7.6 : 6.2;
   const sculpture = new three.Group();
   scene.add(sculpture);
 
@@ -88,7 +54,7 @@ function createScene(three, variant, earthMap, industry, RoundedBoxGeometry) {
     cyan: () => new three.TorusGeometry(0.72, 0.25, 20, 60),
     violet: () => new three.TorusKnotGeometry(0.62, 0.19, 84, 14, 2, 3),
   };
-  const shape = industry ? createIndustryModel(three, industry, RoundedBoxGeometry) : new three.Mesh(
+  const shape = new three.Mesh(
     geometries[variant](),
     new three.MeshStandardMaterial({
       color,
@@ -105,7 +71,7 @@ function createScene(three, variant, earthMap, industry, RoundedBoxGeometry) {
   sculpture.add(axis);
 
   let orbit = null;
-  if (!hero && !industry) {
+  if (!hero) {
     orbit = new three.Mesh(
       new three.TorusGeometry(1.2, 0.012, 8, 100),
       new three.MeshBasicMaterial({ color: accent }),
@@ -114,21 +80,19 @@ function createScene(three, variant, earthMap, industry, RoundedBoxGeometry) {
     sculpture.add(orbit);
   }
 
-  const light = new three.DirectionalLight(hero || industry ? 0xfff8ec : 0xfff2fc, industry ? 2.2 : hero ? 2.65 : 3.5);
+  const light = new three.DirectionalLight(hero ? 0xfff8ec : 0xfff2fc, hero ? 2.65 : 3.5);
   light.position.set(hero ? -3 : 3, 4, 5);
-  const rim = new three.DirectionalLight(accent, hero || industry ? 1.25 : 2.4);
+  const rim = new three.DirectionalLight(accent, hero ? 1.25 : 2.4);
   rim.position.set(-4, -1, -2);
   const fill = hero
     ? new three.HemisphereLight(0xe5f2ff, 0x9badc9, 2.3)
-    : industry
-      ? new three.HemisphereLight(0xe1edff, 0xb3a69c, 1.45)
-      : new three.HemisphereLight(0xe8d6ff, 0x332042, 1.8);
+    : new three.HemisphereLight(0xe8d6ff, 0x332042, 1.8);
   scene.add(light, rim, fill);
 
   return { scene, camera, sculpture, shape, orbit };
 }
 
-export default function LiveArt({ variant, industry }) {
+export default function LiveArt({ variant }) {
   const hostRef = useRef(null);
 
   useEffect(() => {
@@ -146,13 +110,9 @@ export default function LiveArt({ variant, industry }) {
       try {
         const earthImage = variant === "hero" ? new Image() : null;
         if (earthImage) earthImage.src = "/earth-daymap.jpg";
-        const [three, roundedBox] = await Promise.all([
-          import("three"),
-          industry ? import("three/addons/geometries/RoundedBoxGeometry.js") : undefined,
-          earthImage?.decode(),
-        ]);
+        const [three] = await Promise.all([import("three"), earthImage?.decode()]);
         if (!mounted || !visible || motion.matches) return;
-        animation = mountScene(three, earthImage, roundedBox?.RoundedBoxGeometry);
+        animation = mountScene(three, earthImage);
       } catch {
         // Leave the static illustration visible if WebGL or the bundle is unavailable.
         if (mounted) intersection.disconnect();
@@ -161,7 +121,7 @@ export default function LiveArt({ variant, industry }) {
       }
     }
 
-    function mountScene(three, earthImage, RoundedBoxGeometry) {
+    function mountScene(three, earthImage) {
       const canvas = document.createElement("canvas");
       const context = canvas.getContext("webgl2", { alpha: true, antialias: true });
       if (!context) {
@@ -169,13 +129,13 @@ export default function LiveArt({ variant, industry }) {
         return;
       }
       const renderer = new three.WebGLRenderer({ canvas, context, alpha: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, industry ? 1.25 : 1.5));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
       const earthMap = earthImage ? new three.Texture(earthImage) : null;
       if (earthMap) {
         earthMap.colorSpace = three.SRGBColorSpace;
         earthMap.needsUpdate = true;
       }
-      const { scene, camera, sculpture, shape, orbit } = createScene(three, variant, earthMap, industry, RoundedBoxGeometry);
+      const { scene, camera, sculpture, shape, orbit } = createScene(three, variant, earthMap);
       let frame = 0;
       let elapsed = 0;
       let previous = 0;
@@ -196,10 +156,7 @@ export default function LiveArt({ variant, industry }) {
         previous = time;
         sculpture.rotation.x += (pointerY * 0.32 - sculpture.rotation.x) * 0.06;
         sculpture.rotation.y += (pointerX * 0.4 - sculpture.rotation.y) * 0.06;
-        if (industry) {
-          shape.rotation.set(0.1, 0.36 + Math.sin(elapsed * 0.72) * 0.45, 0);
-          sculpture.position.y = Math.sin(elapsed * 1.25) * 0.06;
-        } else if (earthMap) {
+        if (earthMap) {
           shape.rotation.y = elapsed * 0.24;
         } else {
           shape.rotation.set(0.3 + elapsed * 0.22, elapsed * 0.43, -0.18);
@@ -273,8 +230,7 @@ export default function LiveArt({ variant, industry }) {
 
     const intersection = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
-      if (industry && !visible) animation?.stop();
-      else if (animation) animation.updateLoop();
+      if (animation) animation.updateLoop();
       else start();
     });
     intersection.observe(host);
@@ -291,7 +247,7 @@ export default function LiveArt({ variant, industry }) {
       motion.removeEventListener("change", updateMotion);
       animation?.stop();
     };
-  }, [variant, industry]);
+  }, [variant]);
 
   return <div className="live-art" ref={hostRef} aria-hidden="true" />;
 }

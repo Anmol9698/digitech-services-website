@@ -6,7 +6,6 @@ import {
   Star, TrendingUp, X,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import IndustryArt from "./industry-art";
 import LiveArt from "./live-art";
 import ProcessTimeline from "./process-timeline";
 import SiteChat from "./site-chat";
@@ -469,8 +468,14 @@ export default function Home() {
               {industries.map(({ name, scene }) => (
                 <li className="industry-card" key={name}>
                   <div className="industry-scene" aria-hidden="true">
-                    <LiveArt industry={scene} />
-                    <IndustryArt scene={scene} />
+                    <img
+                      src={`/industries/${scene}.jpg`}
+                      alt=""
+                      width="800"
+                      height="460"
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </div>
                   <span className="industry-name">{name}</span>
                 </li>
