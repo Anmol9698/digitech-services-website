@@ -168,17 +168,18 @@ h2 span { color: var(--accent-ink); }
   line-height: .94;
   text-wrap: balance;
 }
-.hero h1 > span {
-  display: block;
-  line-height: 1.14;
-  padding-bottom: .12em;
-}
+.hero h1 > span { display: block; }
 :is(.hero h1, .contact-copy h2) > span { color: var(--accent); }
 @supports (background-clip: text) {
   :is(.hero h1, .contact-copy h2) > span {
     background: var(--accent-gradient);
     background-clip: text;
     color: transparent;
+  }
+  .hero h1 > span {
+    /* Expand the gradient's paint area without moving the text or surrounding content. */
+    padding-block: .2em;
+    margin-block: -.2em;
   }
 }
 .hero-copy > p { max-width: 44ch; margin: 0; color: #d4cbe0; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); }
