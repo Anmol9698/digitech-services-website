@@ -3,8 +3,6 @@
 import { MessageCircle, Send, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-const whatsappUrl = "https://wa.me/918860272855";
-
 const topics = [
   {
     label: "Services",
@@ -24,7 +22,7 @@ const topics = [
     label: "Start a project",
     prompt: "How do I start a project?",
     match: /\b(start|contact|enquir(?:e|y|ies)|talk|whatsapp|email|phone)\b/i,
-    answer: "Tell us about your business, what you’d like to improve, and your timeline. You can send an enquiry or reach the DigiTech team on WhatsApp.",
+    answer: "Tell us about your business, what you’d like to improve, and your timeline in the enquiry form.",
     link: { label: "Start an enquiry", href: "#contact" },
   },
 ];
@@ -52,8 +50,8 @@ function getReply(question) {
     return { answer: "You can explore DigiTech’s website, storefront, and campaign projects in Our Work.", link: { label: "View projects", href: "#work" } };
   }
   return topics.find(({ match }) => match.test(question)) || {
-    answer: "I can help with DigiTech’s services, pricing enquiries, and how to start a project. For anything more specific, ask the DigiTech team on WhatsApp.",
-    link: { label: "Chat on WhatsApp", href: whatsappUrl },
+    answer: "I can help with DigiTech’s services, pricing enquiries, and how to start a project. For anything more specific, send the team an enquiry.",
+    link: { label: "Contact DigiTech", href: "#contact" },
   };
 }
 
@@ -64,12 +62,25 @@ const greeting = {
 
 export default function SiteChat() {
   const [open, setOpen] = useState(false);
+  const [footerInView, setFooterInView] = useState(false);
   const [message, setMessage] = useState("");
   const [conversation, setConversation] = useState([greeting]);
   const launcherRef = useRef(null);
   const headingRef = useRef(null);
   const logRef = useRef(null);
   const nextId = useRef(1);
+
+  useEffect(() => {
+    const footer = document.querySelector("footer");
+    if (!footer) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setFooterInView(entry.isIntersecting);
+      if (entry.isIntersecting) setOpen(false);
+    });
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (open) headingRef.current?.focus();
@@ -94,7 +105,7 @@ export default function SiteChat() {
   }
 
   return (
-    <div className="site-chat" onKeyDown={(event) => {
+    <div className="site-chat" hidden={footerInView} onKeyDown={(event) => {
       if (open && event.key === "Escape") {
         event.stopPropagation();
         closeChat();
@@ -106,10 +117,10 @@ export default function SiteChat() {
         ref={launcherRef}
         aria-expanded={open}
         aria-controls="site-chat-panel"
+        aria-label={open ? "Close chat" : "Open chat"}
         onClick={() => open ? closeChat() : setOpen(true)}
       >
         {open ? <X size={21} aria-hidden="true" /> : <MessageCircle size={21} aria-hidden="true" />}
-        {open ? "Close chat" : "Chat with us"}
       </button>
 
       <section id="site-chat-panel" className="chat-panel" hidden={!open} aria-labelledby="site-chat-title">
@@ -118,7 +129,6 @@ export default function SiteChat() {
             <span className="chat-live-dot" aria-hidden="true" />
             DigiTech Assistant
           </h2>
-          <a href={whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a>
         </header>
         <div className="chat-log" role="log" aria-label="Conversation" ref={logRef}>
           {conversation.map(({ id, text, answer, link }) => (
@@ -127,12 +137,7 @@ export default function SiteChat() {
               <div className="chat-message chat-message-assistant">
                 <p>{answer}</p>
                 {link && (
-                  <a
-                    href={link.href}
-                    target={link.href === whatsappUrl ? "_blank" : undefined}
-                    rel={link.href === whatsappUrl ? "noreferrer" : undefined}
-                    onClick={link.href.startsWith("#") ? closeChat : undefined}
-                  >
+                  <a href={link.href} onClick={closeChat}>
                     {link.label}
                   </a>
                 )}
