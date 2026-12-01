@@ -196,6 +196,17 @@ h2 span { color: var(--accent-ink); }
 .hero-rating { color: #e2d6e7; font-size: .9375rem; text-align: center; text-wrap: pretty; }
 .hero-rating strong { color: var(--accent); white-space: nowrap; }
 .hero-rating-stars { display: flex; justify-content: center; gap: 4px; margin-top: 5px; color: #ffd183; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-rating-stars svg { animation: rating-star-shimmer 3.6s ease-in-out infinite; }
+  .hero-rating-stars svg:nth-child(2) { animation-delay: .14s; }
+  .hero-rating-stars svg:nth-child(3) { animation-delay: .28s; }
+  .hero-rating-stars svg:nth-child(4) { animation-delay: .42s; }
+  .hero-rating-stars svg:nth-child(5) { animation-delay: .56s; }
+}
+@keyframes rating-star-shimmer {
+  0%, 30%, 100% { color: #ffd183; filter: drop-shadow(0 0 0 transparent); }
+  15% { color: #fff1c9; filter: drop-shadow(0 0 4px #ffc66caa); }
+}
 .hero-rating-divider { margin-inline: .2em; color: var(--accent-end); }
 .hero-visual {
   position: relative;

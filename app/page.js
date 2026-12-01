@@ -334,7 +334,7 @@ export default function Home() {
                 Trusted by 100+ top growth brands
                 <span className="hero-rating-stars" aria-hidden="true">
                   {[1, 2, 3, 4, 5].map((star) => (
-                    <Star key={star} size={15} fill="currentColor" />
+                    <Star key={star} size={18} fill="currentColor" />
                   ))}
                 </span>
               </figcaption>
