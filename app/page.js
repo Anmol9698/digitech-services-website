@@ -317,9 +317,11 @@ export default function Home() {
 
             <figure className="hero-globe">
               <div className="hero-visual">
+                <div className="orbit orbit-back"></div>
+                <div className="orbit orbit-inner orbit-back"></div>
                 <LiveArt variant="hero" />
-                <div className="orbit orbit-outer"></div>
-                <div className="orbit orbit-inner"></div>
+                <div className="orbit orbit-front"></div>
+                <div className="orbit orbit-inner orbit-front"></div>
                 <div className="hero-sphere"></div>
                 <div className="hero-glyph glyph-code"><Code2 aria-hidden="true" /></div>
                 <div className="hero-glyph glyph-growth"><TrendingUp aria-hidden="true" /></div>
