@@ -161,7 +161,6 @@ h2 span { color: var(--accent-ink); }
   text-transform: uppercase;
 }
 .hero .eyebrow, .contact-copy .eyebrow { color: var(--accent); }
-.hero-copy { container-type: inline-size; }
 .hero h1 {
   margin: 20px 0 25px;
   font-size: clamp(3.5rem, 6.8vw, 6.5rem);
@@ -171,9 +170,8 @@ h2 span { color: var(--accent-ink); }
 }
 .hero h1 span {
   display: block;
-  font-size: .88em;
-  font-size: clamp(1.75rem, 12cqi, .88em);
-  line-height: 1.04;
+  line-height: 1.14;
+  padding-bottom: .12em;
 }
 :is(.hero h1, .contact-copy h2) span { color: var(--accent); }
 @supports (background-clip: text) {
