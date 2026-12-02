@@ -700,8 +700,7 @@ export default function Home() {
         <section id="reviews" className="section reviews-section" aria-labelledby="reviews-title">
           <div className="container">
             <div className="reviews-heading">
-              <h2 id="reviews-title">Reviews</h2>
-              <p>Sample reviews with fictional names.</p>
+              <h2 id="reviews-title">Sample Reviews</h2>
             </div>
             <div className="reviews-grid">
               {sampleReviews.map(({ name, initials, service, quote }) => (
