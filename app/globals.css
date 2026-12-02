@@ -601,6 +601,47 @@ h2 span { color: var(--accent-ink); }
 .contact-form .primary-btn { grid-column: 1 / -1; justify-self: start; }
 .form-note { color: #525e7a; font-size: .875rem; }
 
+.reviews-section { padding-top: 0; }
+.reviews-heading { margin-bottom: clamp(18px, 3vw, 30px); }
+.reviews-heading h2 { margin: 0; font-size: clamp(2.3rem, 4.5vw, 3.8rem); }
+.reviews-heading p { margin: 8px 0 0; color: var(--muted); }
+.reviews-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.review-card {
+  display: grid;
+  align-content: space-between;
+  gap: 22px;
+  margin: 0;
+  padding: clamp(16px, 2.4vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: linear-gradient(140deg, #f3effb, #fff 65%);
+}
+.review-card :is(blockquote, p) { margin: 0; }
+.review-card figcaption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.review-card :is(strong, small) { display: block; }
+.review-card small { color: var(--muted); font-size: .875rem; }
+.review-initials {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 41px;
+  height: 41px;
+  border-radius: 50%;
+  background: #ebe2f7;
+  color: #4b2f69;
+  font-size: .875rem;
+  font-weight: 700;
+}
+@media (max-width: 720px) {
+  .reviews-grid { grid-template-columns: 1fr; }
+}
+
 footer { padding-block: 18px 14px; border-top: 1px solid var(--line); background: var(--white); color: var(--ink); }
 .footer-main { display: grid; grid-template-columns: minmax(0, .5fr) minmax(0, 1fr) minmax(0, 1.2fr) max-content; align-items: start; gap: 14px 24px; padding-bottom: 14px; }
 .footer-brand { width: min(100%, 120px); }
@@ -695,7 +736,7 @@ body:has(.project-modal[open]) { overflow: hidden; }
   }
 
   @supports (animation-timeline: view()) and (animation-range: entry 0% entry 80%) {
-    :is(.service-row, .project-card, .industry-card, .contact-box) {
+    :is(.service-row, .project-card, .industry-card, .contact-box, .review-card) {
       animation: site-enter linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 80%;
