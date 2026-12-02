@@ -608,6 +608,7 @@ h2 span { color: var(--accent-ink); }
 }
 .reviews-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: clamp(18px, 3vw, 30px); }
 .reviews-heading h2 { margin: 0; font-size: clamp(2.3rem, 4.5vw, 3.8rem); }
+.reviews-heading p { margin: 5px 0 0; font-size: .875rem; }
 .reviews-toggle {
   display: none;
   align-items: center;
@@ -637,7 +638,6 @@ h2 span { color: var(--accent-ink); }
   color: #432337;
   scroll-snap-align: start;
 }
-.review-card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .review-stars { display: flex; gap: 3px; color: #8f541e; }
 .review-card :is(blockquote, p) { margin: 0; }
 .review-card figcaption {

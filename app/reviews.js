@@ -89,14 +89,11 @@ function ReviewCards({ duplicate = false }) {
     <div className="reviews-track-group" aria-hidden={duplicate || undefined}>
       {sampleReviews.map(({ name, rating, service, quote }) => (
         <figure className="review-card" key={name}>
-          <div className="review-card-meta">
-            <span className="review-stars" role="img" aria-label={rating + " out of 5 stars"}>
-              {[1, 2, 3, 4, 5].map((star) => (
-                <Star key={star} size={14} fill={star <= rating ? "currentColor" : "none"} aria-hidden="true" />
-              ))}
-            </span>
-            <small>Sample</small>
-          </div>
+          <span className="review-stars" role="img" aria-label={rating + " out of 5 stars"}>
+            {[1, 2, 3, 4, 5].map((star) => (
+              <Star key={star} size={14} fill={star <= rating ? "currentColor" : "none"} aria-hidden="true" />
+            ))}
+          </span>
           <blockquote><p>{quote}</p></blockquote>
           <figcaption>
             <span className="review-initials" aria-hidden="true">{name.split(" ").map((part) => part[0]).join("")}</span>
@@ -115,7 +112,10 @@ export default function Reviews() {
     <section id="reviews" className="section reviews-section" aria-labelledby="reviews-title">
       <div className="container">
         <div className="reviews-heading">
-          <h2 id="reviews-title">Reviews</h2>
+          <div>
+            <h2 id="reviews-title">Reviews</h2>
+            <p>Illustrative reviews</p>
+          </div>
           <button className="reviews-toggle" type="button" onClick={() => setPaused(!paused)} aria-controls="reviews-carousel">
             {paused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}
             {paused ? "Resume" : "Pause"}
