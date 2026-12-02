@@ -1,7 +1,4 @@
-"use client";
-
-import { Pause, Play, Star } from "lucide-react";
-import { useState } from "react";
+import { Star } from "lucide-react";
 
 const sampleReviews = [
   {
@@ -106,22 +103,14 @@ function ReviewCards({ duplicate = false }) {
 }
 
 export default function Reviews() {
-  const [paused, setPaused] = useState(false);
-
   return (
     <section id="reviews" className="section reviews-section" aria-labelledby="reviews-title">
       <div className="container">
         <div className="reviews-heading">
-          <div>
-            <h2 id="reviews-title">Reviews</h2>
-            <p>Illustrative reviews</p>
-          </div>
-          <button className="reviews-toggle" type="button" onClick={() => setPaused(!paused)} aria-controls="reviews-carousel">
-            {paused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}
-            {paused ? "Resume" : "Pause"}
-          </button>
+          <h2 id="reviews-title">Reviews</h2>
+          <p>Illustrative reviews</p>
         </div>
-        <div className="reviews-carousel" id="reviews-carousel" data-paused={paused ? "" : undefined} tabIndex={0} role="region" aria-label="Browse reviews">
+        <div className="reviews-carousel" tabIndex={0} role="region" aria-label="Browse reviews">
           <div className="reviews-track">
             <ReviewCards />
             <ReviewCards duplicate />

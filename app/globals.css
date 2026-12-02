@@ -606,20 +606,9 @@ h2 span { color: var(--accent-ink); }
   background: radial-gradient(ellipse at 85% 0%, #64324a, transparent 65%), #421f33;
   color: #fff2f5;
 }
-.reviews-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: clamp(18px, 3vw, 30px); }
+.reviews-heading { margin-bottom: clamp(18px, 3vw, 30px); }
 .reviews-heading h2 { margin: 0; font-size: clamp(2.3rem, 4.5vw, 3.8rem); }
 .reviews-heading p { margin: 5px 0 0; font-size: .875rem; }
-.reviews-toggle {
-  display: none;
-  align-items: center;
-  gap: 7px;
-  min-height: 44px;
-  padding: 7px 12px;
-  border: 1px solid #fff6;
-  border-radius: 9px;
-  color: inherit;
-  background: #fff1;
-}
 .reviews-carousel { container-type: inline-size; overflow-x: auto; scroll-snap-type: x proximity; }
 .reviews-track, .reviews-track-group { display: flex; width: max-content; }
 .reviews-track-group { gap: 14px; padding-inline-end: 14px; }
@@ -662,11 +651,10 @@ h2 span { color: var(--accent-ink); }
   font-weight: 700;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .reviews-toggle { display: inline-flex; }
   .reviews-carousel:not(:focus) { overflow: clip; }
   .reviews-carousel:not(:focus) .reviews-track { animation: reviews-loop 195s linear infinite; }
   .reviews-carousel:not(:focus) .reviews-track-group[aria-hidden="true"] { display: flex; }
-  .reviews-carousel:is(:hover, [data-paused]) .reviews-track { animation-play-state: paused; }
+  .reviews-carousel:hover .reviews-track { animation-play-state: paused; }
 }
 @keyframes reviews-loop {
   to { transform: translateX(-50%); }
