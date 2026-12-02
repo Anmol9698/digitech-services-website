@@ -8,6 +8,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 import LiveArt from "./live-art";
 import ProcessTimeline from "./process-timeline";
+import Reviews from "./reviews";
 import SiteChat from "./site-chat";
 import { supabase } from "../lib/supabase";
 
@@ -35,27 +36,6 @@ const projects = [
       "A conversion-focused campaign framework connecting ads, landing pages and lead capture.",
     tags: ["Google Ads", "Meta Ads", "Landing Page", "Leads"],
     image: { src: "/work/campaign-preview.webp", alt: "Illustrative campaign dashboard with sample Google Ads, Meta Ads, and enquiry trends" },
-  },
-];
-
-const sampleReviews = [
-  {
-    name: "Priya Sharma",
-    initials: "PS",
-    service: "Website Development",
-    quote: "The new site made it easier to explain our services, and customers could find the enquiry form without having to call us first.",
-  },
-  {
-    name: "Arjun Patel",
-    initials: "AP",
-    service: "Google Ads",
-    quote: "The campaign reports helped us understand which searches were bringing in enquiries and where to focus our budget.",
-  },
-  {
-    name: "Neha Iyer",
-    initials: "NI",
-    service: "SEO",
-    quote: "The SEO plan gave us a clear order of priorities. We started with the pages customers relied on most and had a practical checklist for each one.",
   },
 ];
 
@@ -697,24 +677,7 @@ export default function Home() {
             </form>
           </div>
         </section>
-        <section id="reviews" className="section reviews-section" aria-labelledby="reviews-title">
-          <div className="container">
-            <div className="reviews-heading">
-              <h2 id="reviews-title">Sample Reviews</h2>
-            </div>
-            <div className="reviews-grid">
-              {sampleReviews.map(({ name, initials, service, quote }) => (
-                <figure className="review-card" key={name}>
-                  <blockquote><p>{quote}</p></blockquote>
-                  <figcaption>
-                    <span className="review-initials" aria-hidden="true">{initials}</span>
-                    <span><strong>{name}</strong><small>{service}</small></span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
+        <Reviews />
       </main>
 
       {/* ================= FOOTER ================= */}
