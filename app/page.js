@@ -1,10 +1,24 @@
 "use client";
 
-import {
-  Braces, Code2, Crosshair, LayoutGrid, Mail, MapPin, Megaphone,
-  Menu, MessageSquare, MousePointer2, Phone, ScanEye, Search, Send,
-  Star, TrendingUp, X,
-} from "lucide-react";
+import { FileCodeIcon } from "@animateicons/react/lucide/file-code-icon";
+import { CodeXmlIcon } from "@animateicons/react/lucide/code-xml-icon";
+import { TargetIcon } from "@animateicons/react/lucide/target-icon";
+import { LayoutGridIcon as LayoutGrid } from "@animateicons/react/lucide/layout-grid-icon";
+import { MailIcon as Mail } from "@animateicons/react/lucide/mail-icon";
+import { MapPinIcon as MapPin } from "@animateicons/react/lucide/map-pin-icon";
+import { MegaphoneIcon as Megaphone } from "@animateicons/react/lucide/megaphone-icon";
+import { MenuIcon as Menu } from "@animateicons/react/lucide/menu-icon";
+import { MessageSquareIcon as MessageSquare } from "@animateicons/react/lucide/message-square-icon";
+import { MousePointerIcon } from "@animateicons/react/lucide/mouse-pointer-icon";
+import { PhoneIcon as Phone } from "@animateicons/react/lucide/phone-icon";
+import { EyeIcon } from "@animateicons/react/lucide/eye-icon";
+import { SearchIcon as Search } from "@animateicons/react/lucide/search-icon";
+import { SendIcon as Send } from "@animateicons/react/lucide/send-icon";
+import { StarIcon as Star } from "@animateicons/react/lucide/star-icon";
+import { TrendingUpIcon as TrendingUp } from "@animateicons/react/lucide/trending-up-icon";
+import { XIcon as X } from "@animateicons/react/lucide/x-icon";
+import { InstagramIcon as Instagram } from "@animateicons/react/lucide/instagram-icon";
+import { WhatsappIcon as WhatsApp } from "@animateicons/react/huge/whatsapp-icon";
 import { useEffect, useRef, useState } from "react";
 import LiveArt from "./live-art";
 import ProcessTimeline from "./process-timeline";
@@ -41,7 +55,7 @@ const projects = [
 
 const services = [
   {
-    icon: Code2,
+    icon: CodeXmlIcon,
     title: "Web Development",
     text: "Fast, responsive and conversion-focused websites built around your business goals.",
     technologies: "Next.js · React",
@@ -66,10 +80,10 @@ const services = [
     title: "SEO",
     text: "Improve search visibility with practical on-page, technical and local SEO foundations.",
     technologies: "Schema.org · JSON-LD",
-    technologyIcon: Braces,
+    technologyIcon: FileCodeIcon,
   },
   {
-    icon: Crosshair,
+    icon: TargetIcon,
     title: "Lead Generation",
     text: "Connect landing pages, forms, WhatsApp and advertising into a simple lead-generation system.",
     technologies: "WhatsApp · Supabase",
@@ -307,7 +321,7 @@ export default function Home() {
                   Explore Our Work
                 </button>
                 <a className="whatsapp-btn" href="https://wa.me/918860272855" target="_blank" rel="noreferrer">
-                  <span className="whatsapp-icon" aria-hidden="true" /> Chat on WhatsApp
+                  <WhatsApp size={19} aria-hidden="true" /> Chat on WhatsApp
                 </a>
               </div>
             </div>
@@ -320,20 +334,20 @@ export default function Home() {
                 <div className="orbit orbit-front"></div>
                 <div className="orbit orbit-inner orbit-front"></div>
                 <div className="hero-sphere"></div>
-                <div className="hero-glyph glyph-code"><Code2 aria-hidden="true" /></div>
+                <div className="hero-glyph glyph-code"><CodeXmlIcon aria-hidden="true" /></div>
                 <div className="hero-glyph glyph-growth"><TrendingUp aria-hidden="true" /></div>
                 <strong className="hero-roas">Visibility ↑ 84%</strong>
-                <div className="hero-glyph glyph-click"><MousePointer2 aria-hidden="true" /></div>
+                <div className="hero-glyph glyph-click"><MousePointerIcon aria-hidden="true" /></div>
               </div>
               <figcaption className="hero-rating">
                 <strong>4.9/5 Rating</strong>{" "}
                 <span className="hero-rating-divider" aria-hidden="true">•</span>{" "}
                 Trusted by 100+ top growth brands
-                <span className="hero-rating-stars" aria-hidden="true">
+                <div className="hero-rating-stars" aria-hidden="true">
                   {[1, 2, 3, 4, 5].map((star) => (
-                    <Star key={star} size={18} fill="currentColor" />
+                    <Star key={star} size={18} className="rating-star-filled" />
                   ))}
-                </span>
+                </div>
               </figcaption>
             </figure>
           </div>
@@ -426,7 +440,7 @@ export default function Home() {
                       onClick={() => setActiveProject(project)}
                       aria-label={`View ${project.title}`}
                     >
-                      <ScanEye size={17} aria-hidden="true" />
+                      <EyeIcon size={17} aria-hidden="true" />
                       <span>View Project</span>
                     </button>
                   </div>
@@ -508,7 +522,7 @@ export default function Home() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <span className="whatsapp-icon" aria-hidden="true" /> WhatsApp us
+                  <WhatsApp size={19} aria-hidden="true" /> WhatsApp us
                 </a>
               </div>
             </div>
@@ -719,7 +733,7 @@ export default function Home() {
                 href="tel:+918860272855"
                 className="contact-item"
               >
-                <Phone size={16} />
+                <Phone size={16} aria-hidden="true" />
                 <span>+91 8860272855</span>
               </a>
 
@@ -727,12 +741,12 @@ export default function Home() {
                 href="mailto:anmoldeep0190@gmail.com"
                 className="contact-item"
               >
-                <Mail size={16} />
+                <Mail size={16} aria-hidden="true" />
                 <span>anmoldeep0190@gmail.com</span>
               </a>
 
               <div className="contact-item">
-                <MapPin size={16} />
+                <MapPin size={16} aria-hidden="true" />
                 <span>Greater Noida</span>
               </div>
             </div>
@@ -745,11 +759,7 @@ export default function Home() {
               target="_blank"
               rel="noreferrer"
             >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <rect x="2" y="2" width="20" height="20" rx="5" />
-                <circle cx="12" cy="12" r="4" />
-                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-              </svg>
+              <Instagram size={16} aria-hidden="true" />
               <span>Instagram</span>
             </a>
           </div>

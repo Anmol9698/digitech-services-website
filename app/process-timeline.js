@@ -1,6 +1,10 @@
 "use client";
 
-import { Code2, Crosshair, Rocket, Search, TrendingUp } from "lucide-react";
+import { CodeXmlIcon } from "@animateicons/react/lucide/code-xml-icon";
+import { TargetIcon } from "@animateicons/react/lucide/target-icon";
+import { RocketIcon as Rocket } from "@animateicons/react/lucide/rocket-icon";
+import { SearchIcon as Search } from "@animateicons/react/lucide/search-icon";
+import { TrendingUpIcon as TrendingUp } from "@animateicons/react/lucide/trending-up-icon";
 import { useEffect, useRef } from "react";
 
 const steps = [
@@ -14,13 +18,13 @@ const steps = [
     title: "Strategize",
     text: "We decide what to build first and which channels support it. Together we plan the pages, campaigns, and conversion actions that fit your budget and business goals.",
     outcome: "A prioritized roadmap with a scope, channel plan, and measures of success.",
-    icon: Crosshair,
+    icon: TargetIcon,
   },
   {
     title: "Build",
     text: "We turn the plan into working pages and campaigns. You review the design and copy while we test mobile layouts, page speed, enquiry forms, and WhatsApp links.",
     outcome: "A working preview you can review before it goes live.",
-    icon: Code2,
+    icon: CodeXmlIcon,
   },
   {
     title: "Launch",

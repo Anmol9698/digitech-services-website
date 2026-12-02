@@ -1,4 +1,4 @@
-import { Star } from "lucide-react";
+import { StarIcon as Star } from "@animateicons/react/lucide/star-icon";
 
 const sampleReviews = [
   {
@@ -86,11 +86,11 @@ function ReviewCards({ duplicate = false }) {
     <div className="reviews-track-group" aria-hidden={duplicate || undefined}>
       {sampleReviews.map(({ name, rating, service, quote }) => (
         <figure className="review-card" key={name}>
-          <span className="review-stars" role="img" aria-label={rating + " out of 5 stars"}>
+          <div className="review-stars" role="img" aria-label={rating + " out of 5 stars"}>
             {[1, 2, 3, 4, 5].map((star) => (
-              <Star key={star} size={14} fill={star <= rating ? "currentColor" : "none"} aria-hidden="true" />
+              <Star key={star} size={14} className={star <= rating ? "rating-star-filled" : undefined} aria-hidden="true" />
             ))}
-          </span>
+          </div>
           <blockquote><p>{quote}</p></blockquote>
           <figcaption>
             <span className="review-initials" aria-hidden="true">{name.split(" ").map((part) => part[0]).join("")}</span>

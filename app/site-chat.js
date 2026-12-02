@@ -1,6 +1,8 @@
 "use client";
 
-import { MessageCircle, Send, X } from "lucide-react";
+import { MessageCircleIcon as MessageCircle } from "@animateicons/react/lucide/message-circle-icon";
+import { SendIcon as Send } from "@animateicons/react/lucide/send-icon";
+import { XIcon as X } from "@animateicons/react/lucide/x-icon";
 import { useEffect, useRef, useState } from "react";
 
 const topics = [
