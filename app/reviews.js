@@ -108,7 +108,6 @@ export default function Reviews() {
       <div className="container">
         <div className="reviews-heading">
           <h2 id="reviews-title">Reviews</h2>
-          <p>Illustrative reviews</p>
         </div>
         <div className="reviews-carousel" tabIndex={0} role="region" aria-label="Browse reviews">
           <div className="reviews-track">
