@@ -672,6 +672,41 @@ body:has(.project-modal[open]) { overflow: hidden; }
   *, *::before, *::after { transition: none !important; }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy { animation: site-enter .65s cubic-bezier(.22, 1, .36, 1) backwards; }
+  .hero-globe { animation: site-enter .8s .12s cubic-bezier(.22, 1, .36, 1) backwards; }
+  .chat-panel:not([hidden]), .project-modal[open] { animation: site-enter .24s ease-out backwards; }
+
+  :is(.primary-btn, .text-btn, .whatsapp-btn, .project-link, .chat-launcher) {
+    transition: translate .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  :is(.primary-btn, .text-btn, .whatsapp-btn, .project-link, .chat-launcher):not(:disabled):active {
+    translate: 0 1px;
+  }
+
+  @media (hover: hover) {
+    :is(.primary-btn, .text-btn, .whatsapp-btn, .project-link, .chat-launcher):not(:disabled):hover:not(:active) {
+      translate: 0 -2px;
+    }
+    :is(.project-preview, .industry-scene) img { transition: scale .4s cubic-bezier(.22, 1, .36, 1); }
+    :is(.project-card, .industry-card):hover :is(.project-preview, .industry-scene) img {
+      scale: 1.045;
+    }
+  }
+
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 80%) {
+    :is(.service-row, .project-card, .industry-card, .contact-box) {
+      animation: site-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+  }
+}
+@keyframes site-enter {
+  from { opacity: .76; translate: 0 14px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
 .site-chat {
   position: fixed;
   z-index: 25;
