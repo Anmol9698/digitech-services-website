@@ -751,22 +751,25 @@ export default function Home() {
                 <span>anmoldeep0190@gmail.com</span>
               </a>
 
-              <a
-                href="https://www.instagram.com/digitech_services_ltd"
-                className="contact-item"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Instagram size={16} aria-hidden="true" />
-                <span>Instagram</span>
-              </a>
-
               <div className="contact-item">
                 <MapPin size={16} aria-hidden="true" />
                 <span>Greater Noida</span>
               </div>
             </div>
           </div>
+
+          <section className="footer-social-block">
+            <h3>Follow Us</h3>
+            <a
+              href="https://www.instagram.com/digitech_services_ltd"
+              className="contact-item"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Instagram size={16} aria-hidden="true" />
+              <span>Instagram</span>
+            </a>
+          </section>
         </div>
 
         <div className="container footer-bottom">
