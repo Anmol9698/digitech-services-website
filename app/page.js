@@ -699,12 +699,27 @@ export default function Home() {
       <footer>
         <div className="container footer-main">
           <div className="footer-brand">
-            <img
-              src="/digitech-logo.jpeg"
-              alt="DigiTech Services Limited"
-              width="969"
-              height="969"
-            />
+            <button
+              className="brand"
+              onClick={() => scrollTo("home")}
+              aria-label="DigiTech home"
+            >
+              <span className="brand-mark" aria-hidden="true">
+                <img src="/digitech-logo.jpeg" alt="" width="969" height="969" />
+              </span>
+              <span className="brand-name">
+                DigiTech <small>Services Limited</small>
+              </span>
+            </button>
+            <a
+              href="https://www.instagram.com/digitech_services_ltd"
+              className="contact-item"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Instagram size={16} aria-hidden="true" />
+              <span>Instagram</span>
+            </a>
           </div>
 
           <div className="footer-explore-block">
@@ -750,18 +765,6 @@ export default function Home() {
                 <span>Greater Noida</span>
               </div>
             </div>
-          </div>
-
-          <div className="footer-social-block">
-            <a
-              href="https://www.instagram.com/digitech_services_ltd"
-              className="contact-item"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Instagram size={16} aria-hidden="true" />
-              <span>Instagram</span>
-            </a>
           </div>
         </div>
 
