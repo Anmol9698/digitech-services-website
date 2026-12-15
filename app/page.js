@@ -732,7 +732,7 @@ export default function Home() {
           </div>
 
           <div className="footer-contact-block">
-            <h3>Reach Us</h3>
+            <h3>Contact Us</h3>
 
             <div className="contact-list">
               <a
