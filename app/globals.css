@@ -241,7 +241,7 @@ h2 span { color: var(--accent-ink); }
 .hero-visual::after {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -9%;
   pointer-events: none;
   background: url("/globe-stars.svg") center / contain no-repeat;
   opacity: .55;
