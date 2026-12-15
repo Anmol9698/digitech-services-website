@@ -152,23 +152,19 @@ h2 span { color: var(--accent-ink); }
   color: var(--white);
 }
 /* Keep the decorative circuit layer behind homepage content. */
-main > :is(.hero, .section, .industries) {
+main > :is(.section, .industries):not(.reviews-section) {
   position: relative;
   isolation: isolate;
 }
-main > :is(.hero, .section, .industries)::before {
+main > :is(.section, .industries):not(.reviews-section)::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: var(--accent-ink);
+  background: linear-gradient(transparent, var(--accent-ink) clamp(70px, 10vw, 150px));
   mask: url("/tech-web.svg") center / clamp(660px, 78vw, 1200px) auto repeat;
   opacity: .085;
-}
-main > :is(.hero, .reviews-section)::before {
-  background: linear-gradient(115deg, #ffba96, #ffa3ca 48%, #94ceff);
-  opacity: .24;
 }
 .hero-inner {
   display: grid;
