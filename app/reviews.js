@@ -107,9 +107,9 @@ export default function Reviews() {
     <section id="reviews" className="section reviews-section" aria-labelledby="reviews-title">
       <div className="container">
         <div className="reviews-heading">
-          <h2 id="reviews-title">Reviews</h2>
+          <h2 id="reviews-title">Client Testimonials</h2>
         </div>
-        <div className="reviews-carousel" tabIndex={0} role="region" aria-label="Browse reviews">
+        <div className="reviews-carousel" tabIndex={0} role="region" aria-label="Browse client testimonials">
           <div className="reviews-track">
             <ReviewCards />
             <ReviewCards duplicate />

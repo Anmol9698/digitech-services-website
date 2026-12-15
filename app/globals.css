@@ -676,7 +676,7 @@ h2 span { color: var(--accent-ink); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .reviews-carousel:not(:focus) { overflow: clip; }
-  .reviews-carousel:not(:focus) .reviews-track { animation: reviews-loop 195s linear infinite; }
+  .reviews-carousel:not(:focus) .reviews-track { animation: reviews-loop 97.5s linear infinite; }
   .reviews-carousel:not(:focus) .reviews-track-group[aria-hidden="true"] { display: flex; }
   .reviews-carousel:hover .reviews-track { animation-play-state: paused; }
 }
