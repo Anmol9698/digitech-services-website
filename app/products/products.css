@@ -13,7 +13,7 @@
   align-items: center;
   gap: 10px;
 }
-.product-filters { flex-wrap: wrap; gap: 16px 24px; padding-block: 28px; font-weight: 700; }
+.product-filters { flex-wrap: wrap; gap: 16px 24px; padding-block: 28px; font-weight: 400; }
 .product-filters [role="status"] { margin-left: auto; font-size: .9rem; color: var(--muted); }
 .product-filters :is(select, button) {
   min-height: 44px;
