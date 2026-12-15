@@ -148,6 +148,7 @@ h2 span { color: var(--accent-ink); }
 .hero {
   overflow: hidden;
   background:
+    url("/spider-web.svg") left top / clamp(310px, 43vw, 760px) auto no-repeat,
     radial-gradient(ellipse at 78% 48%, #3a1d36, transparent 56%), var(--dark);
   color: var(--white);
 }
