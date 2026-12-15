@@ -148,7 +148,7 @@ h2 span { color: var(--accent-ink); }
 .hero {
   overflow: hidden;
   background:
-    url("/spider-web.svg") left top / clamp(310px, 43vw, 760px) auto no-repeat,
+    url("/electric-arc.svg") left top / clamp(360px, 62vw, 960px) auto no-repeat,
     radial-gradient(ellipse at 78% 48%, #3a1d36, transparent 56%), var(--dark);
   color: var(--white);
 }
@@ -778,6 +778,7 @@ body:has(.project-modal[open]) { overflow: hidden; }
   }
   .nav-links button { justify-content: flex-start; }
   .nav-links .nav-cta { justify-content: center; }
+  .hero { background-position: left -22px, center; }
   .hero-inner { grid-template-columns: 1fr; gap: 8px; min-height: auto; padding-block: 42px 16px; }
   .hero h1 { font-size: clamp(3.25rem, 11vw, 5.4rem); text-wrap: initial; }
   .hero-visual { width: min(100%, 340px); }
