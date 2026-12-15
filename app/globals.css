@@ -692,7 +692,7 @@ footer {
 }
 .footer-main {
   display: grid;
-  grid-template-columns: repeat(4, auto);
+  grid-template-columns: repeat(5, auto);
   justify-content: space-between;
   align-items: start;
   gap: 24px;
@@ -740,11 +740,14 @@ body:has(.project-modal[open]) { overflow: hidden; }
 .project-modal .primary-btn { margin-top: 20px; }
 
 @media (max-width: 1050px) {
+  .footer-main { grid-template-columns: repeat(4, auto); }
+  .footer-brand { grid-column: 1 / -1; }
   .service-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hero-inner { min-height: 510px; }
 }
 
 @media (max-width: 820px) {
+  .footer-main { grid-template-columns: 1fr 1.4fr; }
   .nav { min-height: 72px; }
   .menu-btn { display: grid; }
   .nav-links { display: none; }
@@ -768,8 +771,7 @@ body:has(.project-modal[open]) { overflow: hidden; }
   .industry-card:is(:first-child, :last-child) { grid-column: auto; }
   .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .service-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .footer-main { grid-template-columns: repeat(3, auto); }
-  .footer-brand { grid-column: 1 / -1; }
+
   .footer-bottom { flex-direction: column; }
 }
 
@@ -921,3 +923,8 @@ body:has(.project-modal[open]) { overflow: hidden; }
 .chat-form input { min-width: 0; min-height: 42px; padding: 6px 9px; border: 1px solid #d7cce2; border-radius: 9px; }
 .chat-form button { display: grid; place-items: center; border: 0; border-radius: 9px; background: #332348; color: #fff; }
 .chat-form button:disabled { opacity: .5; cursor: default; }
+
+.legal-page { max-width: 720px; padding-block: clamp(32px, 6vw, 80px); overflow-wrap: anywhere; }
+.legal-page h1 { font-size: clamp(2.2rem, 6vw, 4rem); letter-spacing: -.045em; }
+.legal-page h2 { margin-top: 2rem; font-size: 1.4rem; letter-spacing: -.02em; }
+.legal-page a { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }

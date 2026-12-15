@@ -772,6 +772,14 @@ export default function Home() {
               ))}
             </div>
           </section>
+
+          <nav aria-label="Legal">
+            <h3>Legal</h3>
+            <div className="contact-list">
+              <a className="contact-item" href="/privacy-policy">Privacy Policy</a>
+              <a className="contact-item" href="/terms-and-conditions">Terms &amp; Conditions</a>
+            </div>
+          </nav>
         </div>
 
         <div className="container footer-bottom">
