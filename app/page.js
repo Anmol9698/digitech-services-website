@@ -274,8 +274,6 @@ export default function Home() {
           </button>
 
           <div id="main-navigation" className={`nav-links ${menuOpen ? "open" : ""}`}>
-            <button onClick={() => scrollTo("home")}>Home</button>
-
             <button onClick={() => scrollTo("services")}>
               Services
             </button>
