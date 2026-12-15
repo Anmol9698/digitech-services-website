@@ -17,6 +17,8 @@ import { SendIcon as Send } from "@animateicons/react/lucide/send-icon";
 import { StarIcon as Star } from "@animateicons/react/lucide/star-icon";
 import { TrendingUpIcon as TrendingUp } from "@animateicons/react/lucide/trending-up-icon";
 import { XIcon as X } from "@animateicons/react/lucide/x-icon";
+import { NewTwitterIcon } from "@animateicons/react/huge/new-twitter-icon";
+import { LinkedinIcon } from "@animateicons/react/lucide/linkedin-icon";
 import { InstagramIcon as Instagram } from "@animateicons/react/lucide/instagram-icon";
 import { WhatsappIcon as WhatsApp } from "@animateicons/react/huge/whatsapp-icon";
 import { useEffect, useRef, useState } from "react";
@@ -25,6 +27,12 @@ import ProcessTimeline from "./process-timeline";
 import Reviews from "./reviews";
 import SiteChat from "./site-chat";
 import { supabase } from "../lib/supabase";
+
+const socialLinks = [
+  { name: "Instagram", href: "https://www.instagram.com/digitech_services_ltd", icon: Instagram },
+  { name: "X", href: "https://www.x.com/", icon: NewTwitterIcon },
+  { name: "LinkedIn", href: "https://www.linkedin.com/", icon: LinkedinIcon },
+];
 
 const projects = [
   {
@@ -755,15 +763,14 @@ export default function Home() {
 
           <section className="footer-social-block">
             <h3>Follow Us</h3>
-            <a
-              href="https://www.instagram.com/digitech_services_ltd"
-              className="contact-item"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Instagram size={16} aria-hidden="true" />
-              <span>Instagram</span>
-            </a>
+            <div className="contact-list">
+              {socialLinks.map(({ name, href, icon: Icon }) => (
+                <a key={name} href={href} className="contact-item" target="_blank" rel="noreferrer">
+                  <Icon size={16} aria-hidden="true" />
+                  <span>{name}</span>
+                </a>
+              ))}
+            </div>
           </section>
         </div>
 
