@@ -24,6 +24,7 @@ import { WhatsappIcon as WhatsApp } from "@animateicons/react/huge/whatsapp-icon
 import { useEffect, useRef, useState } from "react";
 import LiveArt from "./live-art";
 import ProcessTimeline from "./process-timeline";
+import { industries } from "./industries";
 import Reviews from "./reviews";
 import SiteChat from "./site-chat";
 import { supabase } from "../lib/supabase";
@@ -99,16 +100,6 @@ const services = [
   },
 ];
 
-const industries = [
-  { name: "Real Estate", scene: "property" },
-  { name: "Education", scene: "education" },
-  { name: "Construction", scene: "construction" },
-  { name: "Healthcare", scene: "healthcare" },
-  { name: "Local Businesses", scene: "storefront" },
-  { name: "Professional Services", scene: "office" },
-  { name: "Retail", scene: "retail" },
-  { name: "Hospitality", scene: "hospitality" },
-];
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -133,6 +124,19 @@ export default function Home() {
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const sector = industries.find(item => item.scene === params.get("sector"));
+    const product = params.get("product");
+    if (!sector || !["ERP", "CRM", "both"].includes(product)) return;
+    const service = product === "both" ? "ERP & CRM" : product;
+    setFormData(current => ({
+      ...current,
+      service,
+      message: "I'd like to discuss " + service + " options for " + sector.name + ".",
+    }));
+  }, []);
 
   const scrollTo = (id) => {
     setMenuOpen(false);
@@ -280,9 +284,7 @@ export default function Home() {
               Our Work
             </button>
 
-            <button onClick={() => scrollTo("process")}>
-              Process
-            </button>
+            <a href="/products">Products</a>
 
             <button
               className="nav-cta"
@@ -635,6 +637,9 @@ export default function Home() {
                     Select a service
                   </option>
 
+                  <option value="ERP &amp; CRM">ERP &amp; CRM</option>
+                  <option value="ERP">ERP</option>
+                  <option value="CRM">CRM</option>
                   <option value="Website Development">
                     Website Development
                   </option>
@@ -720,6 +725,7 @@ export default function Home() {
             <h3>Explore</h3>
 
             <div className="explore-list">
+              <a className="contact-item" href="/products">Products</a>
               <button onClick={() => scrollTo("services")}>
                 Services
               </button>
