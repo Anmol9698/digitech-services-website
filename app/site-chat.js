@@ -64,6 +64,7 @@ const greeting = {
 
 export default function SiteChat() {
   const [open, setOpen] = useState(false);
+  const [welcome, setWelcome] = useState("pending");
   const [footerInView, setFooterInView] = useState(false);
   const [message, setMessage] = useState("");
   const [conversation, setConversation] = useState([greeting]);
@@ -71,6 +72,22 @@ export default function SiteChat() {
   const headingRef = useRef(null);
   const logRef = useRef(null);
   const nextId = useRef(1);
+
+  useEffect(() => {
+    if (welcome !== "pending") return;
+    const timer = window.setTimeout(() => setWelcome("visible"), 5000);
+    return () => window.clearTimeout(timer);
+  }, [welcome]);
+
+  function openChat() {
+    setWelcome("dismissed");
+    setOpen(true);
+  }
+
+  function dismissWelcome() {
+    setWelcome("dismissed");
+    launcherRef.current?.focus();
+  }
 
   useEffect(() => {
     const footer = document.querySelector("footer");
@@ -108,9 +125,10 @@ export default function SiteChat() {
 
   return (
     <div className="site-chat" hidden={footerInView} onKeyDown={(event) => {
-      if (open && event.key === "Escape") {
+      if ((open || welcome === "visible") && event.key === "Escape") {
         event.stopPropagation();
-        closeChat();
+        if (open) closeChat();
+        else dismissWelcome();
       }
     }}>
       <button
@@ -120,10 +138,21 @@ export default function SiteChat() {
         aria-expanded={open}
         aria-controls="site-chat-panel"
         aria-label={open ? "Close chat" : "Open chat"}
-        onClick={() => open ? closeChat() : setOpen(true)}
+        onClick={() => open ? closeChat() : openChat()}
       >
         {open ? <X size={21} aria-hidden="true" /> : <MessageCircle size={21} aria-hidden="true" />}
       </button>
+
+      {welcome === "visible" && !open && (
+        <div className="chat-welcome">
+          <button type="button" onClick={openChat} aria-controls="site-chat-panel">
+            Hello! How can I help you?
+          </button>
+          <button type="button" aria-label="Dismiss greeting" onClick={dismissWelcome}>
+            <X size={16} aria-hidden="true" />
+          </button>
+        </div>
+      )}
 
       <section id="site-chat-panel" className="chat-panel" hidden={!open} aria-labelledby="site-chat-title">
         <header className="chat-header">

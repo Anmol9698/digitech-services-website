@@ -857,6 +857,34 @@ body:has(.project-modal[open]) { overflow: hidden; }
   gap: 10px;
 }
 .site-chat[hidden] { display: none; }
+.chat-welcome {
+  grid-row: 1;
+  display: flex;
+  max-width: calc(100vw - 28px);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px 16px 4px 16px;
+  box-shadow: 0 6px 24px #24163624;
+  overflow: hidden;
+}
+.chat-welcome button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: .9375rem;
+  font-weight: 600;
+  outline-offset: -3px;
+}
+.chat-welcome button:first-child { padding-left: 16px; }
+.chat-welcome button:hover { background: var(--tint); }
+@media (prefers-reduced-motion: no-preference) {
+  .chat-welcome { animation: site-enter .25s ease-out; }
+}
 .chat-launcher {
   grid-row: 2;
   display: grid;
