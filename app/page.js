@@ -220,7 +220,7 @@ export default function Home() {
             "@type": "ProfessionalService",
             name: "DigiTech Services Limited",
             url: "https://digitechservices.in",
-            logo: "https://digitechservices.in/digitech-logo.jpeg",
+            logo: "https://digitechservices.in/digitech-logo.jpg",
             description:
               "DigiTech Services Limited builds modern websites, SEO strategies, Google Ads and Meta Ads systems that help businesses grow online and generate qualified enquiries.",
             areaServed: "IN",
@@ -254,7 +254,7 @@ export default function Home() {
             aria-label="DigiTech home"
           >
             <span className="brand-mark" aria-hidden="true">
-              <img src="/digitech-logo.jpeg" alt="" width="969" height="969" />
+              <img src="/digitech-logo.jpg" alt="" width="969" height="969" />
             </span>
             <span className="brand-name">
               DigiTech <small>Services Limited</small>
@@ -704,12 +704,7 @@ export default function Home() {
               onClick={() => scrollTo("home")}
               aria-label="DigiTech home"
             >
-              <span className="brand-mark" aria-hidden="true">
-                <img src="/digitech-logo.jpeg" alt="" width="969" height="969" />
-              </span>
-              <span className="brand-name">
-                DigiTech <small>Services Limited</small>
-              </span>
+              <img src="/digitech-logo.jpg" alt="DigiTech Services Limited" width="152" height="152" />
             </button>
           </div>
 

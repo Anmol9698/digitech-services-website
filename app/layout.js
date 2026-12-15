@@ -31,7 +31,7 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "/digitech-logo.jpeg",
+        url: "/digitech-logo.jpg",
         width: 1200,
         height: 630,
         alt: "DigiTech Services Limited logo",
@@ -43,7 +43,7 @@ export const metadata = {
     title: "DigiTech Services Limited | Website Design & Digital Marketing Agency",
     description:
       "Websites, ads and SEO systems that help businesses attract more enquiries and grow online.",
-    images: ["/digitech-logo.jpeg"],
+    images: ["/digitech-logo.jpg"],
   },
   robots: {
     index: true,
