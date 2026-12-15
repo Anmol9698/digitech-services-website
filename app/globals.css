@@ -145,7 +145,13 @@ h2 span { color: var(--accent-ink); }
 .primary-btn:disabled { cursor: wait; opacity: .7; }
 .menu-btn { display: none; place-items: center; width: 44px; padding: 0; }
 
-.hero { overflow: hidden; background: radial-gradient(ellipse at 78% 48%, #3a1d36, transparent 56%), var(--dark); color: var(--white); }
+.hero {
+  overflow: hidden;
+  background:
+    url("/tech-web.svg") left top / clamp(310px, 43vw, 760px) auto no-repeat,
+    radial-gradient(ellipse at 78% 48%, #3a1d36, transparent 56%), var(--dark);
+  color: var(--white);
+}
 .hero-inner {
   display: grid;
   grid-template-columns: 1.1fr 1fr;

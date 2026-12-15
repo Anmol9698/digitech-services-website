@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <radialGradient id="fade" cx="0" cy="0" r="1">
+      <stop stop-color="white" stop-opacity=".55"/>
+      <stop offset=".48" stop-color="white" stop-opacity=".21"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="veil">
+      <rect width="600" height="600" fill="url(#fade)"/>
+    </mask>
+    <g id="strand" fill="none" stroke="#ffadca" stroke-opacity=".75">
+      <path d="M0 0H600 M70 0Q67 8 68 16 M130 0Q123 14 127 29
+        M205 0Q193 22 200 46 M295 0Q278 32 288 66
+        M400 0Q379 43 390 89 M520 0Q492 56 507 116"/>
+    </g>
+    <g id="nodes" fill="#ffbb97">
+      <circle cx="130" r="3"/>
+      <circle cx="295" r="4"/>
+      <circle cx="400" r="3"/>
+      <circle cx="295" r="8" fill="none" stroke="#ffbb97"/>
+    </g>
+  </defs>
+  <g mask="url(#veil)">
+    <g transform="rotate(6)">
+      <use href="#strand"/>
+      <use href="#strand" transform="rotate(13)"/>
+      <use href="#strand" transform="rotate(26)"/>
+      <use href="#strand" transform="rotate(39)"/>
+      <use href="#strand" transform="rotate(52)"/>
+      <use href="#strand" transform="rotate(65)"/>
+      <use href="#strand" transform="rotate(78)"/>
+      <use href="#strand" transform="rotate(-13)"/>
+      <use href="#nodes" transform="rotate(13)"/>
+      <use href="#nodes" transform="rotate(39) scale(.695)"/>
+      <use href="#nodes" transform="rotate(65)"/>
+    </g>
+  </g>
+</svg>
