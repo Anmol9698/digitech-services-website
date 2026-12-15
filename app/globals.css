@@ -721,7 +721,6 @@ footer {
 
 .footer-bottom {
   display: flex;
-  padding-inline-end: 60px;
   flex-wrap: wrap;
   gap: 8px 24px;
   justify-content: space-between;
@@ -730,6 +729,8 @@ footer {
   color: var(--muted);
   font-size: .875rem;
 }
+
+.footer-bottom > :last-child { margin-inline-start: auto; text-align: end; }
 
 .project-modal::backdrop { background: #110c1ad9; backdrop-filter: blur(5px); }
 .project-modal { width: min(540px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow: auto; padding: 22px; border: 0; border-radius: 19px; background: var(--white); color: var(--ink); }
