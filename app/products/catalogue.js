@@ -66,7 +66,7 @@ export default function Catalogue() {
         {visible.map(({ name, scene }) => (
           <article key={scene}>
             <div className="sector-photo">
-              <img src={"/industries/" + scene + ".jpg"} alt="" width="800" height="460" loading="lazy" />
+              <img src={"/products/" + scene + ".webp"} alt="" width="508" height="380" loading="lazy" />
               <h2>{name}</h2>
             </div>
             {types.map(key => {
