@@ -711,15 +711,6 @@ export default function Home() {
                 DigiTech <small>Services Limited</small>
               </span>
             </button>
-            <a
-              href="https://www.instagram.com/digitech_services_ltd"
-              className="contact-item"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Instagram size={16} aria-hidden="true" />
-              <span>Instagram</span>
-            </a>
           </div>
 
           <div className="footer-explore-block">
@@ -741,7 +732,7 @@ export default function Home() {
           </div>
 
           <div className="footer-contact-block">
-            <h3>Contact</h3>
+            <h3>Reach Us</h3>
 
             <div className="contact-list">
               <a
@@ -758,6 +749,16 @@ export default function Home() {
               >
                 <Mail size={16} aria-hidden="true" />
                 <span>anmoldeep0190@gmail.com</span>
+              </a>
+
+              <a
+                href="https://www.instagram.com/digitech_services_ltd"
+                className="contact-item"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Instagram size={16} aria-hidden="true" />
+                <span>Instagram</span>
               </a>
 
               <div className="contact-item">
