@@ -503,6 +503,24 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="section discovery-call" aria-labelledby="discovery-title">
+          <div className="container">
+            <div className="eyebrow">Your Next Big Growth Milestone Starts Here</div>
+            <h2 id="discovery-title">
+              Ready To Outshine <span>The Competition?</span>
+            </h2>
+            <p>
+              <strong>
+                Book a 15-minute growth discovery call. We'll map out a custom
+                digital marketing campaign and brand strategy for your target market.
+              </strong>
+            </p>
+            <button className="primary-btn" onClick={() => scrollTo("contact")}>
+              Request a Discovery Call
+            </button>
+          </div>
+        </section>
+
         {/* ================= CONTACT ================= */}
 
         <section id="contact" className="section contact-section">

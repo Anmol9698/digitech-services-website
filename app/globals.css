@@ -362,6 +362,14 @@ main > :is(.section, .industries):not(.reviews-section)::before {
 .hero-sphere { transition: opacity .35s ease; }
 
 .section { padding-block: clamp(58px, 8vw, 112px); }
+.discovery-call { text-align: center; }
+.discovery-call h2 { text-wrap: balance; }
+.discovery-call p {
+  max-width: 60ch;
+  margin: 24px auto 30px;
+  color: var(--muted);
+  text-wrap: pretty;
+}
 .section-head {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
