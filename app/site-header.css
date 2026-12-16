@@ -13,7 +13,7 @@
   gap: clamp(10px, 1vw, 20px);
   max-width: 2000px;
   margin: auto;
-  padding: clamp(10px, 1vw, 19px) 2.1vw;
+  padding: clamp(10px, 1vw, 19px) var(--page-gutter);
 }
 .site-logo { margin-right: auto; background: transparent; }
 .site-links, .nav-search {
@@ -106,7 +106,7 @@ body:has(.nav-dialog[open]) { overflow: hidden; }
   .site-links > * { justify-content: start; padding-inline: 18px; }
 }
 @media (max-width: 720px) {
-  .site-nav { gap: 3px; padding: 8px 12px; }
+  .site-nav { gap: 3px; padding: 8px var(--page-gutter); }
   .site-logo { gap: 6px; }
   .site-logo .brand-name { font-size: 1.25rem; }
   .site-logo small { font-size: .625rem; }

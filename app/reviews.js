@@ -108,7 +108,10 @@ export default function Reviews() {
   return (
     <section id="reviews" className="section reviews-section" aria-labelledby="reviews-title">
       <div className="container reviews-heading">
-        <h2 id="reviews-title">Client Testimonials</h2>
+        <div>
+          <h2 id="reviews-title">Client Testimonials</h2>
+          <p>From the first brief to launch day, here’s what working with DigiTech looks like.</p>
+        </div>
         <button
           className="reviews-toggle"
           aria-label={paused ? "Resume testimonials" : "Pause testimonials"}

@@ -725,7 +725,9 @@ main > :is(.section, .industries):not(.reviews-section)::before {
   grid-template-columns: 4fr 5fr;
   gap: clamp(28px, 4vw, 48px) clamp(32px, 5vw, 72px);
 }
-.why-us h2 { grid-column: 1 / -1; margin: 0; text-align: center; text-wrap: balance; }
+.why-us-heading { grid-column: 1 / -1; text-align: center; text-wrap: balance; }
+.why-us-heading h2 { margin: 0; }
+.why-us-heading p { margin: 12px auto 0; max-width: 68ch; color: var(--muted); font-size: clamp(1rem, 1.3vw, 1.125rem); }
 .brand-highlights, .brand-benefits {
   display: grid;
   margin: 0;
@@ -793,7 +795,7 @@ main > :is(.section, .industries):not(.reviews-section)::before {
     align-items: start;
   }
   .faq-heading { grid-column: 1 / -1; }
-  .faq-contact { grid-area: 2 / 1; margin-top: 24px; }
+  .faq-contact { grid-area: 2 / 1; margin-top: 44px; }
   .faq-questions { grid-area: 2 / 2; }
 }
 .faq-heading {
@@ -889,7 +891,8 @@ main > :is(.section, .industries):not(.reviews-section)::before {
 }
 .reviews-toggle:hover { background: #ffffff20; }
 .reviews-heading h2 { margin: 0; font-size: clamp(2.3rem, 4.5vw, 3.8rem); }
-.reviews-heading p { margin: 5px 0 0; font-size: .875rem; }
+.reviews-heading > div { flex: 1; min-width: 0; }
+.reviews-heading p { margin: 12px 0 0; color: #f5d8e5; font-size: clamp(1rem, 1.3vw, 1.125rem); text-wrap: pretty; }
 .reviews-carousel { container-type: inline-size; overflow-x: auto; scroll-snap-type: x proximity; }
 .reviews-track, .reviews-track-group { display: flex; width: max-content; }
 .reviews-track-group { gap: 14px; padding-inline-end: 14px; }
@@ -959,6 +962,7 @@ footer {
   padding-bottom: 28px;
 }
 .footer-brand, .contact-list, .explore-list { display: grid; justify-items: start; }
+.footer-brand { align-self: center; justify-items: center; }
 .footer-main h3 { margin: 0 0 8px; font-size: 1.125rem; }
 .explore-list button, .contact-item {
   display: inline-flex;

@@ -698,7 +698,10 @@ export default function Home() {
 
         <section id="about" className="section why-us" aria-labelledby="why-us-title">
           <div className="container why-us-layout">
-            <h2 id="why-us-title">Why Every Brand <span>Chooses Us</span></h2>
+            <div className="why-us-heading">
+              <h2 id="why-us-title">Why Every Brand <span>Chooses Us</span></h2>
+              <p>Work directly with the people who design your website, run your campaigns and track where your leads come from.</p>
+            </div>
             <ul className="brand-highlights" role="list">
               <li>
                 <svg viewBox="0 0 32 32" aria-hidden="true">
