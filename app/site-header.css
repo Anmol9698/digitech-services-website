@@ -59,12 +59,12 @@
   min-height: clamp(48px, 2.9vw, 56px);
   gap: 12px;
   padding-inline: clamp(21px, 1.7vw, 34px);
-  background: linear-gradient(105deg, #145acb, #5043d9 55%, #7b32c9);
-  color: white;
-  box-shadow: 0 6px 16px #4939c53d;
+  background: linear-gradient(105deg, #edf6ff, #f4eeff);
+  color: #383660;
+  box-shadow: inset 0 0 0 1px #dcdff4, 0 3px 10px #4939c514;
 }
 .site-links > :hover, .nav-icon:hover, .site-results > :hover { background: #de789c26; }
-.nav-talk:hover { box-shadow: 0 8px 22px #4939c55c; }
+.nav-talk:hover { box-shadow: inset 0 0 0 1px #c5c9eb, 0 5px 14px #4939c524; }
 @media (prefers-reduced-motion: no-preference) {
   .nav-talk svg, .nav-icon, .site-links > * { transition: transform .2s, background-color .2s; }
   .nav-talk:hover svg { transform: translate(2px, -2px); }
