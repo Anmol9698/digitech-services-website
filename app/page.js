@@ -515,9 +515,10 @@ export default function Home() {
                 digital marketing campaign and brand strategy for your target market.
               </strong>
             </p>
-            <button className="primary-btn" onClick={() => scrollTo("contact")}>
-              Request a Discovery Call
-            </button>
+            <a className="primary-btn" href="tel:+918860272855">
+              <Phone size={20} aria-hidden="true" />
+              Call to Book Your Session
+            </a>
           </div>
         </section>
 
