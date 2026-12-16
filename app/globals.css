@@ -362,7 +362,13 @@ main > :is(.section, .industries):not(.reviews-section)::before {
 .hero-sphere { transition: opacity .35s ease; }
 
 .section { padding-block: clamp(58px, 8vw, 112px); }
-.discovery-call { text-align: center; }
+.discovery-call {
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 8% 12%, #ffd9ce, transparent 58%),
+    radial-gradient(ellipse at 92% 88%, #dfd4ff, transparent 60%),
+    #fff5f8;
+}
 .discovery-call h2 { text-wrap: balance; }
 .discovery-call p {
   max-width: 60ch;
