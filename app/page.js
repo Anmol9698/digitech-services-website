@@ -722,6 +722,35 @@ export default function Home() {
           </div>
         </section>
         <Reviews />
+
+        <section className="section why-us" aria-labelledby="why-us-title">
+          <div className="container why-us-layout">
+            <h2 id="why-us-title">Why Every Brand <span>Chooses Us</span></h2>
+            <ul className="brand-benefits" role="list">
+              <li>
+                <TargetIcon size={28} aria-hidden="true" />
+                <div>
+                  <h3>A plan that fits your budget</h3>
+                  <p>We look at how your customers find you and recommend where to spend first, from local search to paid ads.</p>
+                </div>
+              </li>
+              <li>
+                <MousePointerIcon size={28} aria-hidden="true" />
+                <div>
+                  <h3>A clear path from click to enquiry</h3>
+                  <p>We match your ads to your landing pages and make it easy for customers to call, send a WhatsApp message or fill out a form.</p>
+                </div>
+              </li>
+              <li>
+                <TrendingUp size={28} aria-hidden="true" />
+                <div>
+                  <h3>Results you can track</h3>
+                  <p>We check that enquiries reach your team and track which campaigns bring them in, so you know where to invest next.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
       </main>
 
       {/* ================= FOOTER ================= */}

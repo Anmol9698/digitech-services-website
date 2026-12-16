@@ -666,6 +666,35 @@ main > :is(.section, .industries):not(.reviews-section)::before {
 .contact-form .primary-btn { grid-column: 1 / -1; justify-self: start; }
 .form-note { color: #525e7a; font-size: .875rem; }
 
+.why-us {
+  --accent-ink: #87365d;
+  background: radial-gradient(ellipse at 10% 30%, #ffdfd7, transparent 60%), #fff6f9;
+}
+.why-us-layout {
+  display: grid;
+  grid-template-columns: 4fr 5fr;
+  gap: clamp(32px, 6vw, 90px);
+}
+.why-us h2 { margin: 0; text-wrap: balance; }
+.why-us h2 span { display: block; }
+.brand-benefits { margin: 0; padding: 0; list-style: none; }
+.brand-benefits li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 18px;
+  color: var(--accent-ink);
+}
+.brand-benefits li + li {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #e7cdd7;
+}
+.brand-benefits h3 { margin: 0; font-size: 1.4rem; color: var(--ink); }
+.brand-benefits p { margin: 8px 0 0; color: var(--muted); }
+@media (max-width: 800px) {
+  .why-us-layout { grid-template-columns: 1fr; }
+}
+
 .reviews-section {
   padding-block: clamp(40px, 6vw, 76px);
   background: radial-gradient(ellipse at 85% 0%, #64324a, transparent 65%), #421f33;
