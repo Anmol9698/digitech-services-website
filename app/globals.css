@@ -739,16 +739,24 @@ main > :is(.section, .industries):not(.reviews-section)::before {
   padding-block: 14px;
 }
 .brand-highlights li + li { border-top: 1px solid #f2dee6; }
-.brand-highlights li::before {
-  content: "✓" / "";
-  display: grid;
-  place-items: center;
+.brand-highlights svg {
   flex: none;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: #fbe4ec;
-  color: var(--accent-ink);
+  width: 44px;
+  height: 44px;
+  padding: 6px;
+  border-radius: 14px;
+  background: #ffebeb;
+  fill: none;
+  stroke: #862f55;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.brand-highlights li:nth-child(2) svg { background: #f0ebff; stroke: #53368c; }
+.brand-highlights li:nth-child(3) svg { background: #e0f8f3; stroke: #116258; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .brand-highlights svg { transition: transform .2s ease; }
+  .brand-highlights li:hover svg { transform: translateY(-2px) rotate(-5deg); }
 }
 .brand-benefits { margin: 0; padding: 0; list-style: none; }
 .brand-benefits li {

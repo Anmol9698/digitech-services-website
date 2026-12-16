@@ -701,9 +701,32 @@ export default function Home() {
             <div>
               <h2 id="why-us-title">Why Every Brand <span>Chooses Us</span></h2>
               <ul className="brand-highlights" role="list">
-                <li>100% In-House Creative &amp; Marketing Squad</li>
-                <li>Direct Founder &amp; Strategist Access</li>
-                <li>Guaranteed Performance Metrics</li>
+                <li>
+                  <svg viewBox="0 0 32 32" aria-hidden="true">
+                    <circle cx="8" cy="15" r="3" fill="#ffc491" />
+                    <path d="M2 26v-1a6 6 0 0 1 12 0v1Z" fill="#ffbcac" />
+                    <circle cx="17" cy="13" r="4" fill="#fff" />
+                    <path d="M9 27v-1a8 8 0 0 1 16 0v1Z" fill="#ff95ad" />
+                    <path d="M25 2q1 5 5 6-4 1-5 6-1-5-5-6 4-1 5-6Z" fill="#ffcc54" />
+                  </svg>
+                  100% In-House Creative &amp; Marketing Squad
+                </li>
+                <li>
+                  <svg viewBox="0 0 32 32" aria-hidden="true">
+                    <path d="M14 13h12a4 4 0 0 1 4 4v12l-5-4H14a4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4Z" fill="#bca7ff" />
+                    <path d="M7 4h11a5 5 0 0 1 5 5v6a5 5 0 0 1-5 5H8l-6 5V9a5 5 0 0 1 5-5Z" fill="#fff" />
+                    <circle cx="12.5" cy="10" r="2.5" fill="#ffc88f" />
+                    <path d="M8 16q4.5-6 9 0" />
+                  </svg>
+                  Direct Founder &amp; Strategist Access
+                </li>
+                <li>
+                  <svg viewBox="0 0 32 32" aria-hidden="true">
+                    <path d="M16 2q6 4 12 4v8q0 10-12 16Q4 24 4 14V6q6 0 12-4Z" fill="#9aead9" />
+                    <path d="m9 19 5-5 3 3 6-7m-5 0h5v5" strokeWidth="2.4" />
+                  </svg>
+                  Guaranteed Performance Metrics
+                </li>
               </ul>
             </div>
             <ul className="brand-benefits" role="list">
