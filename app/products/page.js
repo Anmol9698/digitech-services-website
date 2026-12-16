@@ -1,3 +1,4 @@
+import SiteHeader from "../site-header";
 import Catalogue from "./catalogue";
 import "./products.css";
 
@@ -12,15 +13,7 @@ export const metadata = {
 export default function Products() {
   return (
     <>
-      <header className="nav-wrap">
-        <nav className="container nav" aria-label="Products navigation">
-          <a className="brand" href="/" aria-label="DigiTech home">
-            <span className="brand-mark"><img src="/digitech-logo.jpg" alt="" width="969" height="969" /></span>
-            <span className="brand-name">DigiTech <small>Services Limited</small></span>
-          </a>
-          <a className="primary-btn" href="/#contact">Enquire</a>
-        </nav>
-      </header>
+      <SiteHeader />
       <main className="products">
         <div className="product-intro">
           <div className="container">

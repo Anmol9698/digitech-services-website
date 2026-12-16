@@ -10,7 +10,7 @@ import { LayoutGridIcon as LayoutGrid } from "@animateicons/react/lucide/layout-
 import { MailIcon as Mail } from "@animateicons/react/lucide/mail-icon";
 import { MapPinIcon as MapPin } from "@animateicons/react/lucide/map-pin-icon";
 import { MegaphoneIcon as Megaphone } from "@animateicons/react/lucide/megaphone-icon";
-import { MenuIcon as Menu } from "@animateicons/react/lucide/menu-icon";
+import SiteHeader from "./site-header";
 import { MessageSquareIcon as MessageSquare } from "@animateicons/react/lucide/message-square-icon";
 import { MousePointerIcon } from "@animateicons/react/lucide/mouse-pointer-icon";
 import { PhoneIcon as Phone } from "@animateicons/react/lucide/phone-icon";
@@ -106,7 +106,6 @@ const services = [
 
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [activeProject, setActiveProject] = useState(null);
   const dialogRef = useRef(null);
   const submissionPending = useRef(false);
@@ -143,7 +142,6 @@ export default function Home() {
   }, []);
 
   const scrollTo = (id) => {
-    setMenuOpen(false);
     document.getElementById(id)?.scrollIntoView({
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
     });
@@ -262,52 +260,7 @@ export default function Home() {
 
       {/* ================= NAVIGATION ================= */}
 
-      <header className="nav-wrap">
-        <div className="page-progress" aria-hidden="true" />
-        <nav className="nav container">
-          <button
-            className="brand"
-            onClick={() => scrollTo("home")}
-            aria-label="DigiTech home"
-          >
-            <span className="brand-mark" aria-hidden="true">
-              <img src="/digitech-logo.jpg" alt="" width="969" height="969" />
-            </span>
-            <span className="brand-name">
-              DigiTech <small>Services Limited</small>
-            </span>
-          </button>
-
-          <div id="main-navigation" className={`nav-links ${menuOpen ? "open" : ""}`}>
-            <button onClick={() => scrollTo("services")}>
-              Services
-            </button>
-
-            <button onClick={() => scrollTo("work")}>
-              Our Work
-            </button>
-
-            <a href="/products">Products</a>
-
-            <button
-              className="nav-cta"
-              onClick={() => scrollTo("contact")}
-            >
-              Start a Project
-            </button>
-          </div>
-
-          <button
-            className="menu-btn"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
-            aria-expanded={menuOpen}
-            aria-controls="main-navigation"
-          >
-            {menuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
-          </button>
-        </nav>
-      </header>
+      <SiteHeader />
 
       <main>
         {/* ================= HERO ================= */}
@@ -389,7 +342,7 @@ export default function Home() {
 
             <div className="service-list">
               {services.map(({ title, enquiry = title, text, technologies, technologyLogos, technologyIcon: TechnologyIcon, icon: Icon }) => (
-                <article className="service-row" key={title}>
+                <article id={title.toLowerCase().replaceAll(" ", "-")} className="service-row" key={title}>
                   <div className="service-icon"><Icon aria-hidden="true" /></div>
                   <h3>
                     <button
@@ -490,7 +443,7 @@ export default function Home() {
 
         {/* ================= INDUSTRIES ================= */}
 
-        <section className="industries">
+        <section id="industries" className="industries">
           <div className="container industries-inner">
             <div>
               <div className="eyebrow">
@@ -743,7 +696,7 @@ export default function Home() {
         </section>
         <Reviews />
 
-        <section className="section why-us" aria-labelledby="why-us-title">
+        <section id="about" className="section why-us" aria-labelledby="why-us-title">
           <div className="container why-us-layout">
             <h2 id="why-us-title">Why Every Brand <span>Chooses Us</span></h2>
             <ul className="brand-benefits" role="list">
