@@ -756,7 +756,10 @@ export default function Home() {
         </section>
         <section id="faq" className="section faq" aria-labelledby="faq-title">
           <div className="container faq-inner">
-            <h2 id="faq-title">Frequently Asked <span>Questions</span></h2>
+            <div className="faq-heading">
+              <h2 id="faq-title">Frequently Asked <span>Questions</span></h2>
+              <p>Everything you need to know about partnering with DigiTech to scale your business.</p>
+            </div>
             <div className="faq-questions">
               <details>
                 <summary>Which service should I start with?</summary>

@@ -788,16 +788,16 @@ main > :is(.section, .industries):not(.reviews-section)::before {
     column-gap: clamp(24px, 4vw, 60px);
     align-items: start;
   }
-  .faq h2 { grid-column: 1 / -1; }
+  .faq-heading { grid-column: 1 / -1; }
   .faq-contact { grid-area: 2 / 1; }
   .faq-questions { grid-area: 2 / 2; }
 }
-.faq h2 {
+.faq-heading {
   text-align: center;
   text-wrap: balance;
-  font-size: clamp(2.1rem, 4.5vw, 3.8rem);
   margin: 0 0 clamp(26px, 4vw, 48px);
 }
+.faq h2 { margin: 0; font-size: clamp(2.1rem, 4.5vw, 3.8rem); }
 .faq details {
   background: var(--white);
   border: 1px solid #dcdff1;
@@ -828,6 +828,7 @@ main > :is(.section, .industries):not(.reviews-section)::before {
 .faq details[open] summary::after { background-size: 14px 2px, 0 0; }
 .faq summary:hover, .faq details[open] summary, .faq a { color: var(--accent-ink); }
 .faq p { margin: 0 0 22px; max-width: 72ch; color: var(--muted); }
+.faq-heading p { margin: 12px auto 0; font-size: clamp(1rem, 1.3vw, 1.125rem); }
 .faq a { text-decoration: underline; text-underline-offset: 3px; }
 .faq-contact {
   display: flex;
