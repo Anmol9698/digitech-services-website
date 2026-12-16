@@ -757,27 +757,40 @@ export default function Home() {
         <section id="faq" className="section faq" aria-labelledby="faq-title">
           <div className="container faq-inner">
             <h2 id="faq-title">Frequently Asked <span>Questions</span></h2>
-            <details>
-              <summary>Which service should I start with?</summary>
-              <p>If people visit your website but rarely get in touch, start with your landing pages and enquiry forms. If you need more visitors, we can help you choose between SEO, Google Ads and Meta Ads based on how your customers find you.</p>
-            </details>
-            <details>
-              <summary>How much will my project cost?</summary>
-              <p>Pricing depends on the work involved. For a website, the number of pages and features matters. For a campaign, tell us which markets you want to reach and how much you plan to spend on ads. <a href="#contact">Share your requirements for a quote.</a></p>
-            </details>
-            <details>
-              <summary>Can you work with my existing website?</summary>
-              <p>Yes. Send us your website address and tell us what you want to improve. We’ll review the relevant pages and recommend which changes to make first.</p>
-            </details>
-            <details>
-              <summary>How will I know which campaigns bring in leads?</summary>
-              <p>We set up tracking for actions such as form submissions, phone link clicks and WhatsApp clicks. You can compare those actions with the enquiries your team receives to see which campaigns lead to real conversations.</p>
-            </details>
-            <details>
-              <summary>What should I bring to the discovery call?</summary>
-              <p>Bring your website link if you have one, a description of your ideal customer and one goal for the next few months. <a href="tel:+918860272855">Call us to book a 15-minute session.</a></p>
-            </details>
+            <div className="faq-questions">
+              <details>
+                <summary>Which service should I start with?</summary>
+                <p>If people visit your website but rarely get in touch, start with your landing pages and enquiry forms. If you need more visitors, we can help you choose between SEO, Google Ads and Meta Ads based on how your customers find you.</p>
+              </details>
+              <details>
+                <summary>How much will my project cost?</summary>
+                <p>Pricing depends on the work involved. For a website, the number of pages and features matters. For a campaign, tell us which markets you want to reach and how much you plan to spend on ads. <a href="#contact">Share your requirements for a quote.</a></p>
+              </details>
+              <details>
+                <summary>Can you work with my existing website?</summary>
+                <p>Yes. Send us your website address and tell us what you want to improve. We’ll review the relevant pages and recommend which changes to make first.</p>
+              </details>
+              <details>
+                <summary>How will I know which campaigns bring in leads?</summary>
+                <p>We set up tracking for actions such as form submissions, phone link clicks and WhatsApp clicks. You can compare those actions with the enquiries your team receives to see which campaigns lead to real conversations.</p>
+              </details>
+              <details>
+                <summary>What should I bring to the discovery call?</summary>
+                <p>Bring your website link if you have one, a description of your ideal customer and one goal for the next few months. <a href="tel:+918860272855">Call us to book a 15-minute session.</a></p>
+              </details>
+            </div>
             <aside className="faq-contact" aria-labelledby="faq-contact-title">
+              <svg className="faq-art" viewBox="0 0 128 100" fill="none" aria-hidden="true">
+                <ellipse cx="63" cy="91" rx="45" ry="5" fill="#51458a" opacity=".1" />
+                <g stroke="#40346d" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
+                  <path fill="#ffb6b8" d="M66 40h30a17 17 0 0 1 17 17v5a17 17 0 0 1-12 16l3 11-18-10H66a17 17 0 0 1-17-17v-5a17 17 0 0 1 17-17Z" />
+                  <path fill="#fff" d="M36 12h24a26 26 0 0 1 0 52H46L24 78l4-15a26 26 0 0 1 8-51Z" />
+                  <path stroke="#7053c8" strokeWidth="6" d="M40 31c1-11 19-11 19 0 0 7-10 7-10 14m0 9v.2" />
+                  <path strokeWidth="5" d="M79 64h.1m9 0h.1m9 0h.1" />
+                  <path fill="#ffcf61" d="M100 5q2 13 13 15-11 2-13 15-2-13-13-15 11-2 13-15Z" />
+                  <path d="M8 70h9m-4.5-4.5v9" />
+                </g>
+              </svg>
               <div>
                 <h3 id="faq-contact-title">Have a unique question?</h3>
                 <p>Our growth strategists are ready to jump on a 15-min discovery call.</p>
