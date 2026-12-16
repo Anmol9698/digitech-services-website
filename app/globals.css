@@ -722,6 +722,34 @@ main > :is(.section, .industries):not(.reviews-section)::before {
 }
 .why-us h2 { margin: 0; text-wrap: balance; }
 .why-us h2 span { display: block; }
+.brand-highlights {
+  margin: clamp(22px, 2vw, 32px) 0 0;
+  padding: 6px clamp(16px, 2vw, 28px);
+  list-style: none;
+  border: 1px solid #f1d4dd;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #fff, #fff7fa);
+  box-shadow: 0 10px 30px #87365d10;
+  font: 700 clamp(1rem, 1.2vw, 1.2rem)/1.35 var(--display);
+}
+.brand-highlights li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 14px;
+}
+.brand-highlights li + li { border-top: 1px solid #f2dee6; }
+.brand-highlights li::before {
+  content: "✓" / "";
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fbe4ec;
+  color: var(--accent-ink);
+}
 .brand-benefits { margin: 0; padding: 0; list-style: none; }
 .brand-benefits li {
   display: grid;

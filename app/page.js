@@ -698,7 +698,14 @@ export default function Home() {
 
         <section id="about" className="section why-us" aria-labelledby="why-us-title">
           <div className="container why-us-layout">
-            <h2 id="why-us-title">Why Every Brand <span>Chooses Us</span></h2>
+            <div>
+              <h2 id="why-us-title">Why Every Brand <span>Chooses Us</span></h2>
+              <ul className="brand-highlights" role="list">
+                <li>100% In-House Creative &amp; Marketing Squad</li>
+                <li>Direct Founder &amp; Strategist Access</li>
+                <li>Guaranteed Performance Metrics</li>
+              </ul>
+            </div>
             <ul className="brand-benefits" role="list">
               <li>
                 <CoinsIcon size={28} aria-hidden="true" />
