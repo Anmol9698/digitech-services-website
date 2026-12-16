@@ -69,6 +69,7 @@ const services = [
   {
     icon: CodeXmlIcon,
     title: "Web Development",
+    enquiry: "Website Development",
     text: "Fast, responsive and conversion-focused websites built around your business goals.",
     technologies: "Next.js · React",
     technologyLogos: ["/technology/nextdotjs.svg", "/technology/react.svg"],
@@ -262,6 +263,7 @@ export default function Home() {
       {/* ================= NAVIGATION ================= */}
 
       <header className="nav-wrap">
+        <div className="page-progress" aria-hidden="true" />
         <nav className="nav container">
           <button
             className="brand"
@@ -386,9 +388,21 @@ export default function Home() {
             </div>
 
             <div className="service-list">
-              {services.map(({ title, text, technologies, technologyLogos, technologyIcon: TechnologyIcon, icon: Icon }) => (
+              {services.map(({ title, enquiry = title, text, technologies, technologyLogos, technologyIcon: TechnologyIcon, icon: Icon }) => (
                 <article className="service-row" key={title}>
-                  <div className="service-icon"><Icon aria-hidden="true" /></div>
+                  <div className="service-actions">
+                    <div className="service-icon"><Icon aria-hidden="true" /></div>
+                    <button
+                      aria-label={`Enquire about ${title}`}
+                      onClick={() => {
+                        setFormData(current => ({ ...current, service: enquiry }));
+                        document.getElementById("contact").focus({ preventScroll: true });
+                        scrollTo("contact");
+                      }}
+                    >
+                      Enquire <span aria-hidden="true">↗</span>
+                    </button>
+                  </div>
                   <h3>{title}</h3>
                   <p>{text}</p>
                   <div className="service-watermark" role="img" aria-label={technologies}>
@@ -527,7 +541,7 @@ export default function Home() {
 
         {/* ================= CONTACT ================= */}
 
-        <section id="contact" className="section contact-section">
+        <section id="contact" tabIndex={-1} className="section contact-section">
           <div className="container contact-box">
             <div className="contact-copy">
               <div className="eyebrow">

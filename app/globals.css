@@ -94,6 +94,23 @@ h2 span { color: var(--accent-ink); }
   border-bottom: 1px solid var(--line);
 }
 .nav { min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .page-progress {
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 3px;
+      background: linear-gradient(90deg, #5924ac, #d43477, #fa9055);
+      transform-origin: left;
+      animation: page-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes page-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
 .brand {
   display: inline-flex;
   align-items: center;
@@ -415,6 +432,28 @@ main > :is(.section, .industries):not(.reviews-section)::before {
 .service-row p { margin: 0; color: var(--muted); }
 .service-row { display: flex; flex-direction: column; min-width: 0; }
 .service-row p { margin-bottom: 16px; }
+.service-actions, .reviews-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.service-actions button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  padding: 0 8px;
+  background: transparent;
+  color: var(--accent-ink);
+  font-size: .875rem;
+  font-weight: 700;
+}
+.service-actions button:is(:hover, :focus-visible, :active) { background: var(--tint); }
+.service-actions button span { display: inline-block; font-size: 1rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .service-actions button span { transition: transform .18s ease; }
+  .service-actions button:is(:hover, :focus-visible) span { transform: translate(2px, -2px); }
+}
 .service-watermark {
   display: flex;
   justify-content: flex-end;
@@ -700,7 +739,19 @@ main > :is(.section, .industries):not(.reviews-section)::before {
   background: radial-gradient(ellipse at 85% 0%, #64324a, transparent 65%), #421f33;
   color: #fff2f5;
 }
-.reviews-heading { margin-bottom: clamp(18px, 3vw, 30px); }
+.reviews-heading { margin-bottom: clamp(18px, 3vw, 30px); flex-wrap: wrap; }
+.reviews-toggle {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #ffffff66;
+  background: transparent;
+  color: inherit;
+  outline-color: white;
+}
+.reviews-toggle:hover { background: #ffffff20; }
 .reviews-heading h2 { margin: 0; font-size: clamp(2.3rem, 4.5vw, 3.8rem); }
 .reviews-heading p { margin: 5px 0 0; font-size: .875rem; }
 .reviews-carousel { container-type: inline-size; overflow-x: auto; scroll-snap-type: x proximity; }
@@ -748,7 +799,11 @@ main > :is(.section, .industries):not(.reviews-section)::before {
   .reviews-carousel:not(:focus) { overflow: clip; }
   .reviews-carousel:not(:focus) .reviews-track { animation: reviews-loop 97.5s linear infinite; }
   .reviews-carousel:not(:focus) .reviews-track-group[aria-hidden="true"] { display: flex; }
-  .reviews-carousel:hover .reviews-track { animation-play-state: paused; }
+  .reviews-toggle { display: grid; }
+  .reviews-carousel:not(:focus) .reviews-track[data-paused="true"] { animation-play-state: paused; }
+  @media (hover: hover) {
+    .reviews-carousel:hover .reviews-track { animation-play-state: paused; }
+  }
 }
 @keyframes reviews-loop {
   to { transform: translateX(-50%); }

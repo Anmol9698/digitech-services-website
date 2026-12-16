@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { StarIcon as Star } from "@animateicons/react/lucide/star-icon";
 
 const sampleReviews = [
@@ -103,14 +104,24 @@ function ReviewCards({ duplicate = false }) {
 }
 
 export default function Reviews() {
+  const [paused, setPaused] = useState(false);
   return (
     <section id="reviews" className="section reviews-section" aria-labelledby="reviews-title">
       <div className="container">
         <div className="reviews-heading">
           <h2 id="reviews-title">Client Testimonials</h2>
+          <button
+            className="reviews-toggle"
+            aria-label={paused ? "Resume testimonials" : "Pause testimonials"}
+            onClick={() => setPaused(value => !value)}
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d={paused ? "M4 2L14 8L4 14Z" : "M3 2h4v12H3zM9 2h4v12H9z"} />
+            </svg>
+          </button>
         </div>
         <div className="reviews-carousel" tabIndex={0} role="region" aria-label="Browse client testimonials">
-          <div className="reviews-track">
+          <div className="reviews-track" data-paused={paused}>
             <ReviewCards />
             <ReviewCards duplicate />
           </div>
