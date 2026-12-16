@@ -811,7 +811,7 @@ export default function Home() {
               onClick={() => scrollTo("home")}
               aria-label="DigiTech home"
             >
-              <img src="/digitech-logo.jpg" alt="DigiTech Services Limited" width="152" height="152" />
+              <img src="/digitech-logo.jpg" alt="DigiTech Services Limited" width="969" height="795" />
             </button>
           </div>
 
