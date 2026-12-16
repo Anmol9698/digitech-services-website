@@ -793,7 +793,7 @@ main > :is(.section, .industries):not(.reviews-section)::before {
     align-items: start;
   }
   .faq-heading { grid-column: 1 / -1; }
-  .faq-contact { grid-area: 2 / 1; }
+  .faq-contact { grid-area: 2 / 1; margin-top: 24px; }
   .faq-questions { grid-area: 2 / 2; }
 }
 .faq-heading {
