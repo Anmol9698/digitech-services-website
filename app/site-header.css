@@ -15,23 +15,8 @@
   margin: auto;
   padding: clamp(14px, 1.45vw, 28px) 2.1vw;
 }
-.site-logo {
-  margin-right: auto;
-  gap: 14px;
-  font: 700 clamp(1.25rem, 1.36vw, 1.65rem)/1.1 var(--display);
-  letter-spacing: -.035em;
-  white-space: nowrap;
-}
-.site-logo b { color: #ff8c00; }
-.site-logo .brand-mark {
-  width: clamp(54px, 3.65vw, 70px);
-  height: auto;
-  aspect-ratio: 1;
-  border: 1.5px solid #139cff;
-  border-radius: 50%;
-  background: white;
-}
-.site-logo img { width: 154%; height: auto; left: -27%; top: 1%; clip-path: inset(0 0 42%); }
+.site-logo { margin-right: auto; background: transparent; }
+[data-theme="dark"] .site-logo { color: white; }
 .site-links, .nav-search {
   border: 1px solid var(--line);
   background: var(--nav-panel);
@@ -49,7 +34,7 @@
   padding: 0;
 }
 .site-links > *, .nav-talk {
-  font: 600 clamp(.94rem, .85vw, 1.06rem)/1.2 Georgia, serif;
+  font: 600 clamp(.875rem, .78vw, .9375rem)/1.2 Georgia, serif;
   justify-content: center;
   min-height: 44px;
   white-space: nowrap;
@@ -109,17 +94,15 @@ body:has(.nav-dialog[open]) { overflow: hidden; }
   background: transparent;
 }
 .site-results { display: grid; margin-top: 12px; max-height: 42dvh; overflow: auto; }
-.site-results > *, .panel-content summary {
+.site-results > * {
   text-align: left;
   padding: 10px;
   border-radius: 10px;
   cursor: pointer;
 }
 .site-results > *::after { content: "↗"; float: right; }
-.panel-content summary { font-weight: 700; }
-.panel-content details { border-top: 1px solid var(--line); }
 .panel-content p { margin: 6px 0 22px; }
-@media (max-width: 1290px) {
+@media (max-width: 1040px) {
   .nav-menu { display: grid; order: 1; }
   .site-links { display: none; }
   .site-links.expanded {
@@ -137,14 +120,14 @@ body:has(.nav-dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 720px) {
   .site-nav { gap: 3px; padding: 12px; }
-  .site-logo { gap: 8px; font-size: 1.15rem; }
-  .site-logo .brand-mark { width: 44px; }
-  .site-logo > span:last-child span, .site-logo b { display: none; }
+  .site-logo { gap: 6px; }
+  .site-logo .brand-name { font-size: 1.25rem; }
+  .site-logo small { font-size: .625rem; }
   .nav-icon { width: 42px; height: 44px; }
   .nav-talk { padding-inline: 14px; gap: 5px; min-height: 44px; }
 }
 @media (max-width: 425px) {
-  .site-logo > span:last-child { display: none; }
+  .site-logo .brand-name { display: none; }
   .site-nav .nav-talk { padding-inline: 11px; }
 }
 @media (max-width: 350px) {
