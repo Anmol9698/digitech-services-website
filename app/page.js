@@ -783,16 +783,9 @@ export default function Home() {
               </details>
             </div>
             <aside className="faq-contact" aria-labelledby="faq-contact-title">
-              <svg className="faq-art" viewBox="0 0 128 100" fill="none" aria-hidden="true">
-                <ellipse cx="63" cy="91" rx="45" ry="5" fill="#51458a" opacity=".1" />
-                <g stroke="#40346d" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
-                  <path fill="#ffb6b8" d="M66 40h30a17 17 0 0 1 17 17v5a17 17 0 0 1-12 16l3 11-18-10H66a17 17 0 0 1-17-17v-5a17 17 0 0 1 17-17Z" />
-                  <path fill="#fff" d="M36 12h24a26 26 0 0 1 0 52H46L24 78l4-15a26 26 0 0 1 8-51Z" />
-                  <path stroke="#7053c8" strokeWidth="6" d="M40 31c1-11 19-11 19 0 0 7-10 7-10 14m0 9v.2" />
-                  <path strokeWidth="5" d="M79 64h.1m9 0h.1m9 0h.1" />
-                  <path fill="#ffcf61" d="M100 5q2 13 13 15-11 2-13 15-2-13-13-15 11-2 13-15Z" />
-                  <path d="M8 70h9m-4.5-4.5v9" />
-                </g>
+              <svg className="faq-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M21 11.5a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1.4-5A9 9 0 1 1 21 11.5Z" />
+                <path d="M9.6 9a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1.1.8-1.1 1.7m0 3h.01" />
               </svg>
               <div>
                 <h3 id="faq-contact-title">Have a unique question?</h3>
