@@ -2,6 +2,7 @@ import "./globals.css";
 
 export const metadata = {
   metadataBase: new URL("https://digitechservices.in"),
+  icons: { icon: { url: "/digitech-mark.svg", type: "image/svg+xml" } },
   title: {
     default: "DigiTech Services Limited | Website Design & Digital Marketing Agency",
     template: "%s | DigiTech Services Limited",

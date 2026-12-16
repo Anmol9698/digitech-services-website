@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="235 63 490 490">
+  <defs>
+    <linearGradient id="top" x1="10%" y1="35%" x2="96%" y2="63%">
+      <stop stop-color="#12264c"/>
+      <stop offset="1" stop-color="#188eff"/>
+    </linearGradient>
+    <linearGradient id="base" x1="66%" y1="6%" x2="39%" y2="109%">
+      <stop stop-color="#0d2046"/>
+      <stop offset=".78" stop-color="#0c4da2"/>
+      <stop offset="1" stop-color="#0e2956"/>
+    </linearGradient>
+    <linearGradient id="stem" x2="0" y2="1">
+      <stop stop-color="#11294a"/>
+      <stop offset="1" stop-color="#0a1b38"/>
+    </linearGradient>
+  </defs>
+  <rect x="244" y="75" width="49" height="49" rx="4" fill="#11cdaa"/>
+  <rect x="303" y="129" width="64" height="64" rx="4" fill="#106ad5"/>
+  <rect x="244" y="187" width="45" height="45" rx="4" fill="#0b5dbb"/>
+  <path fill="url(#stem)" d="M300 247Q300 241 306 241H387Q393 241 393 247V428Q393 437 384 445L300 518Z"/>
+  <path fill="url(#base)" d="M504 216C622 230 637 440 469 440H427Q420 440 415 445L326 530H511C596 530 670 479 698 401Q725 239 504 216Z"/>
+  <path fill="url(#top)" d="M389 135Q389 129 395 129H511A200 200 0 0 1 697 403C706 297 624 227 504 217H395Q389 217 389 211Z"/>
+</svg>

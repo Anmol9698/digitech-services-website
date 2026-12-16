@@ -2,8 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { SearchIcon } from "@animateicons/react/lucide/search-icon";
-import { SunIcon } from "@animateicons/react/lucide/sun-icon";
-import { MoonIcon } from "@animateicons/react/lucide/moon-icon";
 import { MenuIcon } from "@animateicons/react/lucide/menu-icon";
 import { XIcon } from "@animateicons/react/lucide/x-icon";
 import "./site-header.css";
@@ -32,22 +30,11 @@ const destinations = [
 
 export default function SiteHeader() {
   const [menu, setMenu] = useState(false);
-  const [dark, setDark] = useState(false);
   const [query, setQuery] = useState("");
   const header = useRef(null);
   const toggle = useRef(null);
   const dialog = useRef(null);
   const input = useRef(null);
-
-  useEffect(() => {
-    try {
-      if (localStorage.getItem("digitech-theme") === "dark") {
-        document.documentElement.dataset.theme = "dark";
-        setDark(true);
-      }
-    } catch { /* Storage may be disabled. */ }
-    return () => { delete document.documentElement.dataset.theme; };
-  }, []);
 
   useEffect(() => {
     if (!menu) return;
@@ -61,13 +48,6 @@ export default function SiteHeader() {
       document.removeEventListener("focusin", dismiss);
     };
   }, [menu]);
-
-  function changeTheme() {
-    const theme = dark ? "light" : "dark";
-    document.documentElement.dataset.theme = theme;
-    setDark(!dark);
-    try { localStorage.setItem("digitech-theme", theme); } catch { /* Session only. */ }
-  }
 
   function openSearch() {
     if (menu) toggle.current.focus();
@@ -100,7 +80,7 @@ export default function SiteHeader() {
       <div className="page-progress" aria-hidden="true" />
       <nav className="site-nav" aria-label="Main">
         <a className="brand site-logo" href="/#home" onClick={navigate} aria-label="DigiTech Services Limited home">
-          <span className="brand-mark"><img src="/digitech-logo.jpg" width="969" height="969" alt="" /></span>
+          <img className="brand-mark" src="/digitech-mark.svg" width="48" height="48" alt="" />
           <span className="brand-name">DigiTech <small>Services Limited</small></span>
         </a>
         <button className="nav-icon nav-menu" ref={toggle} aria-label="Toggle navigation"
@@ -112,9 +92,6 @@ export default function SiteHeader() {
         </div>
         <button className="nav-icon nav-search" aria-label="Search website" aria-haspopup="dialog" onClick={openSearch}>
           <SearchIcon size={20} />
-        </button>
-        <button className="nav-icon" aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} onClick={changeTheme}>
-          {dark ? <MoonIcon size={22} /> : <SunIcon size={23} />}
         </button>
         <a className="nav-talk" href="/#contact" onClick={navigate}>Let’s Talk
           <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">

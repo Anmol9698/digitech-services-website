@@ -16,7 +16,6 @@
   padding: clamp(14px, 1.45vw, 28px) 2.1vw;
 }
 .site-logo { margin-right: auto; background: transparent; }
-[data-theme="dark"] .site-logo { color: white; }
 .site-links, .nav-search {
   border: 1px solid var(--line);
   background: var(--nav-panel);
@@ -138,40 +137,3 @@ html:has(.site-nav) { scroll-padding-top: clamp(100px, 6.8vw, 132px); }
 @media (prefers-reduced-motion: no-preference) {
   html:has(.site-nav) { scroll-behavior: smooth; }
 }
-
-html[data-theme="dark"] {
-  --paper: #151322;
-  --line: #484057;
-  --surface: #282438;
-  --light-text: #faf5ff;
-  --soft-text: #d1c9de;
-}
-[data-theme="dark"] .nav-wrap {
-  --nav-panel: #2b263a;
-  --accent-ink: #ffc4d9;
-  color: var(--light-text);
-  background: linear-gradient(105deg, #381e32, #171523 52%, #372437);
-}
-[data-theme="dark"] :is(.services-section, .work-section, .process-section, .industries, .discovery-call, .why-us, footer, .products, .project-modal) {
-  --ink: var(--light-text);
-  --muted: var(--soft-text);
-  --accent-ink: #ffc2db;
-  --tint: #42324c;
-  --white: var(--surface);
-  color: var(--ink);
-  background: var(--paper);
-}
-[data-theme="dark"] :is(.work-section, .industries, .why-us) {
-  background: linear-gradient(120deg, #211c30, #311e33);
-}
-[data-theme="dark"] :is(.process-card, .process-rail-marker, .industry-card, .product-grid article, .product-filters select, .product-filters button) {
-  background: var(--surface);
-  color: var(--light-text);
-  border-color: var(--line);
-}
-[data-theme="dark"] .product-filters button[aria-pressed="true"],
-[data-theme="dark"] .product-grid article > a { background: #493355; }
-[data-theme="dark"] .product-grid article > a:hover { background: #623e70; }
-[data-theme="dark"] footer .brand { color: white; background: transparent; }
-[data-theme="dark"] footer .brand-mark { background: white; border-radius: 50%; }
-[data-theme="dark"] .service-watermark { filter: invert(1); opacity: .6; }
