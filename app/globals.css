@@ -719,16 +719,22 @@ main > :is(.section, .industries):not(.reviews-section)::before {
   --accent-ink: #87365d;
   background: radial-gradient(ellipse at 10% 30%, #ffdfd7, transparent 60%), #fff6f9;
 }
-.why-us-layout { max-width: 1240px; }
-.why-us h2 { margin: 0; text-align: center; text-wrap: balance; }
+.why-us-layout {
+  max-width: 1240px;
+  display: grid;
+  grid-template-columns: 4fr 5fr;
+  gap: clamp(28px, 4vw, 48px) clamp(32px, 5vw, 72px);
+}
+.why-us h2 { grid-column: 1 / -1; margin: 0; text-align: center; text-wrap: balance; }
 .brand-highlights, .brand-benefits {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 .brand-highlights {
-  margin: clamp(26px, 4vw, 48px) 0 0;
-  padding: 22px 0;
-  list-style: none;
+  grid-template-rows: repeat(3, 1fr);
+  padding: 6px clamp(18px, 2vw, 28px);
   border: 1px solid #f1d4dd;
   border-radius: 20px;
   background: linear-gradient(120deg, #fff, #fff7fa);
@@ -739,9 +745,9 @@ main > :is(.section, .industries):not(.reviews-section)::before {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding-inline: clamp(16px, 2vw, 28px);
+  padding-block: 14px;
 }
-.brand-highlights li + li { border-left: 1px solid #f2dee6; }
+.brand-highlights li + li { border-top: 1px solid #f2dee6; }
 .brand-highlights svg {
   flex: none;
   width: 44px;
@@ -761,28 +767,17 @@ main > :is(.section, .industries):not(.reviews-section)::before {
   .brand-highlights svg { transition: transform .2s ease; }
   .brand-highlights li:hover svg { transform: translateY(-2px) rotate(-5deg); }
 }
-.brand-benefits { margin: 36px 0 0; padding: 0; list-style: none; }
+.brand-benefits { gap: 26px; }
 .brand-benefits li {
-  padding-inline: clamp(16px, 2vw, 28px);
-  text-align: center;
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 16px;
   color: var(--accent-ink);
 }
-.brand-benefits li > :first-child { display: flex; justify-content: center; margin: 0 auto 14px; }
 .brand-benefits h3 { margin: 0; font-size: 1.4rem; color: var(--ink); text-wrap: balance; }
 .brand-benefits p { margin: 8px 0 0; color: var(--muted); }
-@media (max-width: 900px) {
-  .brand-highlights, .brand-benefits { grid-template-columns: 1fr; }
-  .brand-highlights { padding: 6px 18px; }
-  .brand-highlights li { padding: 14px 0; }
-  .brand-highlights li + li { border-left: 0; border-top: 1px solid #f2dee6; }
-  .brand-benefits { gap: 26px; }
-  .brand-benefits li {
-    display: grid;
-    grid-template-columns: 28px 1fr;
-    gap: 16px;
-    padding: 0;
-    text-align: left;
-  }
+@media (max-width: 800px) {
+  .why-us-layout { grid-template-columns: 1fr; }
 }
 
 .faq {
