@@ -27,6 +27,7 @@ import { WhatsappIcon as WhatsApp } from "@animateicons/react/huge/whatsapp-icon
 import { useEffect, useRef, useState } from "react";
 import LiveArt from "./live-art";
 import ProcessTimeline from "./process-timeline";
+import ProcessCards from "./process-cards";
 import { industries } from "./industries";
 import Reviews from "./reviews";
 import TechNews from "./tech-news";
@@ -438,7 +439,11 @@ export default function Home() {
               <div className="eyebrow">HOW WE WORK</div>
               <h2>A simple process. <span>Serious execution.</span></h2>
             </div>
-            <ProcessTimeline />
+            <ProcessCards />
+            <details className="process-details">
+              <summary>View detailed process</summary>
+              <ProcessTimeline />
+            </details>
           </div>
         </section>
 
