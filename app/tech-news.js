@@ -9,8 +9,12 @@ export default function TechNews() {
   const [retry, setRetry] = useState(0);
 
   useEffect(() => {
-    const controller = new AbortController();
+    let pending;
     async function refresh() {
+      if (document.hidden || pending) return;
+      const controller = new AbortController();
+      pending = controller;
+      const timeout = setTimeout(() => controller.abort(), 15000);
       try {
         const response = await fetch("/api/tech-news", { signal: controller.signal });
         if (!response.ok) throw new Error("News unavailable");
@@ -18,14 +22,22 @@ export default function TechNews() {
         setStories(data.stories);
         setError(false);
       } catch {
-        if (!controller.signal.aborted) setError(true);
+        if (pending) setError(true);
+      } finally {
+        clearTimeout(timeout);
+        pending = null;
       }
     }
     refresh();
-    const timer = setInterval(refresh, 600000);
+    const timer = setInterval(refresh, 60000);
+    document.addEventListener("visibilitychange", refresh);
+    window.addEventListener("online", refresh);
     return () => {
-      controller.abort();
+      pending?.abort();
+      pending = null;
       clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+      window.removeEventListener("online", refresh);
     };
   }, [retry]);
 

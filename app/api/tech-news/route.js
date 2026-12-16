@@ -32,6 +32,6 @@ export async function GET() {
     return Response.json({ stories: [] }, { status: 503, headers: { "Cache-Control": "no-store" } });
   }
   return Response.json({ stories: stories.slice(0, 6) }, {
-    headers: { "Cache-Control": "public, s-maxage=600, stale-while-revalidate=300" },
+    headers: { "Cache-Control": "public, max-age=0, s-maxage=30, must-revalidate" },
   });
 }
