@@ -818,6 +818,33 @@ main > :is(.section, .industries):not(.reviews-section)::before {
 .faq summary:hover, .faq details[open] summary, .faq a { color: var(--accent-ink); }
 .faq p { margin: 0 0 22px; max-width: 72ch; color: var(--muted); }
 .faq a { text-decoration: underline; text-underline-offset: 3px; }
+.faq-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 24px;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid #d7d4f6;
+  border-radius: 20px;
+  background: linear-gradient(115deg, #edeaff, #ffeef1);
+}
+.faq-contact > div { flex: 1 1 340px; }
+.faq-contact h3 { margin: 0; font-size: clamp(1.4rem, 2vw, 1.75rem); }
+.faq-contact p { margin: 8px 0 0; }
+.faq-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--accent-ink);
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+}
+.faq-contact a:hover { background: #392f6d; }
 
 .reviews-section {
   padding-block: clamp(40px, 6vw, 76px);

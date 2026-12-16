@@ -777,6 +777,16 @@ export default function Home() {
               <summary>What should I bring to the discovery call?</summary>
               <p>Bring your website link if you have one, a description of your ideal customer and one goal for the next few months. <a href="tel:+918860272855">Call us to book a 15-minute session.</a></p>
             </details>
+            <aside className="faq-contact" aria-labelledby="faq-contact-title">
+              <div>
+                <h3 id="faq-contact-title">Have a unique question?</h3>
+                <p>Our growth strategists are ready to jump on a 15-min discovery call.</p>
+              </div>
+              <a href="https://www.aarohantechsolutions.in/contact/">
+                <MessageSquare size={18} aria-hidden="true" />
+                Chat With Our Team
+              </a>
+            </aside>
           </div>
         </section>
       </main>
