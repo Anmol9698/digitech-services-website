@@ -29,6 +29,7 @@ import LiveArt from "./live-art";
 import ProcessTimeline from "./process-timeline";
 import { industries } from "./industries";
 import Reviews from "./reviews";
+import TechNews from "./tech-news";
 import SiteChat from "./site-chat";
 import { supabase } from "../lib/supabase";
 
@@ -755,6 +756,7 @@ export default function Home() {
             </ul>
           </div>
         </section>
+        <TechNews />
         <section id="faq" className="section faq" aria-labelledby="faq-title">
           <div className="container faq-inner">
             <div className="faq-heading">
@@ -888,7 +890,7 @@ export default function Home() {
             © 2026 DigiTech Services Limited | All rights reserved.
           </span>
 
-          <span>Digital growth, built properly.</span>
+          <span>Digital growth, Built properly.</span>
 
         </div>
       </footer>

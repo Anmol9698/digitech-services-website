@@ -24,6 +24,7 @@ const destinations = [
   ["How we work", "/#process", "process"],
   ["Industries", "/#industries", "sectors"],
   ["Client Testimonials", "/#reviews", "reviews"],
+  ["Latest Tech News", "/#tech-news", "technology headlines articles updates"],
   ["Frequently Asked Questions", "/#faq", "faqs pricing cost help"],
   ["Privacy Policy", "/privacy-policy", ""],
   ["Terms and Conditions", "/terms-and-conditions", ""],
