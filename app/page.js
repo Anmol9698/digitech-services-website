@@ -782,7 +782,7 @@ export default function Home() {
                 <h3 id="faq-contact-title">Have a unique question?</h3>
                 <p>Our growth strategists are ready to jump on a 15-min discovery call.</p>
               </div>
-              <a href="https://www.aarohantechsolutions.in/contact/">
+              <a href="#contact-form">
                 <MessageSquare size={18} aria-hidden="true" />
                 Chat With Our Team
               </a>
