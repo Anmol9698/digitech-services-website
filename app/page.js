@@ -1,5 +1,8 @@
 "use client";
 
+import { CoinsIcon } from "@animateicons/react/lucide/coins-icon";
+import { RouteIcon } from "@animateicons/react/lucide/route-icon";
+import { ChartColumnIncreasingIcon } from "@animateicons/react/lucide/chart-column-increasing-icon";
 import { FileCodeIcon } from "@animateicons/react/lucide/file-code-icon";
 import { CodeXmlIcon } from "@animateicons/react/lucide/code-xml-icon";
 import { TargetIcon } from "@animateicons/react/lucide/target-icon";
@@ -728,21 +731,21 @@ export default function Home() {
             <h2 id="why-us-title">Why Every Brand <span>Chooses Us</span></h2>
             <ul className="brand-benefits" role="list">
               <li>
-                <TargetIcon size={28} aria-hidden="true" />
+                <CoinsIcon size={28} aria-hidden="true" />
                 <div>
                   <h3>A plan that fits your budget</h3>
                   <p>We look at how your customers find you and recommend where to spend first, from local search to paid ads.</p>
                 </div>
               </li>
               <li>
-                <MousePointerIcon size={28} aria-hidden="true" />
+                <RouteIcon size={28} aria-hidden="true" />
                 <div>
                   <h3>A clear path from click to enquiry</h3>
                   <p>We match your ads to your landing pages and make it easy for customers to call, send a WhatsApp message or fill out a form.</p>
                 </div>
               </li>
               <li>
-                <TrendingUp size={28} aria-hidden="true" />
+                <ChartColumnIncreasingIcon size={28} aria-hidden="true" />
                 <div>
                   <h3>Results you can track</h3>
                   <p>We check that enquiries reach your team and track which campaigns bring them in, so you know where to invest next.</p>
