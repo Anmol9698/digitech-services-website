@@ -68,7 +68,11 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-padding-top: 96px; }
+html {
+  scroll-padding-top: 96px;
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar { display: none; }
 body {
   margin: 0;
   background: var(--paper);
