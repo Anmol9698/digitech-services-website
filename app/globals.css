@@ -815,7 +815,6 @@ main > :is(.section, .industries):not(.reviews-section)::before {
   max-width: 88cqi;
   margin: 0;
   padding: clamp(16px, 2.4vw, 28px);
-  border: 1px solid #f2c5cd;
   border-radius: 17px;
   background: linear-gradient(140deg, #fde5e7, #fff5ef 72%);
   color: #432337;
@@ -845,11 +844,11 @@ main > :is(.section, .industries):not(.reviews-section)::before {
   font-weight: 700;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .reviews-carousel:not(:focus) { overflow: clip; }
-  .reviews-carousel:not(:focus) .reviews-track { animation: reviews-loop 97.5s linear infinite; }
-  .reviews-carousel:not(:focus) .reviews-track-group[aria-hidden="true"] { display: flex; }
+  .reviews-carousel:not(:focus-visible) { overflow: clip; }
+  .reviews-carousel:not(:focus-visible) .reviews-track { animation: reviews-loop 97.5s linear -3s infinite; }
+  .reviews-carousel:not(:focus-visible) .reviews-track-group[aria-hidden="true"] { display: flex; }
   .reviews-toggle { display: grid; }
-  .reviews-carousel:not(:focus) .reviews-track[data-paused="true"] { animation-play-state: paused; }
+  .reviews-carousel:not(:focus-visible) .reviews-track[data-paused="true"] { animation-play-state: paused; }
   @media (hover: hover) {
     .reviews-carousel:hover .reviews-track { animation-play-state: paused; }
   }
