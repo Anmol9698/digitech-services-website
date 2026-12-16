@@ -390,20 +390,20 @@ export default function Home() {
             <div className="service-list">
               {services.map(({ title, enquiry = title, text, technologies, technologyLogos, technologyIcon: TechnologyIcon, icon: Icon }) => (
                 <article className="service-row" key={title}>
-                  <div className="service-actions">
-                    <div className="service-icon"><Icon aria-hidden="true" /></div>
+                  <div className="service-icon"><Icon aria-hidden="true" /></div>
+                  <h3>
                     <button
-                      aria-label={`Enquire about ${title}`}
+                      type="button"
+                      aria-label={`${title} — open contact form`}
                       onClick={() => {
                         setFormData(current => ({ ...current, service: enquiry }));
-                        document.getElementById("contact").focus({ preventScroll: true });
-                        scrollTo("contact");
+                        document.getElementById("contact-form").focus({ preventScroll: true });
+                        scrollTo("contact-form");
                       }}
                     >
-                      Enquire <span aria-hidden="true">↗</span>
+                      {title}
                     </button>
-                  </div>
-                  <h3>{title}</h3>
+                  </h3>
                   <p>{text}</p>
                   <div className="service-watermark" role="img" aria-label={technologies}>
                     {technologyLogos?.map((src) => (
@@ -541,7 +541,7 @@ export default function Home() {
 
         {/* ================= CONTACT ================= */}
 
-        <section id="contact" tabIndex={-1} className="section contact-section">
+        <section id="contact" className="section contact-section">
           <div className="container contact-box">
             <div className="contact-copy">
               <div className="eyebrow">
@@ -574,6 +574,9 @@ export default function Home() {
             {/* ================= SUPABASE CONTACT FORM ================= */}
 
             <form
+              id="contact-form"
+              tabIndex={-1}
+              aria-label="Project enquiry"
               className="contact-form"
               onSubmit={handleSubmit}
             >

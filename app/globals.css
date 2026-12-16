@@ -414,6 +414,7 @@ main > :is(.section, .industries):not(.reviews-section)::before {
 .section-head > p { max-width: 36ch; margin: 0 0 3px; color: var(--muted); }
 .service-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 .service-row {
+  position: relative;
   padding: 22px 18px;
   background: var(--white);
   border: 1px solid var(--line);
@@ -432,27 +433,36 @@ main > :is(.section, .industries):not(.reviews-section)::before {
 .service-row p { margin: 0; color: var(--muted); }
 .service-row { display: flex; flex-direction: column; min-width: 0; }
 .service-row p { margin-bottom: 16px; }
-.service-actions, .reviews-heading {
+.reviews-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
-.service-actions button {
-  min-height: 44px;
+.service-row button {
   border: 0;
-  border-radius: 10px;
-  padding: 0 8px;
+  padding: 0;
   background: transparent;
-  color: var(--accent-ink);
-  font-size: .875rem;
-  font-weight: 700;
+  color: inherit;
+  text-align: left;
 }
-.service-actions button:is(:hover, :focus-visible, :active) { background: var(--tint); }
-.service-actions button span { display: inline-block; font-size: 1rem; }
+.service-row button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 16px;
+}
+.service-row:is(:hover, :focus-within) {
+  border-color: var(--accent-ink);
+  box-shadow: 0 10px 24px #24559720;
+}
+.service-row:is(:hover, :focus-within) h3 { color: var(--accent-ink); }
 @media (prefers-reduced-motion: no-preference) {
-  .service-actions button span { transition: transform .18s ease; }
-  .service-actions button:is(:hover, :focus-visible) span { transform: translate(2px, -2px); }
+  .service-row { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  @media (hover: hover) {
+    .service-row:hover { transform: translateY(-4px); }
+  }
 }
 .service-watermark {
   display: flex;
