@@ -724,6 +724,31 @@ export default function Home() {
             </ul>
           </div>
         </section>
+        <section id="faq" className="section faq" aria-labelledby="faq-title">
+          <div className="container faq-inner">
+            <h2 id="faq-title">Frequently Asked <span>Questions</span></h2>
+            <details>
+              <summary>Which service should I start with?</summary>
+              <p>If people visit your website but rarely get in touch, start with your landing pages and enquiry forms. If you need more visitors, we can help you choose between SEO, Google Ads and Meta Ads based on how your customers find you.</p>
+            </details>
+            <details>
+              <summary>How much will my project cost?</summary>
+              <p>Pricing depends on the work involved. For a website, the number of pages and features matters. For a campaign, tell us which markets you want to reach and how much you plan to spend on ads. <a href="#contact">Share your requirements for a quote.</a></p>
+            </details>
+            <details>
+              <summary>Can you work with my existing website?</summary>
+              <p>Yes. Send us your website address and tell us what you want to improve. We’ll review the relevant pages and recommend which changes to make first.</p>
+            </details>
+            <details>
+              <summary>How will I know which campaigns bring in leads?</summary>
+              <p>We set up tracking for actions such as form submissions, phone link clicks and WhatsApp clicks. You can compare those actions with the enquiries your team receives to see which campaigns lead to real conversations.</p>
+            </details>
+            <details>
+              <summary>What should I bring to the discovery call?</summary>
+              <p>Bring your website link if you have one, a description of your ideal customer and one goal for the next few months. <a href="tel:+918860272855">Call us to book a 15-minute session.</a></p>
+            </details>
+          </div>
+        </section>
       </main>
 
       {/* ================= FOOTER ================= */}
