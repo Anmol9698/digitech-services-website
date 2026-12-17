@@ -39,15 +39,37 @@ export default function SiteHeader({ blendWithHero = false }) {
   const input = useRef(null);
 
   useEffect(() => {
-    if (!blendWithHero) return;
     const bar = header.current;
+    let frame;
     function updateBackground() {
-      bar.toggleAttribute("data-scrolled", window.scrollY > 8);
+      frame = null;
+      if (window.scrollY <= 8) {
+        bar.removeAttribute("data-surface");
+        return;
+      }
+      // Look past the 12px anchor gap so menu jumps use the destination's theme.
+      const section = document.elementsFromPoint(window.innerWidth / 2, bar.offsetHeight + 16)
+        .find(element => element.closest("main, .site-footer"));
+      if (!section) return;
+      const surface = section.closest(".hero, .delivery-stages, .contact-box, .reviews-section, .site-footer, .product-intro")
+        ? "dark" : "light";
+      if (bar.dataset.surface !== surface) bar.dataset.surface = surface;
     }
+    function scheduleUpdate() {
+      if (frame == null) frame = requestAnimationFrame(updateBackground);
+    }
+    const observer = new ResizeObserver(scheduleUpdate);
+    observer.observe(document.body);
     updateBackground();
-    window.addEventListener("scroll", updateBackground, { passive: true });
-    return () => window.removeEventListener("scroll", updateBackground);
-  }, [blendWithHero]);
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
+  }, []);
 
   useEffect(() => {
     if (!menu) return;
