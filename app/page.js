@@ -20,8 +20,6 @@ import { SendIcon as Send } from "@animateicons/react/lucide/send-icon";
 import { StarIcon as Star } from "@animateicons/react/lucide/star-icon";
 import { TrendingUpIcon as TrendingUp } from "@animateicons/react/lucide/trending-up-icon";
 import { XIcon as X } from "@animateicons/react/lucide/x-icon";
-import { NewTwitterIcon } from "@animateicons/react/huge/new-twitter-icon";
-import { LinkedinIcon } from "@animateicons/react/lucide/linkedin-icon";
 import { InstagramIcon as Instagram } from "@animateicons/react/lucide/instagram-icon";
 import { WhatsappIcon as WhatsApp } from "@animateicons/react/huge/whatsapp-icon";
 import { useEffect, useRef, useState } from "react";
@@ -33,12 +31,6 @@ import Reviews from "./reviews";
 import TechNews from "./tech-news";
 import SiteChat from "./site-chat";
 import { supabase } from "../lib/supabase";
-
-const socialLinks = [
-  { name: "Instagram", href: "https://www.instagram.com/digitech_services_ltd", icon: Instagram },
-  { name: "X", href: "https://www.x.com/", icon: NewTwitterIcon },
-  { name: "LinkedIn", href: "https://www.linkedin.com/", icon: LinkedinIcon },
-];
 
 const projects = [
   {
@@ -106,6 +98,49 @@ const services = [
   },
 ];
 
+
+function ServiceCard({ service, onSelect }) {
+  const { title, enquiry = title, text, technologies, technologyLogos, technologyIcon: TechnologyIcon, icon: Icon } = service;
+  const icon = useRef(null);
+  const watermark = useRef(null);
+
+  function animate() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    icon.current?.startAnimation();
+    watermark.current?.startAnimation();
+  }
+
+  function reset() {
+    icon.current?.stopAnimation();
+    watermark.current?.stopAnimation();
+  }
+
+  return (
+    <article id={title.toLowerCase().replaceAll(" ", "-")} className="service-row">
+      <div className="service-icon"><Icon ref={icon} aria-hidden="true" /></div>
+      <h3>
+        <button
+          type="button"
+          aria-label={`${title} — open contact form`}
+          onMouseEnter={animate}
+          onMouseLeave={reset}
+          onFocus={event => { if (event.target.matches(":focus-visible")) animate(); }}
+          onBlur={reset}
+          onClick={() => onSelect(enquiry)}
+        >
+          {title}
+        </button>
+      </h3>
+      <p>{text}</p>
+      <div className="service-watermark" role="img" aria-label={technologies}>
+        {technologyLogos?.map(src => (
+          <img key={src} src={src} alt="" width="36" height="36" loading="lazy" />
+        ))}
+        {TechnologyIcon && <TechnologyIcon ref={watermark} size={36} aria-hidden="true" />}
+      </div>
+    </article>
+  );
+}
 
 export default function Home() {
   const [activeProject, setActiveProject] = useState(null);
@@ -343,30 +378,12 @@ export default function Home() {
             </div>
 
             <div className="service-list">
-              {services.map(({ title, enquiry = title, text, technologies, technologyLogos, technologyIcon: TechnologyIcon, icon: Icon }) => (
-                <article id={title.toLowerCase().replaceAll(" ", "-")} className="service-row" key={title}>
-                  <div className="service-icon"><Icon aria-hidden="true" /></div>
-                  <h3>
-                    <button
-                      type="button"
-                      aria-label={`${title} — open contact form`}
-                      onClick={() => {
-                        setFormData(current => ({ ...current, service: enquiry }));
-                        document.getElementById("contact-form").focus({ preventScroll: true });
-                        scrollTo("contact-form");
-                      }}
-                    >
-                      {title}
-                    </button>
-                  </h3>
-                  <p>{text}</p>
-                  <div className="service-watermark" role="img" aria-label={technologies}>
-                    {technologyLogos?.map((src) => (
-                      <img key={src} src={src} alt="" width="36" height="36" loading="lazy" />
-                    ))}
-                    {TechnologyIcon && <TechnologyIcon size={36} aria-hidden="true" />}
-                  </div>
-                </article>
+              {services.map(service => (
+                <ServiceCard key={service.title} service={service} onSelect={enquiry => {
+                  setFormData(current => ({ ...current, service: enquiry }));
+                  document.getElementById("contact-form").focus({ preventScroll: true });
+                  scrollTo("contact-form");
+                }} />
               ))}
             </div>
           </div>
@@ -872,12 +889,10 @@ export default function Home() {
           <section className="footer-social-block">
             <h3>Follow Us</h3>
             <div className="contact-list">
-              {socialLinks.map(({ name, href, icon: Icon }) => (
-                <a key={name} href={href} className="contact-item" target="_blank" rel="noreferrer">
-                  <Icon size={16} aria-hidden="true" />
-                  <span>{name}</span>
-                </a>
-              ))}
+              <a href="https://www.instagram.com/digitech_services_ltd" className="contact-item" target="_blank" rel="noreferrer">
+                <Instagram size={16} aria-hidden="true" />
+                <span>Instagram</span>
+              </a>
             </div>
           </section>
 
