@@ -64,7 +64,7 @@ export default function Catalogue() {
       </div>
       <div className="product-grid">
         {visible.map(({ name, scene }) => (
-          <article key={scene}>
+          <article id={`industry-${scene}`} key={scene}>
             <div className="sector-photo">
               <img src={"/products/" + scene + ".webp"} alt="" width="508" height="380" loading="lazy" />
               <h2>{name}</h2>

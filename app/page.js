@@ -7,10 +7,9 @@ import { FileCodeIcon } from "@animateicons/react/lucide/file-code-icon";
 import { CodeXmlIcon } from "@animateicons/react/lucide/code-xml-icon";
 import { TargetIcon } from "@animateicons/react/lucide/target-icon";
 import { LayoutGridIcon as LayoutGrid } from "@animateicons/react/lucide/layout-grid-icon";
-import { MailIcon as Mail } from "@animateicons/react/lucide/mail-icon";
-import { MapPinIcon as MapPin } from "@animateicons/react/lucide/map-pin-icon";
 import { MegaphoneIcon as Megaphone } from "@animateicons/react/lucide/megaphone-icon";
 import SiteHeader from "./site-header";
+import SiteFooter from "./site-footer";
 import { MessageSquareIcon as MessageSquare } from "@animateicons/react/lucide/message-square-icon";
 import { MousePointerIcon } from "@animateicons/react/lucide/mouse-pointer-icon";
 import { PhoneIcon as Phone } from "@animateicons/react/lucide/phone-icon";
@@ -20,7 +19,6 @@ import { SendIcon as Send } from "@animateicons/react/lucide/send-icon";
 import { StarIcon as Star } from "@animateicons/react/lucide/star-icon";
 import { TrendingUpIcon as TrendingUp } from "@animateicons/react/lucide/trending-up-icon";
 import { XIcon as X } from "@animateicons/react/lucide/x-icon";
-import { InstagramIcon as Instagram } from "@animateicons/react/lucide/instagram-icon";
 import { WhatsappIcon as WhatsApp } from "@animateicons/react/huge/whatsapp-icon";
 import { useEffect, useRef, useState } from "react";
 import LiveArt from "./live-art";
@@ -827,93 +825,7 @@ export default function Home() {
 
       {/* ================= FOOTER ================= */}
 
-      <footer>
-        <div className="container footer-main">
-          <div className="footer-brand">
-            <button
-              className="brand"
-              onClick={() => scrollTo("home")}
-              aria-label="DigiTech home"
-            >
-              <img src="/digitech-mark.svg" alt="" width="98" height="98" />
-              <img src="/digitech-wordmark.svg" alt="DigiTech Services Limited" width="194" height="48" />
-            </button>
-          </div>
-
-          <div className="footer-explore-block">
-            <h3>Explore</h3>
-
-            <div className="explore-list">
-              <a className="contact-item" href="/products">Products</a>
-              <button onClick={() => scrollTo("services")}>
-                Services
-              </button>
-
-              <button onClick={() => scrollTo("work")}>
-                Our Work
-              </button>
-
-              <button onClick={() => scrollTo("contact")}>
-                Start a Project
-              </button>
-            </div>
-          </div>
-
-          <div className="footer-contact-block">
-            <h3>Contact Us</h3>
-
-            <div className="contact-list">
-              <a
-                href="tel:+918860272855"
-                className="contact-item"
-              >
-                <Phone size={16} aria-hidden="true" />
-                <span>+91 8860272855</span>
-              </a>
-
-              <a
-                href="mailto:anmoldeep0190@gmail.com"
-                className="contact-item"
-              >
-                <Mail size={16} aria-hidden="true" />
-                <span>anmoldeep0190@gmail.com</span>
-              </a>
-
-              <div className="contact-item">
-                <MapPin size={16} aria-hidden="true" />
-                <span>Greater Noida</span>
-              </div>
-            </div>
-          </div>
-
-          <section className="footer-social-block">
-            <h3>Follow Us</h3>
-            <div className="contact-list">
-              <a href="https://www.instagram.com/digitech_services_ltd" className="contact-item" target="_blank" rel="noreferrer">
-                <Instagram size={16} aria-hidden="true" />
-                <span>Instagram</span>
-              </a>
-            </div>
-          </section>
-
-          <nav aria-label="Legal">
-            <h3>Legal</h3>
-            <div className="contact-list">
-              <a className="contact-item" href="/privacy-policy">Privacy Policy</a>
-              <a className="contact-item" href="/terms-and-conditions">Terms &amp; Conditions</a>
-            </div>
-          </nav>
-        </div>
-
-        <div className="container footer-bottom">
-          <span>
-            © 2026 DigiTech Services Limited | All rights reserved.
-          </span>
-
-          <span>Digital growth, Built properly.</span>
-
-        </div>
-      </footer>
+      <SiteFooter services={services} />
 
       <SiteChat />
 
