@@ -295,7 +295,7 @@ export default function Home() {
 
       {/* ================= NAVIGATION ================= */}
 
-      <SiteHeader />
+      <SiteHeader blendWithHero />
 
       <main>
         {/* ================= HERO ================= */}

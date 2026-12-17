@@ -30,13 +30,24 @@ const destinations = [
   ["Terms and Conditions", "/terms-and-conditions", ""],
 ];
 
-export default function SiteHeader() {
+export default function SiteHeader({ blendWithHero = false }) {
   const [menu, setMenu] = useState(false);
   const [query, setQuery] = useState("");
   const header = useRef(null);
   const toggle = useRef(null);
   const dialog = useRef(null);
   const input = useRef(null);
+
+  useEffect(() => {
+    if (!blendWithHero) return;
+    const bar = header.current;
+    function updateBackground() {
+      bar.toggleAttribute("data-scrolled", window.scrollY > 8);
+    }
+    updateBackground();
+    window.addEventListener("scroll", updateBackground, { passive: true });
+    return () => window.removeEventListener("scroll", updateBackground);
+  }, [blendWithHero]);
 
   useEffect(() => {
     if (!menu) return;
@@ -73,7 +84,7 @@ export default function SiteHeader() {
   );
 
   return (
-    <header className="nav-wrap" ref={header} onKeyDown={event => {
+    <header className={blendWithHero ? "nav-wrap home-header" : "nav-wrap"} ref={header} onKeyDown={event => {
       if (event.key === "Escape" && menu) {
         setMenu(false);
         toggle.current.focus();
